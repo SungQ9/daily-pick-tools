@@ -40,7 +40,8 @@
     {"@type": "WebApplication", "name": "글자수 세기 · 인스타 줄바꿈 · 해시태그 정리기", "url": "https://sungq9.github.io/daily-pick-tools/text-tools/"},
     {"@type": "Quiz", "name": "2027 내 재물운 & 돈 모이는 타입 테스트", "url": "https://sungq9.github.io/daily-pick-tools/wealth-2027/"},
     {"@type": "Quiz", "name": "연말 직장인 번아웃 & 2027 이직 타이밍 테스트", "url": "https://sungq9.github.io/daily-pick-tools/burnout-career/"},
-    {"@type": "Quiz", "name": "친구·연인 소비 궁합 테스트", "url": "https://sungq9.github.io/daily-pick-tools/spending-match/"}
+    {"@type": "Quiz", "name": "친구·연인 소비 궁합 테스트", "url": "https://sungq9.github.io/daily-pick-tools/spending-match/"},
+    {"@type": "WebApplication", "name": "자취·일상 꿀템 가성비 비교기 (전기세 계산·소형가전 TOP 3·반려동물 체크)", "url": "https://sungq9.github.io/daily-pick-tools/coupang-picks/"}
   ]
 }
 </script>
@@ -127,6 +128,12 @@ header.site{padding:26px 0 4px; text-align:center}
   .card.rose .icon{background:#3a1930}
   .card.rose .kicker, .card.rose .cta{color:#f472b6}
 }
+.card.picks .icon{background:#ffe9dc}
+.card.picks .kicker, .card.picks .cta{color:#c2410c}
+@media (prefers-color-scheme: dark){
+  .card.picks .icon{background:#3a2116}
+  .card.picks .kicker, .card.picks .cta{color:#fb923c}
+}
 .note{margin:6px 0 0; padding:12px 14px; border-radius:var(--radius-sm); background:var(--surface-2); border:1px solid var(--line); color:var(--muted); font-size:13px; text-align:center}
 footer.site{padding:22px 0 28px; text-align:center; color:var(--muted); font-size:12.5px}
 footer.site p{margin:3px 0}
@@ -143,7 +150,7 @@ footer.site a:hover{text-decoration:underline}
 
 <main class="wrap">
   <section class="hero">
-    <h1>무료로 바로 써보는<br>생활 도구·테스트 여섯 가지</h1>
+    <h1>무료로 바로 써보는<br>생활 도구·테스트 일곱 가지</h1>
     <p>회원가입 없이, 스마트폰에서 몇 초 만에 확인해 보세요. 입력한 내용은 서버로 전송되거나 저장되지 않습니다.</p>
     <div class="badges">
       <span class="badge">무료</span>
@@ -259,6 +266,24 @@ footer.site a:hover{text-decoration:underline}
       <div class="sub-links">
         <a href="./spending-match/privacy.html">개인정보처리방침</a>
         <a href="./spending-match/terms.html">이용약관</a>
+      </div>
+    </a>
+
+    <a class="card picks" href="./coupang-picks/">
+      <div class="icon" aria-hidden="true">🛒</div>
+      <div class="kicker">가성비 비교 · 쿠팡 파트너스</div>
+      <h2>자취·일상 꿀템 가성비 비교기</h2>
+      <p>전기요·온풍기·가습기 소비전력(W)으로 월 전기세를 누진제까지 계산하고, 자취생 소형가전 TOP 3(전자레인지·미니밥솥·에어프라이어)와 강아지·파충류 관리 체크리스트·소모품 주기를 비교해요.</p>
+      <ul class="tags">
+        <li>겨울 전기세 계산</li>
+        <li>소형가전 TOP 3</li>
+        <li>반려동물 체크</li>
+        <li>쿠팡 최저가</li>
+      </ul>
+      <span class="cta">가성비 비교하기</span>
+      <div class="sub-links">
+        <a href="./coupang-picks/privacy.html">개인정보처리방침</a>
+        <a href="./coupang-picks/terms.html">이용약관</a>
       </div>
     </a>
   </nav>
