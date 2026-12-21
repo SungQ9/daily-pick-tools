@@ -192,7 +192,7 @@ h1{font-size:26px; line-height:1.28; letter-spacing:-.03em; margin:14px 0 6px; f
 .input-box{position:relative; flex:1}
 .input-box input{width:100%; min-height:50px; padding:12px 42px 12px 14px; font:inherit; font-size:18px; font-weight:800; text-align:right; color:var(--text); background:var(--surface-2); border:1.5px solid var(--line-strong); border-radius:12px; font-variant-numeric:tabular-nums}
 .input-box .unit{position:absolute; right:14px; top:50%; transform:translateY(-50%); color:var(--muted); font-size:14px; font-weight:700; pointer-events:none}
-.input-box.wide-unit input{padding-right:56px}
+.input-box.wide-unit input{padding-right:66px}
 .help{font-size:12.5px; color:var(--muted); margin:5px 0 0}
 select{width:100%; min-height:48px; padding:10px 36px 10px 12px; font:inherit; font-size:14.5px; font-weight:600; color:var(--text); background:var(--surface-2); border:1.5px solid var(--line-strong); border-radius:12px; appearance:none; background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%); background-position:calc(100% - 18px) 21px, calc(100% - 13px) 21px; background-size:5px 5px,5px 5px; background-repeat:no-repeat}
 .grid2{display:grid; grid-template-columns:1fr 1fr; gap:10px}
@@ -377,7 +377,7 @@ footer.site a{color:var(--muted)}
         </div>
         <div class="field">
           <label for="w-base">지금 월 전기 사용량<span class="sub">기존</span></label>
-          <div class="input-box"><input id="w-base" type="text" inputmode="numeric" autocomplete="off" value="250"><span class="unit">kWh</span></div>
+          <div class="input-box wide-unit"><input id="w-base" type="text" inputmode="numeric" autocomplete="off" value="250"><span class="unit">kWh</span></div>
         </div>
       </div>
 
@@ -582,7 +582,7 @@ footer.site a{color:var(--muted)}
         </div>
         <div class="field">
           <label for="t-unit">전기 단가<span class="sub">가정</span></label>
-          <div class="input-box"><input id="t-unit" type="text" inputmode="numeric" autocomplete="off" value="220"><span class="unit">원/kWh</span></div>
+          <div class="input-box wide-unit"><input id="t-unit" type="text" inputmode="numeric" autocomplete="off" value="220"><span class="unit">원/kWh</span></div>
         </div>
       </div>
       <div class="result" id="t-result" aria-live="polite">
