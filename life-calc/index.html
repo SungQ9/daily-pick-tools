@@ -987,8 +987,8 @@ var CalcCore = (function(){
     var callout = $('jw-callout');
     if(r.breakevenRent > 0){
       var beMsg;
-      if(r.wolseRent > r.breakevenRent + 0.5) beMsg = '현재 월세 ' + fmt(r.wolseRent) + '는 손익분기보다 ' + fmt(r.wolseRent - r.breakevenRent) + ' 비싸 <b>전세가 유리</b>해요.';
-      else if(r.wolseRent < r.breakevenRent - 0.5) beMsg = '현재 월세 ' + fmt(r.wolseRent) + '는 손익분기보다 ' + fmt(r.breakevenRent - r.wolseRent) + ' 싸 <b>월세가 유리</b>해요.';
+      if(r.wolseRent > r.breakevenRent + 0.5) beMsg = '현재 월세 ' + fmt(r.wolseRent) + '은 손익분기보다 ' + fmt(r.wolseRent - r.breakevenRent) + ' 비싸 <b>전세가 유리</b>해요.';
+      else if(r.wolseRent < r.breakevenRent - 0.5) beMsg = '현재 월세 ' + fmt(r.wolseRent) + '은 손익분기보다 ' + fmt(r.breakevenRent - r.wolseRent) + ' 싸 <b>월세가 유리</b>해요.';
       else beMsg = '현재 월세가 손익분기와 거의 같아요.';
       callout.innerHTML = '<b>손익분기 월세 ' + fmt(r.breakevenRent) + '</b> — 월세가 이보다 비싸면 전세, 싸면 월세가 유리해요. ' + beMsg;
     } else {
