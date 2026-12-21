@@ -1,1 +1,15 @@
-# daily-pick-tools
+# 알짜 도구함 (daily-pick-tools)
+
+무료로 바로 써보는 생활 도구 모음 — GitHub Pages 정적 사이트.
+
+- 🧮 **2027 실수령액·연말정산·실업급여 계산기** — `/kr-calculator/`
+- 🧠 **30초 2027 소비유형·재테크 성향 테스트** — `/spending-test/`
+
+## 구성
+
+- `index.html` — 두 도구를 안내하는 루트 허브
+- `kr-calculator/` — 계산기 페이지 + 개인정보처리방침·이용약관·OG 이미지
+- `spending-test/` — 소비유형 테스트 페이지 + 개인정보처리방침·이용약관·OG 이미지
+- `sitemap.xml`, `robots.txt` — 검색엔진용
+
+모든 계산·진단은 브라우저 안에서만 실행되며 입력값은 서버로 전송·저장되지 않습니다. 결과는 참고용입니다.
