@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://sungq9.github.io/daily-pick-tools/sitemap.xml
+Sitemap: https://alzzatools.com/daily-pick-tools/sitemap.xml

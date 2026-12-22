@@ -1,6 +1,6 @@
 # coupang-picks — 쿠팡 파트너스 단축 URL 넣는 방법
 
-이 폴더는 `https://sungq9.github.io/daily-pick-tools/coupang-picks/` 로 배포되는
+이 폴더는 `https://alzzatools.com/daily-pick-tools/coupang-picks/` 로 배포되는
 **자취·일상 꿀템 가성비 비교기** 페이지입니다. 모든 추천 카드 버튼에는
 `data-coupang-slot="키"` 속성이 붙어 있고, HTML의 기본 `href`는 쿠팡 검색 URL입니다. 2026-12-22에 30개 슬롯 모두 쿠팡 파트너스 단축 URL(`https://link.coupang.com/a/...`)을 발급받아 `COUPANG_PARTNER_LINKS`에 반영했으므로, 페이지 로드 시 각 버튼의 `href`가 파트너스 링크로 바뀝니다.
 
