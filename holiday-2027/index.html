@@ -339,6 +339,24 @@ footer.site a:hover{text-decoration:underline}
   .stat b{font-size:19px}
   .top-alts{grid-template-columns:1fr}
 }
+
+/* ===== 200% 활용 가이드 & 관련 도구 ===== */
+.howto-steps{list-style:none; counter-reset:hs; margin:8px 0 4px; padding:0; display:grid; gap:7px}
+.howto-steps li{position:relative; background:var(--surface-2); border:1px solid var(--line); border-radius:var(--radius-sm); padding:9px 11px 9px 38px; font-size:13.5px; line-height:1.6; margin:0}
+.howto-steps li::before{counter-increment:hs; content:counter(hs); position:absolute; left:11px; top:10px; width:20px; height:20px; border-radius:7px; background:var(--blue-soft); color:var(--blue-ink); font-size:11.5px; font-weight:900; display:grid; place-items:center}
+.howto-steps li b{color:var(--text)}
+.howto-q{font-size:14.5px; margin:14px 0 2px; letter-spacing:-.01em}
+.rt-lead{margin:0 0 4px; color:var(--muted); font-size:13px}
+.rt-grid{display:grid; grid-template-columns:1fr; gap:8px; margin-top:8px}
+@media (min-width:560px){ .rt-grid{grid-template-columns:repeat(2, minmax(0,1fr))} }
+.rt-card{display:flex; align-items:center; gap:11px; padding:11px 12px; border-radius:var(--radius-sm); background:var(--surface-2); border:1px solid var(--line); text-decoration:none; color:var(--text); transition:border-color .15s ease, transform .15s ease}
+.rt-card:hover, .rt-card:focus-visible{border-color:var(--blue); transform:translateY(-1px); outline:none}
+.rt-card .rt-ico{flex:none; width:38px; height:38px; border-radius:11px; background:var(--blue-soft); display:grid; place-items:center; font-size:19px}
+.rt-card .rt-txt{min-width:0; flex:1}
+.rt-card b{display:block; font-size:13.5px; line-height:1.38; letter-spacing:-.01em}
+.rt-card .rt-desc{display:block; font-size:11.5px; line-height:1.45; color:var(--muted); margin-top:2px}
+.rt-card .rt-arrow{flex:none; color:var(--muted); font-weight:900; font-size:14px}
+.rt-card .rt-ext{display:inline-block; font-size:10px; font-weight:800; color:var(--muted); border:1px solid var(--line-strong); border-radius:999px; padding:0 6px; margin-left:4px; vertical-align:middle; white-space:nowrap}
 </style>
 <!-- ===== Google Analytics 4 (측정 ID: G-XKRL6XY9LJ) ===== -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-XKRL6XY9LJ"></script>
@@ -552,6 +570,60 @@ footer.site a:hover{text-decoration:underline}
       <b>근거·출처</b> — 우주항공청 보도자료 「2027년 월력요항」 발표(2026년 6월 29일) · 「관공서의 공휴일에 관한 규정」[대통령령 제36290호, 2026. 4. 30. 일부개정, 시행 2026. 5. 1.] · 한국천문연구원 천문우주지식정보(2027년 월력요항).<br>
       공휴일 날짜와 대체공휴일 규칙을 코드로 다시 계산해 월력요항·법령과 대조했으며, 임시공휴일은 지정되는 대로 업데이트합니다. 이 페이지의 모든 계산은 참고용이며, 회사·기관의 실제 휴무일과 다를 수 있습니다.
     </p>
+  </section>
+
+  <!-- ================= 200% 활용 가이드 ================= -->
+  <section class="card guide faq howto" id="howto" aria-labelledby="howtoTitle">
+    <h2 id="howtoTitle">🚀 2027년 연차, 200% 활용하는 법</h2>
+    <p>2027년은 연차를 붙이기 좋은 해예요. 추석 연휴(9월 14~16일) 앞뒤로 연차 2일만 쓰면 9월 11일~19일 9일을, 개천절·한글날 대체공휴일 사이에 연차 4일을 쓰면 10월 2일~11일 10일을 쉴 수 있어요. 계산기를 이렇게 활용해 보세요.</p>
+    <ol class="howto-steps">
+      <li><b>내 연차 넣기</b> — 0~25일 사이 남은 연차를 넣으면 연차 0일(설날 2월 6~9일 4일)부터 연차 4일(9월 9~19일 11일)까지 가장 긴 황금연휴를 바로 보여 줘요.</li>
+      <li><b>원하는 달 고르기</b> — 월별 최장 연휴 표에서 9월·10월을 누르면 그 달 기준 최장 연휴와 다른 조합이 나와요.</li>
+      <li><b>나눠 쓰기</b> — 연차를 몰아쓰지 않고 나눠 쓰는 최적 배분으로 1년 총 휴일을 최대로 만들 수 있어요.</li>
+      <li><b>공유·저장</b> — 링크와 문구를 복사해 보내면 연차·월 조건이 담긴 주소(?leave=·?month=)로 같은 결과를 바로 열 수 있어요.</li>
+      <li><b>통계·달력 보기</b> — 상단 요약에서 2027년 공휴일 24일·대체공휴일 7일·주5일제 총 휴일 119일을 확인하고, 월별 달력에서 각 달의 공휴일과 이어지는 연휴를 눈으로 짚어 보세요. 조건이 주소에 담기니 즐겨찾기해 두면 다음에 열 때도 그대로 이어져요.</li>
+    </ol>
+    <h3 class="howto-q">활용할 때 자주 묻는 질문 3</h3>
+    <details class="qa">
+      <summary>반차(0.5일)나 시간 단위 연차도 계산되나요?</summary>
+      <p>이 계산기는 1일 단위 연차(0~25일)만 다뤄요. 반차를 쓸 때는 반나절을 쓴 날의 길이는 그대로 두고 남은 연차 일수를 내림해 계산한 뒤, 회사 연차 규정에 맞게 조정해 보세요.</p>
+    </details>
+    <details class="qa">
+      <summary>주4일제나 교대근무자는 어떻게 봐야 하나요?</summary>
+      <p>이 계산기는 주5일제(토·일 휴무)이고 연차를 평일에만 쓴다고 가정해요. 주4일제·교대근무는 근무 요일이 달라 실제 쉬는 날도 달라지니 참고용으로만 활용해 주세요.</p>
+    </details>
+    <details class="qa">
+      <summary>공유 링크를 열었는데 숫자가 원래와 달라요.</summary>
+      <p>주소에 들어 있는 ?leave(연차 일수)와 ?month(월) 값이 그대로 적용된 결과예요. 링크가 줄바꿈으로 잘렸다면 계산기에서 연차·월을 다시 선택하거나 링크를 한 줄로 그대로 열어 주세요.</p>
+    </details>
+  </section>
+
+  <!-- ================= 관련 도구 바로가기 ================= -->
+  <section class="card related" id="related" aria-labelledby="relatedTitle">
+    <h2 id="relatedTitle">🧰 함께 쓰면 좋은 도구</h2>
+    <p class="sub">2027년 계획을 마무리할 때 도움이 되는 무료 도구예요.</p>
+    <div class="rt-grid">
+      <a class="rt-card" href="../wealth-2027/" data-ga-event="related_tool_click" data-ga-tool="wealth-2027" data-ga-placement="related_tools">
+        <span class="rt-ico" aria-hidden="true">💰</span>
+        <span class="rt-txt"><b>2027 재물운 &amp; 돈 모이는 타입 테스트</b><span class="rt-desc">10문항으로 8가지 재물 유형과 분기별 돈 새는 포인트 확인</span></span>
+        <span class="rt-arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="rt-card" href="../life-calc/" data-ga-event="related_tool_click" data-ga-tool="life-calc" data-ga-placement="related_tools">
+        <span class="rt-ico" aria-hidden="true">💸</span>
+        <span class="rt-txt"><b>직장인·자취생 생활비 절약 계산기 3종</b><span class="rt-desc">전세 vs 월세 손익분기 · 예·적금 세후 이자 · 고정비 절약</span></span>
+        <span class="rt-arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="rt-card" href="../kr-calculator/" data-ga-event="related_tool_click" data-ga-tool="kr-calculator" data-ga-placement="related_tools">
+        <span class="rt-ico" aria-hidden="true">🧮</span>
+        <span class="rt-txt"><b>2027 실수령액·연말정산·실업급여 계산기</b><span class="rt-desc">월급 실수령액, 13월의 월급 환급액, 실업급여·퇴직금 3초 확인</span></span>
+        <span class="rt-arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="rt-card" href="https://quickest-magnolia-353.notion.site/1-2027-43deec4959d081a8ab32e8e4cc8f790e" target="_blank" rel="noopener noreferrer" data-ga-event="related_tool_click" data-ga-tool="notion-template" data-ga-placement="related_tools" data-ga-domain="notion.site">
+        <span class="rt-ico" aria-hidden="true">📊</span>
+        <span class="rt-txt"><b>2027 월급·구독·고정비 가계부 (무료 노션 템플릿)<span class="rt-ext">외부 · 새 탭</span></b><span class="rt-desc">수입·지출·고정비·구독을 정리하는 무료 노션 가계부</span></span>
+        <span class="rt-arrow" aria-hidden="true">↗</span>
+      </a>
+    </div>
   </section>
 
   <p class="note">이 계산기는 2027년 관공서 공휴일과 주5일제(토·일 휴무)를 가정한 참고용 도구예요. 임시공휴일·선거일·회사 휴무 규정에 따라 실제 쉬는 날은 달라질 수 있습니다.</p>
@@ -1254,6 +1326,23 @@ function shareText(plan, n) {
   buildStatic();
   render();
 })();
+</script>
+<script>
+  /* 관련 도구 클릭 GA4 이벤트: related_tool_click */
+  document.addEventListener('click', function (e) {
+    var el = e.target && e.target.closest ? e.target.closest('a[data-ga-event="related_tool_click"]') : null;
+    if (!el || typeof gtag !== 'function') return;
+    var domain = el.getAttribute('data-ga-domain') || '';
+    if (!domain && el.href) {
+      try { domain = new URL(el.href).hostname.replace(/^www\./, ''); } catch (err) { domain = ''; }
+    }
+    gtag('event', 'related_tool_click', {
+      tool: el.getAttribute('data-ga-tool') || '',
+      placement: el.getAttribute('data-ga-placement') || 'related_tools',
+      link_url: el.href,
+      link_domain: domain
+    });
+  });
 </script>
 </body>
 </html>
