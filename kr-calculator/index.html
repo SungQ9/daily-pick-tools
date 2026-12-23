@@ -219,6 +219,24 @@ footer.site a{color:var(--muted)}
   .result .big{font-size:40px}
 }
 @media (prefers-reduced-motion: reduce){*{transition:none !important}}
+
+/* ===== 계산 기준·공식 출처·사용 방법·유의사항 (2026-12 콘텐츠 보강) ===== */
+.criteria-box{text-align:left;}
+.criteria-box h3{margin:18px 0 6px;font-size:15.5px;line-height:1.4;letter-spacing:-.02em;text-align:left;color:var(--text);}
+.criteria-box h3:first-of-type{margin-top:12px;}
+.criteria-box ul,.criteria-box ol{margin:0;padding-left:19px;text-align:left;}
+.criteria-box li{margin:5px 0;line-height:1.68;word-break:keep-all;overflow-wrap:anywhere;}
+.criteria-box p{margin:6px 0;line-height:1.68;word-break:keep-all;overflow-wrap:anywhere;}
+.criteria-box .criteria-example{margin:10px 0 0;padding:11px 13px;border-radius:10px;background:var(--surface-2,#f7f9fd);border:1px solid var(--line,#e2e7f0);font-size:13.5px;line-height:1.68;word-break:keep-all;overflow-wrap:anywhere;}
+.criteria-box .criteria-src{font-size:13px;color:var(--muted,#5c6677);}
+.criteria-box .criteria-links{margin:14px 0 0;font-size:13.5px;line-height:1.7;}
+.criteria-box a{font-weight:700;text-decoration:underline;color:var(--brand-ink,var(--v-ink,var(--blue-ink,var(--violet-ink,#1d4ed8))));}
+@media (max-width:480px){
+  .criteria-box h3{font-size:14.5px;}
+  .criteria-box li,.criteria-box p,.criteria-box .criteria-links{font-size:13.5px;}
+  .criteria-box .criteria-example{font-size:13px;padding:10px 11px;}
+  .criteria-box ul,.criteria-box ol{padding-left:17px;}
+}
 </style>
 <!-- ===== Google Analytics 4 (측정 ID: G-XKRL6XY9LJ) ===== -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-XKRL6XY9LJ"></script>
@@ -705,6 +723,28 @@ footer.site a{color:var(--muted)}
         <li><b>2027년 시행 개정안</b> — 2026.12.2 국회 본회의 통과(소득세법·조세특례제한법, 공포 전)</li>
         <li><b>법령 원문</b> — 국가법령정보센터 (law.go.kr), 정책브리핑 (korea.kr)</li>
       </ul>
+    </div>
+  </section>
+
+  <!-- ================= 사용 방법 · 유의사항 ================= -->
+  <section aria-labelledby="sec-criteria">
+    <h2 class="section-title" id="sec-criteria">🧭 사용 방법과 유의사항</h2>
+    <div class="card criteria-box">
+    <h3>사용 방법</h3>
+    <ol>
+      <li><b>탭 고르기</b> — ① 실수령액(연봉·월급·프리랜서), ② 연말정산(13월의 월급 환급액), ③ 실업급여(퇴직금·구직촉진수당 포함) 중 궁금한 계산을 고릅니다.</li>
+      <li><b>금액 입력</b> — 세전 연봉 또는 월급, 월 비과세 수당(식대 등), 부양가족 수, 자녀 수를 넣으면 4대보험·소득세를 뺀 월 실수령액이 바로 계산돼요. 연말정산 탭에는 월세·신용카드·체크카드·전통시장·대중교통·연금저축 납입액을 넣습니다.</li>
+      <li><b>결과 내역 확인</b> — 실수령액 탭에서는 공제 항목을 국민연금·건강보험·장기요양·고용보험·소득세·지방소득세로 나눠 보여 주고, 결과 아래 ‘계산식’에서 적용 요율과 공제액을 확인할 수 있어요.</li>
+      <li><b>조건 저장·공유</b> — 실수령액 결과의 복사 버튼으로 계산 내역을 복사하거나, 탭 주소(#salary·#yearend·#benefit)를 저장해 같은 화면으로 다시 들어올 수 있어요.</li>
+    </ol>
+    <h3>유의사항</h3>
+    <ul>
+      <li>모든 결과는 <b>참고용 모의 계산</b>이에요. 회사의 급여 규정, 비과세·상여·식대·연차 정산, 부양가족 요건, 고용센터 심사에 따라 실제 급여명세서·연말정산·실업급여·퇴직금과 달라질 수 있어요.</li>
+      <li>계산은 <b>근로소득</b> 기준이며 사업소득·기타소득·퇴직소득은 별도로 확인해야 해요. 2027년 개정안 중 공포 전 항목은 시행 시점에 따라 달라질 수 있어요.</li>
+      <li>2026년 12월 21일 기준 공식 자료를 반영했어요. 세율·요율은 바뀔 수 있으니 신청·신고 전에 위의 <a href="#sec-principle">계산 기준과 공식 출처</a> 및 국세청(126)·고용노동부(1350)·국민연금공단(1355) 안내를 다시 확인하세요.</li>
+      <li>입력한 급여·월세·카드 사용액은 브라우저 안에서만 계산되며 서버로 전송·저장되지 않아요. 자세한 내용은 <a href="privacy.html">개인정보처리방침</a>을 확인하세요.</li>
+    </ul>
+    <p class="criteria-links">🧰 함께 쓰면 좋은 도구 — <a href="../wage-2027/">2027 최저시급·주휴수당·연차수당 계산기</a> · <a href="../loan-calc/">대출 이자·원리금 상환 &amp; 중도상환수수료 계산기</a></p>
     </div>
   </section>
 

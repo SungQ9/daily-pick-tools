@@ -237,6 +237,24 @@ footer.site p{margin:3px 0}
   .stat-grid{grid-template-columns:repeat(3, 1fr)}
   .stat.wide{grid-column:auto; display:block}
 }
+
+/* ===== 계산 기준·공식 출처·사용 방법·유의사항 (2026-12 콘텐츠 보강) ===== */
+.criteria-box{text-align:left;}
+.criteria-box h3{margin:18px 0 6px;font-size:15.5px;line-height:1.4;letter-spacing:-.02em;text-align:left;color:var(--text);}
+.criteria-box h3:first-of-type{margin-top:12px;}
+.criteria-box ul,.criteria-box ol{margin:0;padding-left:19px;text-align:left;}
+.criteria-box li{margin:5px 0;line-height:1.68;word-break:keep-all;overflow-wrap:anywhere;}
+.criteria-box p{margin:6px 0;line-height:1.68;word-break:keep-all;overflow-wrap:anywhere;}
+.criteria-box .criteria-example{margin:10px 0 0;padding:11px 13px;border-radius:10px;background:var(--surface-2,#f7f9fd);border:1px solid var(--line,#e2e7f0);font-size:13.5px;line-height:1.68;word-break:keep-all;overflow-wrap:anywhere;}
+.criteria-box .criteria-src{font-size:13px;color:var(--muted,#5c6677);}
+.criteria-box .criteria-links{margin:14px 0 0;font-size:13.5px;line-height:1.7;}
+.criteria-box a{font-weight:700;text-decoration:underline;color:var(--brand-ink,var(--v-ink,var(--blue-ink,var(--violet-ink,#1d4ed8))));}
+@media (max-width:480px){
+  .criteria-box h3{font-size:14.5px;}
+  .criteria-box li,.criteria-box p,.criteria-box .criteria-links{font-size:13.5px;}
+  .criteria-box .criteria-example{font-size:13px;padding:10px 11px;}
+  .criteria-box ul,.criteria-box ol{padding-left:17px;}
+}
 </style>
 <!-- ===== Google Analytics 4 (측정 ID: G-XKRL6XY9LJ) ===== -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-XKRL6XY9LJ"></script>
@@ -414,6 +432,47 @@ footer.site p{margin:3px 0}
       </div>
       <p class="help" id="htOutStat">중복 제거 후 0개 · 출력 0자</p>
     </div>
+  </section>
+
+  <!-- ================= 계산 기준 · 공식 출처 · 사용 방법 · 유의사항 ================= -->
+  <section class="card criteria-box" id="criteria" aria-labelledby="criteriaTitle">
+    <h2 id="criteriaTitle">📏 계산 기준 · 공식 출처 · 사용 방법 · 유의사항</h2>
+    <h3>계산 기준</h3>
+    <ul>
+      <li><b>글자수</b> — 화면에 보이는 글자 하나를 1자로 세요. 지원 브라우저는 Intl.Segmenter의 글자소(확장 그래핌 클러스터) 단위, 미지원 브라우저는 유니코드 코드 포인트 기준이에요. 공백 포함은 띄어쓰기·줄바꿈을 포함하고, 공백 제외는 띄어쓰기·탭·줄바꿈을 뺀 수예요.</li>
+      <li><b>UTF-8 바이트</b> — 영문·숫자·공백·줄바꿈 1바이트, 한글·한자·가나 3바이트, 이모지 4바이트(여러 코드가 합쳐진 이모지는 그 이상)예요.</li>
+      <li><b>EUC-KR(한글 2바이트 기준)</b> — 영문·숫자·공백·줄바꿈 1바이트, 그 밖의 한글·한자·기호·이모지 2바이트로 세는 관례이며, EUC-KR에 없는 글자는 2바이트로 근사한 값이에요.</li>
+      <li><b>읽기 시간·문자 구분</b> — 예상 읽기 시간은 분당 500자 기준이에요. EUC-KR 바이트 기준으로 SMS 90바이트, LMS·MMS 2,000바이트 안에 들어가는지 안내해요.</li>
+      <li><b>인스타그램 줄바꿈</b> — 인스타그램이 접어 버리는 빈 줄에 눈에 보이지 않는 문자(점자 공백 U+2800 · 한자 공백 U+3000 · 제로폭 공백 U+200B)를 하나 넣어 간격을 유지해요. 캡션 2,200자·해시태그 30개 한도를 함께 세요.</li>
+      <li><b>해시태그 정리</b> — 쉼표·줄바꿈(체크 시 띄어쓰기 포함)으로 나누고, 앞의 #를 정리한 뒤 띄어쓰기·기호·이모지를 제거해 #태그로 만들고, 대소문자를 구분하지 않고 중복을 제거해 처음 나온 순서대로 30개까지 남겨요.</li>
+    </ul>
+    <div class="criteria-example">
+      <b>예시</b> — “안녕하세요”는 5자(공백 없음), UTF-8 15바이트, EUC-KR 10바이트예요. “안녕 하세요”는 공백 포함 6자·공백 제외 5자이고, UTF-8 16바이트·EUC-KR 11바이트예요.
+    </div>
+
+    <h3>공식 출처</h3>
+    <ul class="criteria-src">
+      <li>유니코드 문자 분할(확장 그래핌 클러스터, UAX #29) — Unicode Consortium, 브라우저 Intl.Segmenter API</li>
+      <li>UTF-8 바이트 인코딩 — RFC 3629(UTF-8)</li>
+      <li>EUC-KR/CP949 한글 2바이트 관례 및 SMS 90바이트·LMS 2,000바이트 — 국내 이동통신 문자 기준(통신사·문자 앱에 따라 다를 수 있음)</li>
+      <li>인스타그램 캡션 2,200자·해시태그 30개 한도 — Instagram 공식 도움말(help.instagram.com), 정책은 바뀔 수 있음</li>
+    </ul>
+
+    <h3>사용 방법</h3>
+    <ol>
+      <li><b>① 글자수·바이트</b> — 글을 붙여넣으면 공백 포함·제외 글자수, UTF-8·EUC-KR 바이트, 단어·줄 수, 읽기 시간이 실시간으로 바뀌어요. 목표 글자수를 넣으면 프로그레스 바로 남은 분량을 확인할 수 있어요.</li>
+      <li><b>② 인스타그램 줄바꿈</b> — 문단 사이에 빈 줄을 넣어 쓰고, 빈 줄에 넣을 문자를 고른 뒤 <b>변환 결과 복사</b> 버튼을 눌러 인스타그램에 붙여넣으세요.</li>
+      <li><b>③ 해시태그 정리</b> — 키워드를 쉼표·줄바꿈으로 구분해 붙여넣고, 30개를 넘으면 <b>앞의 30개만 남기기</b> 버튼으로 정리하세요.</li>
+    </ol>
+
+    <h3>유의사항</h3>
+    <ul>
+      <li>인스타그램 줄바꿈 유지는 인스타그램이 공식 지원하는 기능이 아니에요. 앱 버전·정책·기기에 따라 결과가 달라질 수 있으니 중요한 게시물은 올리기 전에 확인하세요.</li>
+      <li>화면에서 드래그해 복사하면 보이지 않는 문자가 빠질 수 있으니 반드시 <b>복사 버튼</b>을 눌러 주세요.</li>
+      <li>EUC-KR 바이트는 관례에 따른 근사치예요. 지원 사이트(원서 접수·공고 등)가 안내하는 글자수·바이트 기준을 우선 확인하고 몇 글자 여유를 두는 것이 안전해요.</li>
+      <li>입력한 내용은 브라우저 안에서만 처리되며 서버로 전송·저장되지 않아요. 페이지를 닫으면 입력값은 사라집니다. 자세한 내용은 <a href="privacy.html">개인정보처리방침</a>을 확인하세요.</li>
+    </ul>
+    <p class="criteria-links">🧰 함께 쓰면 좋은 도구 — <a href="../kr-calculator/">2027 실수령액·연말정산·실업급여 계산기</a> · <a href="../spending-test/">30초 2027 소비유형·재테크 성향 테스트</a></p>
   </section>
 
   <!-- ================= 가이드 & FAQ ================= -->

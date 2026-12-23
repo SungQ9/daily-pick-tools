@@ -223,6 +223,24 @@ footer.site a{color:var(--muted)}
   .stage-list{grid-template-columns:repeat(2,1fr)}
 }
 @media (prefers-reduced-motion: reduce){*{transition:none !important}}
+
+/* ===== 계산 기준·공식 출처·사용 방법·유의사항 (2026-12 콘텐츠 보강) ===== */
+.criteria-box{text-align:left;}
+.criteria-box h3{margin:18px 0 6px;font-size:15.5px;line-height:1.4;letter-spacing:-.02em;text-align:left;color:var(--text);}
+.criteria-box h3:first-of-type{margin-top:12px;}
+.criteria-box ul,.criteria-box ol{margin:0;padding-left:19px;text-align:left;}
+.criteria-box li{margin:5px 0;line-height:1.68;word-break:keep-all;overflow-wrap:anywhere;}
+.criteria-box p{margin:6px 0;line-height:1.68;word-break:keep-all;overflow-wrap:anywhere;}
+.criteria-box .criteria-example{margin:10px 0 0;padding:11px 13px;border-radius:10px;background:var(--surface-2,#f7f9fd);border:1px solid var(--line,#e2e7f0);font-size:13.5px;line-height:1.68;word-break:keep-all;overflow-wrap:anywhere;}
+.criteria-box .criteria-src{font-size:13px;color:var(--muted,#5c6677);}
+.criteria-box .criteria-links{margin:14px 0 0;font-size:13.5px;line-height:1.7;}
+.criteria-box a{font-weight:700;text-decoration:underline;color:var(--brand-ink,var(--v-ink,var(--blue-ink,var(--violet-ink,#1d4ed8))));}
+@media (max-width:480px){
+  .criteria-box h3{font-size:14.5px;}
+  .criteria-box li,.criteria-box p,.criteria-box .criteria-links{font-size:13.5px;}
+  .criteria-box .criteria-example{font-size:13px;padding:10px 11px;}
+  .criteria-box ul,.criteria-box ol{padding-left:17px;}
+}
 </style>
 <!-- ===== Google Analytics 4 (측정 ID: G-XKRL6XY9LJ) ===== -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-XKRL6XY9LJ"></script>
@@ -372,6 +390,41 @@ footer.site a{color:var(--muted)}
       <p><b>직장인 번아웃 테스트</b>는 연말이 몰아치는 시기에 출근길 기분, 일요일 저녁 마음, 수면·체력, 집중력, 감정 기복, 이직 생각의 빈도 등을 10개 질문으로 가볍게 돌아보는 자가 점검 테스트예요. 결과는 <b>번아웃 지수 0~100%</b>와 <b>6가지 단계 유형</b> — 불씨 지킨 새싹(회복 탄력형), 여유 직장인(균형 유지형), 흔들리는 풍선(주의 신호형), 충전 필요 커피(경고 단계), 지친 불꽃(번아웃 직전), 꺼져가는 촛불(회복 최우선) — 중 하나로 나와요.</p>
       <p>결과 화면에서는 게이지로 내 번아웃 지수를 확인하고, <b>이직·버티기·부업·회복</b> 중 지금의 나에게 맞는 방향과 <b>2027 이직 타이밍</b>, 바로 해볼 수 있는 추천 액션을 볼 수 있어요. 결과는 이미지로 저장하거나 링크로 복사해 동료·친구와 공유할 수 있어요.</p>
       <p style="margin-bottom:0"><b>재미와 자기 점검용 테스트</b>이며 의학적 진단이 아니에요. 번아웃이 의심될 만큼 마음과 몸이 힘들다면 이 테스트 결과보다 전문가 상담이나 주변의 도움을 먼저 받아 보세요.</p>
+    </div>
+  </section>
+
+  <!-- ================= 테스트 기준 · 출처 · 이용 방법 · 유의사항 ================= -->
+  <section aria-labelledby="sec-criteria">
+    <h2 class="section-title" id="sec-criteria">📏 테스트 기준 · 출처 · 이용 방법 · 유의사항</h2>
+    <div class="card criteria-box">
+    <h3>테스트 기준</h3>
+    <ul>
+      <li><b>점수 계산</b> — 10개 질문의 답변을 0~3점으로 합산해 0~30점이 되고, 이를 <b>번아웃 지수 = 합계 ÷ 30 × 100(반올림)</b>으로 0~100%로 환산해요. 점수가 높을수록 피로·회복 필요 신호가 크다는 뜻이에요.</li>
+      <li><b>6단계 구간</b> — 0~5점(0~17%) 불씨 지킨 새싹 · 6~10점(20~33%) 여유 직장인 · 11~15점(37~50%) 흔들리는 풍선 · 16~20점(53~67%) 충전 필요 커피 · 21~25점(70~83%) 지친 불꽃 · 26~30점(87~100%) 꺼져가는 촛불.</li>
+      <li><b>이직 방향 안내</b> — 단계별로 ‘이직·버티기·부업·회복’ 중 먼저 챙기면 좋은 방향과 2027년 이직 타이밍, 추천 액션을 제시해요.</li>
+    </ul>
+
+    <h3>출처·근거</h3>
+    <ul class="criteria-src">
+      <li>알짜 도구함 자체 제작 자가 점검 문항이에요. 공인된 번아웃 척도(예: MBI 등)나 의학적 진단 도구가 아니며, 세계보건기구(WHO) 국제질병분류(ICD-11)가 번아웃을 ‘직업 관련 현상’으로 분류한다는 개념을 참고해 재미와 자기 점검용으로 만들었어요.</li>
+      <li>마음이 많이 지쳤다면 24시간 자살예방상담전화 109, 가까운 정신건강복지센터, 정신건강의학과 상담을 통해 도움을 받을 수 있어요.</li>
+    </ul>
+
+    <h3>이용 방법</h3>
+    <ol>
+      <li><b>질문에 답하기</b> — 최근의 출근길 기분, 수면·체력, 집중력, 감정 기복, 이직 생각의 빈도 등을 떠올리며 가장 가까운 선택지를 고르세요.</li>
+      <li><b>결과 확인</b> — 번아웃 지수 게이지와 6단계 중 내 단계, 추천 방향·2027 이직 타이밍·바로 해볼 액션을 확인하세요.</li>
+      <li><b>단계 비교</b> — ‘번아웃 단계 한눈에 보기’와 ‘다른 단계 구경하기’로 다른 단계의 설명도 비교해 보세요.</li>
+      <li><b>저장·공유</b> — ‘결과 이미지 저장’ 또는 ‘결과 텍스트+링크 복사’로 저장·공유하고, ‘내 번아웃 다시 테스트하기’로 다시 할 수 있어요.</li>
+    </ol>
+
+    <h3>유의사항</h3>
+    <ul>
+      <li>재미와 자기 점검을 위한 테스트이며, 의학적·심리학적 진단이나 치료를 대신하지 않아요. 결과는 ‘이직하세요’처럼 정답을 알려 주는 것이 아니라 방향을 보여 주는 가이드예요.</li>
+      <li>최종 결정은 본인의 상황과 형편에 맞게 내려 주세요. 번아웃·우울감·불안이 심하거나 일상이 힘들다면 이 결과보다 전문가 상담이나 주변의 도움을 먼저 받아 보세요.</li>
+      <li>답변과 결과 계산은 브라우저 안에서만 처리되며 서버로 전송·저장되지 않아요. 공유 링크에는 유형 이름과 지수만 들어가요. 자세한 내용은 <a href="privacy.html">개인정보처리방침</a>을 확인하세요.</li>
+    </ul>
+    <p class="criteria-links">🧰 함께 쓰면 좋은 도구 — <a href="../kr-calculator/">2027 실수령액·연말정산·실업급여 계산기</a> · <a href="../spending-test/">30초 2027 소비유형·재테크 성향 테스트</a></p>
     </div>
   </section>
 

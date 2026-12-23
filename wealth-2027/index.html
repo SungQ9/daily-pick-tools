@@ -236,6 +236,24 @@ footer.site a{color:var(--muted)}
 .rt-card .rt-desc{display:block; font-size:12px; line-height:1.45; color:var(--muted); margin-top:2px}
 .rt-card .rt-arrow{flex:none; color:var(--muted); font-weight:900}
 .rt-card .rt-ext{display:inline-block; font-size:10px; font-weight:800; color:var(--muted); border:1px solid var(--line-strong); border-radius:999px; padding:0 6px; margin-left:4px; vertical-align:middle; white-space:nowrap}
+
+/* ===== 계산 기준·공식 출처·사용 방법·유의사항 (2026-12 콘텐츠 보강) ===== */
+.criteria-box{text-align:left;}
+.criteria-box h3{margin:18px 0 6px;font-size:15.5px;line-height:1.4;letter-spacing:-.02em;text-align:left;color:var(--text);}
+.criteria-box h3:first-of-type{margin-top:12px;}
+.criteria-box ul,.criteria-box ol{margin:0;padding-left:19px;text-align:left;}
+.criteria-box li{margin:5px 0;line-height:1.68;word-break:keep-all;overflow-wrap:anywhere;}
+.criteria-box p{margin:6px 0;line-height:1.68;word-break:keep-all;overflow-wrap:anywhere;}
+.criteria-box .criteria-example{margin:10px 0 0;padding:11px 13px;border-radius:10px;background:var(--surface-2,#f7f9fd);border:1px solid var(--line,#e2e7f0);font-size:13.5px;line-height:1.68;word-break:keep-all;overflow-wrap:anywhere;}
+.criteria-box .criteria-src{font-size:13px;color:var(--muted,#5c6677);}
+.criteria-box .criteria-links{margin:14px 0 0;font-size:13.5px;line-height:1.7;}
+.criteria-box a{font-weight:700;text-decoration:underline;color:var(--brand-ink,var(--v-ink,var(--blue-ink,var(--violet-ink,#1d4ed8))));}
+@media (max-width:480px){
+  .criteria-box h3{font-size:14.5px;}
+  .criteria-box li,.criteria-box p,.criteria-box .criteria-links{font-size:13.5px;}
+  .criteria-box .criteria-example{font-size:13px;padding:10px 11px;}
+  .criteria-box ul,.criteria-box ol{padding-left:17px;}
+}
 </style>
 <!-- ===== Google Analytics 4 (측정 ID: G-XKRL6XY9LJ) ===== -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-XKRL6XY9LJ"></script>
@@ -384,6 +402,41 @@ footer.site a{color:var(--muted)}
       <p><b>2027 재물운 테스트</b>는 평소 돈이 들어오고 나가는 순간, 기회를 만났을 때의 선택, 돈을 모으는 습관을 10개 질문으로 가볍게 돌아보는 성향 테스트예요. 결과는 <b>8가지 재물 유형</b> — 행운 클로버(기회 포착형), 용꿈 투자자(큰 그림 투자형), 씨앗 다람쥐(저축형), 정보 여우(혜택·정보형), 황금 거북(안정형), 꿀벌 부업러(다중수입형), 감성 나비(경험 소비형), 지혜 부엉이(배움 투자형) — 중 하나로 나와요.</p>
       <p>결과 화면에서는 내 유형의 강점·주의점과 함께 <b>2027년 분기별 돈 새는 포인트</b>와 <b>추천 습관</b>, <b>2027 행운의 달·색·숫자·요일</b>을 확인할 수 있어요. 결과는 이미지로 저장하거나 ‘결과 텍스트+링크 복사’로 친구에게 공유할 수 있고, 링크를 받은 친구는 내 유형을 먼저 보고 ‘나도 테스트하기’로 바로 참여할 수 있어요.</p>
       <p style="margin-bottom:0"><b>재미로 보는 운세·성향 테스트</b>이므로 실제 재무 상태나 투자 적합성을 진단하는 전문적 조언이 아니에요. 나온 유형을 2027년 돈 습관을 점검하는 가벼운 출발점으로만 활용해 주세요.</p>
+    </div>
+  </section>
+
+  <!-- ================= 테스트 기준 · 출처 · 이용 방법 · 유의사항 ================= -->
+  <section aria-labelledby="sec-criteria">
+    <h2 class="section-title" id="sec-criteria">📏 테스트 기준 · 출처 · 이용 방법 · 유의사항</h2>
+    <div class="card criteria-box">
+    <h3>테스트 기준</h3>
+    <ul>
+      <li><b>문항·유형</b> — 10개 질문에 각각 4개 선택지가 있고, 선택지마다 8가지 재물 유형(행운 클로버·용꿈 투자자·씨앗 다람쥐·정보 여우·황금 거북·꿀벌 부업러·감성 나비·지혜 부엉이)에 부여된 가중치를 더해요.</li>
+      <li><b>결과 판정</b> — 합산 점수가 가장 높은 유형을 결과로 보여 줘요. 동점이면 유형 순서상 먼저 오는 유형이 선택돼요. ‘8가지 유형 점수’ 막대는 가장 높은 점수를 100%로 놓고 각 유형의 점수 비율을 나타내요.</li>
+      <li><b>행운의 달·색·숫자·요일</b> — 유형별로 미리 정해 둔 재미용 문구예요. 생년월일이나 역학·점성술 계산으로 나온 값이 아니에요.</li>
+    </ul>
+
+    <h3>출처·근거</h3>
+    <ul class="criteria-src">
+      <li>알짜 도구함 자체 제작 문항·유형 문구예요. 공인 심리검사나 운세·명리학·점성술 자료를 근거로 삼지 않으며, 2027년 재물운이라는 이름의 재미용 성향 테스트예요.</li>
+      <li>2027년 분기별 ‘돈 새는 포인트’와 ‘추천 습관’은 유형별로 작성한 일반적인 소비·저축 습관 안내이며, 수치·통계·투자 데이터를 근거로 하지 않아요.</li>
+    </ul>
+
+    <h3>이용 방법</h3>
+    <ol>
+      <li><b>질문에 답하기</b> — 평소 돈을 쓰고 모으는 습관에 가장 가까운 선택지를 고르면 돼요. ‘이전 질문’으로 돌아가 다시 고를 수 있어요.</li>
+      <li><b>결과 읽기</b> — 내 재물 유형의 강점·주의점, 분기별 돈 새는 포인트, 추천 습관, 2027 행운 포인트를 확인하세요.</li>
+      <li><b>유형 비교</b> — ‘8가지 유형 점수’ 막대와 ‘다른 재물 유형 구경하기’로 다른 유형의 설명·결과 카드를 비교해 보세요.</li>
+      <li><b>저장·공유</b> — ‘결과 이미지 저장’ 또는 ‘결과 텍스트+링크 복사’로 저장·공유하고, ‘내 재물운 다시 테스트하기’로 다시 할 수 있어요.</li>
+    </ol>
+
+    <h3>유의사항</h3>
+    <ul>
+      <li>재미로 보는 운세·성향 테스트이며, 실제 재무 상태나 투자 적합성을 진단하는 전문적 조언이 아니에요. 행운의 달·색·숫자·요일을 실제 운세나 투자 판단의 근거로 쓰지 마세요.</li>
+      <li>결과는 답변에 따라 바뀌니, 가볍게 몇 번 해 보며 2027년 소비·저축 습관을 점검하는 데만 활용해 주세요. 투자·세무·재무 결정은 공식 기관이나 전문가의 안내를 확인하세요.</li>
+      <li>답변과 결과 계산은 브라우저 안에서만 처리되며 서버로 전송·저장되지 않아요. 공유 링크에는 유형 이름만 들어가요. 자세한 내용은 <a href="privacy.html">개인정보처리방침</a>을 확인하세요.</li>
+    </ul>
+    <p class="criteria-links">🧰 함께 쓰면 좋은 도구 — <a href="../holiday-2027/">2027년 공휴일·황금연휴 연차 계산기</a> · <a href="../life-calc/">직장인·자취생 생활비 절약 계산기 3종</a></p>
     </div>
   </section>
 

@@ -316,6 +316,24 @@ footer.site a:hover{text-decoration:underline}
 .rt-card .rt-desc{display:block; font-size:11.5px; line-height:1.45; color:var(--muted); margin-top:2px}
 .rt-card .rt-arrow{flex:none; color:var(--muted); font-weight:900; font-size:14px}
 .rt-card .rt-ext{display:inline-block; font-size:10px; font-weight:800; color:var(--muted); border:1px solid var(--line-strong); border-radius:999px; padding:0 6px; margin-left:4px; vertical-align:middle; white-space:nowrap}
+
+/* ===== 계산 기준·공식 출처·사용 방법·유의사항 (2026-12 콘텐츠 보강) ===== */
+.criteria-box{text-align:left;}
+.criteria-box h3{margin:18px 0 6px;font-size:15.5px;line-height:1.4;letter-spacing:-.02em;text-align:left;color:var(--text);}
+.criteria-box h3:first-of-type{margin-top:12px;}
+.criteria-box ul,.criteria-box ol{margin:0;padding-left:19px;text-align:left;}
+.criteria-box li{margin:5px 0;line-height:1.68;word-break:keep-all;overflow-wrap:anywhere;}
+.criteria-box p{margin:6px 0;line-height:1.68;word-break:keep-all;overflow-wrap:anywhere;}
+.criteria-box .criteria-example{margin:10px 0 0;padding:11px 13px;border-radius:10px;background:var(--surface-2,#f7f9fd);border:1px solid var(--line,#e2e7f0);font-size:13.5px;line-height:1.68;word-break:keep-all;overflow-wrap:anywhere;}
+.criteria-box .criteria-src{font-size:13px;color:var(--muted,#5c6677);}
+.criteria-box .criteria-links{margin:14px 0 0;font-size:13.5px;line-height:1.7;}
+.criteria-box a{font-weight:700;text-decoration:underline;color:var(--brand-ink,var(--v-ink,var(--blue-ink,var(--violet-ink,#1d4ed8))));}
+@media (max-width:480px){
+  .criteria-box h3{font-size:14.5px;}
+  .criteria-box li,.criteria-box p,.criteria-box .criteria-links{font-size:13.5px;}
+  .criteria-box .criteria-example{font-size:13px;padding:10px 11px;}
+  .criteria-box ul,.criteria-box ol{padding-left:17px;}
+}
 </style>
 <!-- ===== Google Analytics 4 (측정 ID: G-XKRL6XY9LJ) ===== -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-XKRL6XY9LJ"></script>
@@ -606,6 +624,47 @@ footer.site a:hover{text-decoration:underline}
       </table>
     </div>
     <p class="sub" style="margin-top:8px">※ 실제 적용기간·수수료율은 상품·약정 시점·은행에 따라 다를 수 있어요. 2025년 1월 13일 이후 신규 체결 계약은 실비용 범위 안에서만 부과돼요(금융위원회).</p>
+  </section>
+
+  <!-- ================= 계산 기준 · 공식 출처 · 사용 방법 · 유의사항 ================= -->
+  <section class="card criteria-box" id="criteria" aria-labelledby="criteriaTitle">
+    <h2 id="criteriaTitle">📏 계산 기준 · 공식 출처 · 사용 방법 · 유의사항</h2>
+    <h3>계산 기준</h3>
+    <ul>
+      <li><b>월이율</b> — 연이자율 ÷ 12로 계산하고, 대출 기간 내내 금리가 고정이라고 가정해요.</li>
+      <li><b>원리금균등</b> — 매달 원리금이 같도록 월 납입액 = P × i × (1+i)<sup>n</sup> ÷ ((1+i)<sup>n</sup> − 1)로 계산하고, 매달 납입액에서 이자를 뺀 나머지를 원금으로 갚아요(P=대출금액, i=월이율, n=거치기간을 뺀 상환 개월 수).</li>
+      <li><b>원금균등</b> — 매달 같은 원금(P ÷ n)을 갚고, 이자는 남은 원금 × 월이율로 계산해 월 납입액이 점점 줄어들어요.</li>
+      <li><b>만기일시</b> — 만기까지 매달 이자(P × i)만 내고 만기에 원금을 한꺼번에 갚아요. 거치기간이 있으면 그동안은 세 방식 모두 이자만 내고, 거치 후 남은 기간(n = 전체 기간 − 거치기간)에 원금을 갚아요.</li>
+      <li><b>중도상환수수료</b> — 중도상환금액 × 수수료율 × (대출잔여일수 ÷ 대출기간). 대출기간이 3년을 넘거나 수수료 적용기간이 대출기간보다 짧으면 3년을 기준으로 계산하고, 대출일부터 3년이 지나면 원칙적으로 0원이에요.</li>
+    </ul>
+    <div class="criteria-example">
+      <b>예시</b> — 1억 원·연 4%·30년·거치 없음이면 원리금균등은 월 477,415원·총 이자 71,869,506원, 원금균등은 첫 달 611,111원에서 마지막 달 278,704원까지 줄며 총 이자 60,166,667원, 만기일시는 매달 333,333원·총 이자 120,000,000원이에요. 중도상환수수료는 1억 원·수수료율 0.70%·대출기간 30년(3년 기준 1,096일)일 때 1년 경과 시점에 약 466,879원이에요.
+    </div>
+
+    <h3>공식 출처</h3>
+    <ul class="criteria-src">
+      <li>은행연합회 소비자포털 — 대출수수료(중도상환수수료율) 비교공시와 공시 계산식(portal.kfb.or.kr)</li>
+      <li>「금융소비자 보호에 관한 법률」 제20조 제1항 제4호 나목 — 대출계약 성립일부터 3년 이내 상환 시에만 중도상환수수료 부과(국가법령정보센터, law.go.kr)</li>
+      <li>금융위원회 — 중도상환수수료 제도개선 보도자료(2025년 1월), 금융소비자보호 감독규정 개정 의결(2024년 7월 10일): 2025년 1월 13일 이후 신규 체결 계약은 실제 발생 비용 범위 안에서만 부과</li>
+      <li>대출 금리·상환 방식 — 거래 은행의 상품설명서·약정서 및 금융감독원 금융상품통합비교공시</li>
+    </ul>
+
+    <h3>사용 방법</h3>
+    <ol>
+      <li><b>대출 조건 입력</b> — ① 계산기에 대출금액·연이자율·기간·거치기간을 넣고 세 가지 상환 방식을 비교표와 막대로 확인하세요.</li>
+      <li><b>상환 일정 펼쳐 보기</b> — 연차별·월별 선택에서 회차별 납입액·원금·이자·남은 원금을 확인해요.</li>
+      <li><b>중도상환수수료 계산</b> — ② 계산기에 상환 금액·수수료율·대출 실행일·상환 예정일을 넣으면 예상 수수료가 계산돼요.</li>
+      <li><b>갈아타기 비교·공유</b> — 🔁 갈아타기 손익분기에 현재 금리와 새 대출 금리를 넣고, 결과 링크(?amt·rate·term·type)를 복사해 두면 같은 조건으로 다시 열 수 있어요.</li>
+    </ol>
+
+    <h3>유의사항</h3>
+    <ul>
+      <li>금리 고정·월 단위 이자 계산을 가정한 <b>참고용 모의 계산</b>이에요. 은행은 실제 일수로 이자를 계산하는 경우가 많아 몇 원에서 수십 원 차이가 날 수 있고, 변동금리·우대금리·거치기간 이자 처리 방식에 따라 달라져요.</li>
+      <li>중도상환수수료율과 적용기간은 상품·약정 시점·은행마다 달라요. 실제 금액은 거래 은행의 약정서와 공시로 확인하세요.</li>
+      <li>갈아타기 손익분기는 월 이자 절감액으로 수수료를 회수하는 기간만 보여 줘요. 인지세, 근저당권 설정·말소 비용, 중개수수료, 신용점수 영향 등은 반영하지 않았어요.</li>
+      <li>2026년 12월 22일 기준 제도를 확인해 반영했어요. 계약 전에는 금융감독원·은행연합회 공시와 거래 은행 안내를 꼭 확인하세요.</li>
+    </ul>
+    <p class="criteria-links">🧰 함께 쓰면 좋은 도구 — <a href="../life-calc/">직장인·자취생 생활비 절약 계산기 3종</a> · <a href="../kr-calculator/">2027 실수령액·연말정산·실업급여 계산기</a></p>
   </section>
 
   <!-- ================= FAQ ================= -->

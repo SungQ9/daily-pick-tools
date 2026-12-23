@@ -230,6 +230,24 @@ footer.site a{color:var(--muted)}
   .share-btns .wide{grid-column:auto}
 }
 @media (prefers-reduced-motion: reduce){*{transition:none !important}}
+
+/* ===== 계산 기준·공식 출처·사용 방법·유의사항 (2026-12 콘텐츠 보강) ===== */
+.criteria-box{text-align:left;}
+.criteria-box h3{margin:18px 0 6px;font-size:15.5px;line-height:1.4;letter-spacing:-.02em;text-align:left;color:var(--text);}
+.criteria-box h3:first-of-type{margin-top:12px;}
+.criteria-box ul,.criteria-box ol{margin:0;padding-left:19px;text-align:left;}
+.criteria-box li{margin:5px 0;line-height:1.68;word-break:keep-all;overflow-wrap:anywhere;}
+.criteria-box p{margin:6px 0;line-height:1.68;word-break:keep-all;overflow-wrap:anywhere;}
+.criteria-box .criteria-example{margin:10px 0 0;padding:11px 13px;border-radius:10px;background:var(--surface-2,#f7f9fd);border:1px solid var(--line,#e2e7f0);font-size:13.5px;line-height:1.68;word-break:keep-all;overflow-wrap:anywhere;}
+.criteria-box .criteria-src{font-size:13px;color:var(--muted,#5c6677);}
+.criteria-box .criteria-links{margin:14px 0 0;font-size:13.5px;line-height:1.7;}
+.criteria-box a{font-weight:700;text-decoration:underline;color:var(--brand-ink,var(--v-ink,var(--blue-ink,var(--violet-ink,#1d4ed8))));}
+@media (max-width:480px){
+  .criteria-box h3{font-size:14.5px;}
+  .criteria-box li,.criteria-box p,.criteria-box .criteria-links{font-size:13.5px;}
+  .criteria-box .criteria-example{font-size:13px;padding:10px 11px;}
+  .criteria-box ul,.criteria-box ol{padding-left:17px;}
+}
 </style>
 <!-- ===== Google Analytics 4 (측정 ID: G-XKRL6XY9LJ) ===== -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-XKRL6XY9LJ"></script>
@@ -393,6 +411,41 @@ footer.site a{color:var(--muted)}
       <p><b>소비 궁합 테스트</b>는 나와 친구·연인이 평소 돈을 쓰는 방식이 얼마나 비슷하거나 다른지 가볍게 비교해 보는 재미 테스트예요. 나와 상대방에게 각각 5개 질문(총 10문항)에 답하거나, <b>유형으로 바로 고르기</b>로 두 사람의 소비 유형을 선택하면 <b>궁합 점수 %</b>가 나와요.</p>
       <p>소비 유형은 6가지 — 알뜰 다람쥐(저축형), 스마트 여우(가성비·혜택형), 플렉스 토끼(즉흥·행복 소비형), 안정 거북(예산·고정비형), 경험 나비(가치소비·자기계발형), 재테크 용(투자·자산형성형) — 중 하나로 분류돼요. 결과 화면에서는 두 유형의 <b>찰떡 포인트</b>, <b>충돌 포인트</b>, <b>더치페이·데이트 팁</b>을 확인하고 결과 이미지나 링크로 친구에게 공유할 수 있어요.</p>
       <p style="margin-bottom:0"><b>재미로 보는 궁합 테스트</b>이므로 실제 관계나 재무 상태를 평가하는 전문적 진단이 아니에요. 결과는 서로를 이해하는 가벼운 대화 소재로만 활용해 주세요.</p>
+    </div>
+  </section>
+
+  <!-- ================= 테스트 기준 · 출처 · 이용 방법 · 유의사항 ================= -->
+  <section aria-labelledby="sec-criteria">
+    <h2 class="section-title" id="sec-criteria">📏 테스트 기준 · 출처 · 이용 방법 · 유의사항</h2>
+    <div class="card criteria-box">
+    <h3>테스트 기준</h3>
+    <ul>
+      <li><b>유형 판정</b> — 나와 상대방이 각각 5문항(총 10문항)에 답하면, 답변별 가중치를 6가지 소비유형(알뜰 다람쥐·스마트 여우·플렉스 토끼·안정 거북·경험 나비·재테크 용)에 합산해 가장 높은 유형을 각자의 유형으로 정해요. ‘🎯 유형으로 바로 고르기’로 건너뛸 수도 있어요.</li>
+      <li><b>궁합 점수</b> — 두 유형의 조합(같은 유형 포함 21가지)마다 미리 정해 둔 궁합 점수(%)와 찰떡 포인트·충돌 포인트·더치페이·데이트 팁을 보여 줘요.</li>
+      <li><b>점수 구간</b> — 90% 이상 찰떡궁합 · 80~89% 환상의 궁합 · 70~79% 노력하면 빛나는 궁합 · 60~69% 조율이 필요한 궁합 · 60% 미만 상극 주의·대화 필수.</li>
+    </ul>
+
+    <h3>출처·근거</h3>
+    <ul class="criteria-src">
+      <li>알짜 도구함 자체 제작 문항·궁합표예요. 공인 심리검사나 관계·재무 상담 자료를 근거로 하지 않으며, 재미와 대화 소재로 보는 소비 성향 테스트예요.</li>
+      <li>궁합 점수는 두 유형 조합에 대해 작성한 고정 점수이며, 실제 두 사람의 관계나 재무 상태를 측정한 값이 아니에요.</li>
+    </ul>
+
+    <h3>이용 방법</h3>
+    <ol>
+      <li><b>나의 유형 검사</b> — 내 5문항에 답하고, 이어서 상대방의 5문항에 답하거나 ‘🎯 유형으로 바로 고르기’로 두 사람의 유형을 선택하세요.</li>
+      <li><b>결과 확인</b> — 궁합 점수와 찰떡 포인트·충돌 포인트·더치페이·데이트 팁을 확인하세요.</li>
+      <li><b>다른 조합 비교</b> — ‘다른 유형과의 궁합도 보기’에서 다른 유형 조합의 궁합 점수도 볼 수 있어요.</li>
+      <li><b>저장·공유</b> — ‘결과 이미지 저장’ 또는 ‘결과 텍스트+링크 복사’로 친구에게 공유하고, ‘내 소비 궁합 다시 테스트하기’로 다시 할 수 있어요.</li>
+    </ol>
+
+    <h3>유의사항</h3>
+    <ul>
+      <li>재미로 보는 소비 성향·궁합 테스트이며, 실제 관계나 재무 상태를 평가하는 전문적 진단이 아니에요. 결과는 서로를 이해하는 가벼운 대화 소재로만 활용해 주세요.</li>
+      <li>같은 질문에 서로 다르게 답해도 각자의 유형이 나오니, 결과가 다르다고 기분 상하지 않도록 가볍게 봐 주세요. 특정 금융상품·소비를 권유하지 않아요.</li>
+      <li>답변과 결과 계산은 브라우저 안에서만 처리되며 서버로 전송·저장되지 않아요. 공유 링크에는 두 유형의 영문 이름만 들어가요. 자세한 내용은 <a href="privacy.html">개인정보처리방침</a>을 확인하세요.</li>
+    </ul>
+    <p class="criteria-links">🧰 함께 쓰면 좋은 도구 — <a href="../spending-test/">30초 2027 소비유형·재테크 성향 테스트</a> · <a href="../wealth-2027/">2027 재물운 &amp; 돈 모이는 타입 테스트</a></p>
     </div>
   </section>
 

@@ -283,6 +283,24 @@ footer.site a:hover{text-decoration:underline}
 .rt-card .rt-desc{display:block; font-size:11.5px; line-height:1.45; color:var(--muted); margin-top:2px}
 .rt-card .rt-arrow{flex:none; color:var(--muted); font-weight:900; font-size:14px}
 .rt-card .rt-ext{display:inline-block; font-size:10px; font-weight:800; color:var(--muted); border:1px solid var(--line-strong); border-radius:999px; padding:0 6px; margin-left:4px; vertical-align:middle; white-space:nowrap}
+
+/* ===== 계산 기준·공식 출처·사용 방법·유의사항 (2026-12 콘텐츠 보강) ===== */
+.criteria-box{text-align:left;}
+.criteria-box h3{margin:18px 0 6px;font-size:15.5px;line-height:1.4;letter-spacing:-.02em;text-align:left;color:var(--text);}
+.criteria-box h3:first-of-type{margin-top:12px;}
+.criteria-box ul,.criteria-box ol{margin:0;padding-left:19px;text-align:left;}
+.criteria-box li{margin:5px 0;line-height:1.68;word-break:keep-all;overflow-wrap:anywhere;}
+.criteria-box p{margin:6px 0;line-height:1.68;word-break:keep-all;overflow-wrap:anywhere;}
+.criteria-box .criteria-example{margin:10px 0 0;padding:11px 13px;border-radius:10px;background:var(--surface-2,#f7f9fd);border:1px solid var(--line,#e2e7f0);font-size:13.5px;line-height:1.68;word-break:keep-all;overflow-wrap:anywhere;}
+.criteria-box .criteria-src{font-size:13px;color:var(--muted,#5c6677);}
+.criteria-box .criteria-links{margin:14px 0 0;font-size:13.5px;line-height:1.7;}
+.criteria-box a{font-weight:700;text-decoration:underline;color:var(--brand-ink,var(--v-ink,var(--blue-ink,var(--violet-ink,#1d4ed8))));}
+@media (max-width:480px){
+  .criteria-box h3{font-size:14.5px;}
+  .criteria-box li,.criteria-box p,.criteria-box .criteria-links{font-size:13.5px;}
+  .criteria-box .criteria-example{font-size:13px;padding:10px 11px;}
+  .criteria-box ul,.criteria-box ol{padding-left:17px;}
+}
 </style>
 <!-- ===== Google Analytics 4 (측정 ID: G-XKRL6XY9LJ) ===== -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-XKRL6XY9LJ"></script>
@@ -540,6 +558,46 @@ footer.site a:hover{text-decoration:underline}
       </table>
     </div>
     <p class="sub" style="margin-top:8px">※ 주휴시간 = 주 소정근로시간 ÷ 40 × 8시간(15시간 이상, 최대 8시간). 월 환산시간은 (주 소정근로시간 + 주휴시간) × 4.345주를 반올림한 값이라 사업장의 소수점 처리 방식에 따라 1시간 안팎 차이가 날 수 있어요. 209시간 = (40 + 8) × 365 ÷ 7 ÷ 12 ≈ 208.57시간.</p>
+  </section>
+
+  <!-- ================= 계산 기준 · 공식 출처 · 사용 방법 · 유의사항 ================= -->
+  <section class="card criteria-box" id="criteria" aria-labelledby="criteriaTitle">
+    <h2 id="criteriaTitle">📏 계산 기준 · 공식 출처 · 사용 방법 · 유의사항</h2>
+    <h3>계산 기준</h3>
+    <ul>
+      <li><b>2027년 최저임금</b> — 시간급 10,700원(고용노동부고시 제2026-60호). 일급 85,600원(8시간), 주급 513,600원(주 40시간 + 주휴 8시간), 월 환산액 2,236,300원(209시간), 연봉 환산 26,835,600원이에요.</li>
+      <li><b>209시간</b> — (주 40시간 + 주휴 8시간) × 365일 ÷ 7일 ÷ 12개월 ≈ 208.57시간을 반올림한 주 40시간 기준 월 환산시간이에요.</li>
+      <li><b>주휴수당</b> — 4주 평균 1주 소정근로시간이 15시간 이상이고 그 주의 소정근로일을 개근하면 발생해요. 주 40시간 이상은 8시간 × 시급, 40시간 미만은 (1주 소정근로시간 ÷ 40) × 8시간 × 시급으로 계산해요.</li>
+      <li><b>최저임금 미달 체크</b> — 월급(최저임금 산입 임금) ÷ 월 환산시간 = 시급을 10,700원과 비교해요. 연장·야간·휴일 가산수당, 연차 미사용수당, 현물 등 최저임금에 산입되지 않는 임금은 빼고 계산해요.</li>
+      <li><b>연차수당</b> — 통상시급 × 1일 소정근로시간(8시간) × 미사용 연차일수. 월급은 209시간으로 나눠 통상시급을 구해요.</li>
+    </ul>
+    <div class="criteria-example">
+      <b>예시</b> — 주 40시간·시급 10,700원이면 주휴수당 85,600원, 월 환산 2,236,300원이에요. 주 20시간이면 주휴수당 (20 ÷ 40) × 8시간 × 10,700원 = 42,800원이에요. 월급 2,236,300원(209시간)이면 통상시급 10,700원이고, 미사용 연차 5일의 연차수당은 85,600원 × 5일 = 428,000원이에요.
+    </div>
+
+    <h3>공식 출처</h3>
+    <ul class="criteria-src">
+      <li>고용노동부고시 제2026-60호 「2027년 적용 최저임금」(2026년 8월 5일 고시, 2027년 1월 1일~12월 31일 적용), 최저임금위원회(minimumwage.go.kr)</li>
+      <li>「근로기준법」 제55조(주휴일)·제60조(연차 유급휴가), 같은 법 시행령 제30조, 「최저임금법 시행령」 제5조(최저임금 산입 범위) — 국가법령정보센터(law.go.kr)</li>
+      <li>최저임금 산입 임금·주휴수당 안내 — 고용노동부(1350 상담, moel.go.kr)</li>
+    </ul>
+
+    <h3>사용 방법</h3>
+    <ol>
+      <li><b>① 시급·주휴수당</b> — 시급과 1주 근무시간을 넣으면 주휴시간·주휴수당·월 환산액을 계산해요. 주 40시간이면 85,600원, 주 20시간이면 42,800원이에요.</li>
+      <li><b>② 월급 환산·미달 체크</b> — 월급(세전)을 넣으면 월 환산시간으로 나눈 시급이 10,700원 이상인지, 부족분은 얼마인지 보여 줘요.</li>
+      <li><b>③ 연차수당</b> — 월급 또는 시급으로 입력하고 미사용 연차 일수를 넣으면 연차수당을 계산해요. 월급은 209시간 기준이에요.</li>
+      <li><b>결과 저장</b> — 결과 링크(?pay·?hours)를 복사해 두면 같은 조건으로 다시 열 수 있어요.</li>
+    </ol>
+
+    <h3>유의사항</h3>
+    <ul>
+      <li>근로기준법·최저임금법 기준을 단순화한 <b>참고용 계산</b>이에요. 실제 급여는 근무 형태·취업규칙·수습 감액(1년 이상 계약·수습 3개월 이내, 단순노무직 제외)·최저임금 산입 범위·소수점 처리 방식에 따라 달라질 수 있어요.</li>
+      <li>연차 유급휴가와 연차수당은 상시 5인 이상 사업장 기준이에요. 취업규칙 등에 평균임금으로 정한 별도 기준이 있으면 그에 따르고, 없으면 통상임금으로 계산해요.</li>
+      <li>주휴수당은 4주 평균을 기준으로 하고, 지각·조퇴는 결근으로 보지 않아요. 15시간 미만이면 주휴수당이 발생하지 않아요.</li>
+      <li>모든 결과는 참고용이에요. 임금 관련 최종 확인은 고용노동부 상담(국번없이 1350)이나 공식 안내를 함께 확인하세요.</li>
+    </ul>
+    <p class="criteria-links">🧰 함께 쓰면 좋은 도구 — <a href="../kr-calculator/">2027 실수령액·연말정산·실업급여 계산기</a> · <a href="../holiday-2027/">2027년 공휴일·황금연휴 연차 계산기</a></p>
   </section>
 
   <!-- ================= FAQ ================= -->

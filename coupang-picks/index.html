@@ -299,6 +299,24 @@ footer.site a{color:var(--muted)}
   .spec-grid.five{grid-template-columns:repeat(3, 1fr)}
 }
 @media (prefers-reduced-motion: reduce){*{transition:none !important}}
+
+/* ===== 계산 기준·공식 출처·사용 방법·유의사항 (2026-12 콘텐츠 보강) ===== */
+.criteria-box{text-align:left;}
+.criteria-box h3{margin:18px 0 6px;font-size:15.5px;line-height:1.4;letter-spacing:-.02em;text-align:left;color:var(--text);}
+.criteria-box h3:first-of-type{margin-top:12px;}
+.criteria-box ul,.criteria-box ol{margin:0;padding-left:19px;text-align:left;}
+.criteria-box li{margin:5px 0;line-height:1.68;word-break:keep-all;overflow-wrap:anywhere;}
+.criteria-box p{margin:6px 0;line-height:1.68;word-break:keep-all;overflow-wrap:anywhere;}
+.criteria-box .criteria-example{margin:10px 0 0;padding:11px 13px;border-radius:10px;background:var(--surface-2,#f7f9fd);border:1px solid var(--line,#e2e7f0);font-size:13.5px;line-height:1.68;word-break:keep-all;overflow-wrap:anywhere;}
+.criteria-box .criteria-src{font-size:13px;color:var(--muted,#5c6677);}
+.criteria-box .criteria-links{margin:14px 0 0;font-size:13.5px;line-height:1.7;}
+.criteria-box a{font-weight:700;text-decoration:underline;color:var(--brand-ink,var(--v-ink,var(--blue-ink,var(--violet-ink,#1d4ed8))));}
+@media (max-width:480px){
+  .criteria-box h3{font-size:14.5px;}
+  .criteria-box li,.criteria-box p,.criteria-box .criteria-links{font-size:13.5px;}
+  .criteria-box .criteria-example{font-size:13px;padding:10px 11px;}
+  .criteria-box ul,.criteria-box ol{padding-left:17px;}
+}
 </style>
 <!-- ===== Google Analytics 4 (측정 ID: G-XKRL6XY9LJ) ===== -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-XKRL6XY9LJ"></script>
@@ -948,6 +966,45 @@ footer.site a{color:var(--muted)}
     -->
     <div class="ad-placeholder"><strong>광고 영역 (하단)</strong><span>Google AdSense — 광고 단위 발급 후 코드 교체</span></div>
   </aside>
+
+  <!-- ================= 계산 기준 · 공식 출처 · 사용 방법 · 유의사항 ================= -->
+  <section class="card criteria-box" id="criteria" aria-labelledby="criteriaTitle">
+    <h2 id="criteriaTitle">📏 계산 기준 · 공식 출처 · 사용 방법 · 유의사항</h2>
+    <h3>계산 기준</h3>
+    <ul>
+      <li><b>월 추가 사용량</b> — 소비전력(W) ÷ 1,000 × 하루 사용 시간 × 월 사용 일수 = 월 추가 전력량(kWh). 여기에 지금 월 사용량을 더한 값으로 주택용 전기요금을 계산해요.</li>
+      <li><b>주택용 요금표(누진제)</b> — 기본요금 + 전력량요금을 구간별로 계산해요. 주택용 저압은 1단계 200kWh 이하 910원·120.0원/kWh, 2단계 400kWh 이하 1,600원·214.6원/kWh, 3단계 400kWh 초과 7,300원·307.3원/kWh이고, 고압은 730원/1,260원/6,060원과 105.0원/174.0원/242.3원/kWh예요. 7~8월(하계)은 구간이 300kWh·450kWh로 넓어져요.</li>
+      <li><b>기타 요금·세금</b> — 기후환경요금 9원/kWh + 연료비조정단가 +5원/kWh(2026년 4분기 기준), 부가가치세 10%, 전력산업기반기금 2.7%를 더해요. 12~2월·7~8월에 월 1,000kWh를 넘으면 초과분에 슈퍼유저 요금(저압 736.2원·고압 601.3원/kWh)이 붙어요.</li>
+      <li><b>가성비(총소유비용) 계산기</b> — 월 전기세 = 소비전력 × 하루 사용 분 ÷ 60 × 월 사용 일수 ÷ 1,000 × 전기 단가(기본 220원/kWh 가정). 월 감가상각 = 구매가 ÷ 사용 기간(개월). 총소유비용 = 구매가 + 월 전기세 × 사용 개월.</li>
+    </ul>
+    <div class="criteria-example">
+      <b>예시</b> — 전기요 60W를 하루 8시간·월 30일 틀면 14.4kWh가 추가돼요. 기존 사용량 250kWh인 가구(주택용 저압) 기준 누진제를 반영하면 월 약 <b>3,700원</b>이 더 나와요. 같은 조건에서 온풍기 1,500W는 360kWh가 추가되어 월 약 <b>12만 원</b>이 늘어나요.
+    </div>
+
+    <h3>공식 출처</h3>
+    <ul class="criteria-src">
+      <li>한국전력공사 한전ON 「주택용 전기요금표」(2023년 5월 16일 시행 요율, 2026년 12월 확인) 및 「기본공급약관」 제67조 — 누진 구간·기본요금·전력량요금, 기후환경요금(9원/kWh), 연료비조정요금</li>
+      <li>연료비조정단가 +5원/kWh — 한국전력공사 분기별 연료비조정단가 공시(2026년 4분기)</li>
+      <li>전력산업기반기금 2.7% — 「전기사업법 시행령」 제36조, 부가가치세 10% — 「부가가치세법」</li>
+      <li>반려동물 관리 정보 — 수의사 상담 및 각 제품 안내서, 공공기관 반려동물 안내 자료를 참고</li>
+    </ul>
+
+    <h3>사용 방법</h3>
+    <ol>
+      <li><b>난방용품 전기세</b> — 기기 프리셋(전기요·가습기·전기히터·온풍기·대형 히터)을 고르거나 소비전력(W)을 직접 넣고, 하루 사용 시간·월 사용 일수·지금 월 전기 사용량·계약 종류(주택용 저압/고압)·계절을 선택하세요.</li>
+      <li><b>결과 비교</b> — 한 달 추가 전기세와 요금 항목별 내역을 확인하고, 같은 조건에서 기기별 월 전기세 비교표로 낮은 소비전력 제품과 비교해 보세요.</li>
+      <li><b>가성비 계산·제품 확인</b> — 🧮 가성비 계산기에 구매가·소비전력·사용 시간을 넣어 총소유비용을 비교하고, 추천 카드의 쿠팡 링크에서 실제 판매가·재고를 확인하세요.</li>
+    </ol>
+
+    <h3>유의사항</h3>
+    <ul>
+      <li>전기요금 계산 결과는 한국전력 주택용 요금표를 바탕으로 한 <b>참고용 모의 계산</b>이에요. 실제 고지서 금액은 검침일·복지 할인·대가족 할인·자동이체 할인·TV 수신료·아파트 공용 전기료 등에 따라 달라질 수 있어요.</li>
+      <li>기후환경요금·연료비조정단가는 바뀔 수 있고, 지금 월 사용량을 모르면 250kWh를 기준으로 계산해요. 고지서의 ‘전월 사용량’을 넣으면 더 정확해요.</li>
+      <li>제품 가격·스펙·재고는 판매처(쿠팡) 기준으로 수시로 바뀌므로 구매 전 상품 페이지를 확인하세요. 반려동물 건강·약품·급여 방법은 수의사 및 제품 안내를 우선하세요.</li>
+      <li>이 페이지의 추천 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 본 사이트는 쿠팡의 공식 사이트가 아니에요.</li>
+    </ul>
+    <p class="criteria-links">🧰 함께 쓰면 좋은 도구 — <a href="../life-calc/">직장인·자취생 생활비 절약 계산기 3종</a> · <a href="../kr-calculator/">2027 실수령액·연말정산·실업급여 계산기</a></p>
+  </section>
 
   <section class="faq" aria-labelledby="faq-title">
     <h2 id="faq-title" style="font-size:20px; margin:24px 0 8px; letter-spacing:-.02em;">자주 묻는 질문</h2>

@@ -255,6 +255,24 @@ footer.site a{color:var(--muted)}
 .rt-card .rt-desc{display:block; font-size:11.5px; line-height:1.45; color:var(--muted); margin-top:1px}
 .rt-card .rt-arrow{flex:none; color:var(--muted); font-weight:900}
 .rt-card .rt-ext{display:inline-block; font-size:10px; font-weight:800; color:var(--muted); border:1px solid var(--line-strong); border-radius:999px; padding:0 6px; margin-left:4px; vertical-align:middle; white-space:nowrap}
+
+/* ===== 계산 기준·공식 출처·사용 방법·유의사항 (2026-12 콘텐츠 보강) ===== */
+.criteria-box{text-align:left;}
+.criteria-box h3{margin:18px 0 6px;font-size:15.5px;line-height:1.4;letter-spacing:-.02em;text-align:left;color:var(--text);}
+.criteria-box h3:first-of-type{margin-top:12px;}
+.criteria-box ul,.criteria-box ol{margin:0;padding-left:19px;text-align:left;}
+.criteria-box li{margin:5px 0;line-height:1.68;word-break:keep-all;overflow-wrap:anywhere;}
+.criteria-box p{margin:6px 0;line-height:1.68;word-break:keep-all;overflow-wrap:anywhere;}
+.criteria-box .criteria-example{margin:10px 0 0;padding:11px 13px;border-radius:10px;background:var(--surface-2,#f7f9fd);border:1px solid var(--line,#e2e7f0);font-size:13.5px;line-height:1.68;word-break:keep-all;overflow-wrap:anywhere;}
+.criteria-box .criteria-src{font-size:13px;color:var(--muted,#5c6677);}
+.criteria-box .criteria-links{margin:14px 0 0;font-size:13.5px;line-height:1.7;}
+.criteria-box a{font-weight:700;text-decoration:underline;color:var(--brand-ink,var(--v-ink,var(--blue-ink,var(--violet-ink,#1d4ed8))));}
+@media (max-width:480px){
+  .criteria-box h3{font-size:14.5px;}
+  .criteria-box li,.criteria-box p,.criteria-box .criteria-links{font-size:13.5px;}
+  .criteria-box .criteria-example{font-size:13px;padding:10px 11px;}
+  .criteria-box ul,.criteria-box ol{padding-left:17px;}
+}
 </style>
 <!-- ===== Google Analytics 4 (측정 ID: G-XKRL6XY9LJ) ===== -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-XKRL6XY9LJ"></script>
@@ -647,6 +665,51 @@ footer.site a{color:var(--muted)}
       <div class="change"><span class="ico" aria-hidden="true">☕</span><div><b>커피 주 3회 × 4,500원</b>주 13,500원 → 한 달 5.85만원, 1년이면 <b>70.2만원</b>. 텀블러·원두 할인으로 절반만 줄여도 연 35만원이 남아요.</div></div>
       <div class="change"><span class="ico" aria-hidden="true">📺</span><div><b>구독 2개 × 월 12,000원</b>한 달 2.4만원, 1년이면 <b>28.8만원</b>. 안 보는 구독을 정리하는 것만으로 바로 절약돼요.</div></div>
       <div class="change"><span class="ico" aria-hidden="true">🏦</span><div><b>절약액을 적금으로</b>세 항목 합계는 연 359만원. 절반(50%)만 줄여도 연 179.5만원, 이를 연 3.5% 단리 적금에 매월 넣으면 1년 만기 <b>약 182만원</b>(세후)이 돼요.</div></div>
+    </div>
+  </section>
+
+  <!-- ================= 계산 기준 · 공식 출처 · 사용 방법 · 유의사항 ================= -->
+  <section aria-labelledby="sec-criteria">
+    <h2 class="section-title" id="sec-criteria">📏 계산 기준 · 공식 출처 · 사용 방법 · 유의사항</h2>
+    <div class="card criteria-box">
+    <h3>계산 기준</h3>
+    <ul>
+      <li><b>전세 vs 월세</b> — 전세 월 실질 주거비 = 전세대출 이자(보증금 × 대출비율 × 연금리 ÷ 12) + 자기자본 기회비용((보증금 − 대출금) × 예금금리 ÷ 12) + 전세 관리비. 월세 월 실질 주거비 = 월세 + 월세 관리비 + 월세 보증금 기회비용(보증금 × 예금금리 ÷ 12). <b>손익분기 월세</b> = 전세 월 실질 주거비 − 월세 관리비 − 월세 보증금 기회비용.</li>
+      <li><b>예·적금</b> — 단리 기준이에요. 적금(매월 초 납입) 세전 이자 = 월 납입액 × 연이율 ÷ 12 × n(n+1) ÷ 2(12개월이면 78개월분), 예금(한 번에 거치) 세전 이자 = 거치액 × 연이율 × 개월 ÷ 12. 세후 이자 = 세전 이자 × (1 − 세율), 만기 실수령액 = 원금 + 세후 이자.</li>
+      <li><b>고정비 절약</b> — 1개월 = 52주 ÷ 12개월(약 4.33주)로 환산해요. 배달·커피·구독 지출 × 절약 비율로 1년·3년 절약액을 구하고, 절약액을 매월 단리 적금(기본 연 3.5%)에 넣었을 때의 세후 만기 금액(일반과세 15.4%)을 함께 계산해요.</li>
+      <li><b>과세 3종</b> — 일반과세 15.4%(이자소득세 14% + 지방소득세 1.4%), 세금우대 9.5%(농어가목돈마련저축 등 일부 상품), 비과세 0%(비과세종합저축 등 요건 충족 상품).</li>
+    </ul>
+    <div class="criteria-example">
+      <b>예시</b> — 전세 3억원(대출 80%·연 3.5%·관리비 10만원), 월세 보증금 5,000만원·월 80만원·관리비 10만원, 예금금리 연 3.0%이면 전세 월 95만원 vs 월세 월 102.5만원으로 <b>전세가 월 7.5만원(연 90만원) 유리</b>하고 손익분기 월세는 72.5만원이에요. 월 50만원·12개월·연 3.5% 적금은 세전 이자 113,750원에서 일반과세 세금 17,518원을 떼고 <b>세후 이자 96,233원</b>(만기 6,096,233원)이에요.
+    </div>
+
+    <h3>공식 출처</h3>
+    <ul class="criteria-src">
+      <li>이자소득 원천징수세율 14% — 「소득세법」 제129조 제1항(그 밖의 이자소득), 국세청(nts.go.kr)</li>
+      <li>개인지방소득세 1.4% — 「지방세법」 제103조의13(원천징수한 소득세액의 10%)</li>
+      <li>비과세종합저축 1인당 5,000만원 — 「조세특례제한법」 제88조의2(65세 이상 기초연금 수급자·장애인 등 요건 충족자, 2028년 12월 31일까지 가입)</li>
+      <li>금융소득종합과세 기준 연 2,000만원 — 「소득세법」 제14조, 국세청</li>
+      <li>전세대출 이자(주택임차차입금 원리금 상환액) 소득공제 — 「소득세법」 제52조 제4항(원리금 상환액의 40%, 연 400만원 한도, 무주택 세대주·국민주택규모 등 요건)</li>
+      <li>전세자금대출·전세보증 — 주택도시기금(1599-1600), 주택도시보증공사(HUG)·SGI서울보증 안내</li>
+      <li>예금·적금 금리 비교 — 금융감독원 금융상품통합비교공시, 은행별 상품설명서</li>
+    </ul>
+
+    <h3>사용 방법</h3>
+    <ol>
+      <li><b>탭 선택</b> — ① 전세 vs 월세, ② 예·적금, ③ 배달·커피·구독 고정비 중 계산할 항목을 고릅니다.</li>
+      <li><b>기본값 바꾸기</b> — 전세·월세 조건 또는 금액·기간·연이율, 고정비 지출과 절약 비율을 내 상황에 맞게 입력하면 결과와 계산식이 바로 바뀌어요.</li>
+      <li><b>비교해서 읽기</b> — 전세 탭은 월 실질 주거비·손익분기 월세·손익분기 전세대출 금리를, 예·적금 탭은 일반·세금우대·비과세 3종의 세후 이자를 나란히 보여 줘요.</li>
+      <li><b>기록하기</b> — 결과의 복사 버튼으로 계산 내역을 저장해 두고, 계약·가입 전에 거래 은행 공시 금리와 함께 비교하세요.</li>
+    </ol>
+
+    <h3>유의사항</h3>
+    <ul>
+      <li>금리 고정·단리·세율 일괄 적용을 가정한 <b>참고용 모의 계산</b>이에요. 실제 은행 이자는 납입일·만기일의 실제 일수, 우대금리, 복리 여부, 원천징수 절사 방식에 따라 몇천 원~수만 원 차이 날 수 있어요.</li>
+      <li>전세 vs 월세 계산에는 중개수수료·이사비·보증금 반환 지연·전세 사기 위험·대출 한도와 금리 변동·관리비 항목 차이·세제 효과가 반영되지 않았어요.</li>
+      <li>ISA·연금저축 등 세제혜택 계좌는 별도의 과세 방식과 납입 한도가 적용돼요. 이 계산기는 일반과세·세금우대·비과세 3종만 다뤄요.</li>
+      <li>2026년 12월 22일 기준 세율·제도를 확인해 반영했어요. 가입·계약 전에는 거래 은행, 국세청(126), 주택도시기금(1599-1600) 등 공식 안내를 확인하세요.</li>
+    </ul>
+    <p class="criteria-links">🧰 함께 쓰면 좋은 도구 — <a href="../loan-calc/">대출 이자·원리금 상환 &amp; 중도상환수수료 계산기</a> · <a href="../kr-calculator/">2027 실수령액·연말정산·실업급여 계산기</a></p>
     </div>
   </section>
 
