@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>모임·여행 N빵 정산기 · 더치페이 최소 송금 계산 | 알짜 도구함</title>
+<meta name="description" content="모임·여행·MT 회비를 차수별로 나눠 정산하세요. 불참자 제외, 술 안 마신 사람 가중치·고정 금액 빼기, 1원/100원/1,000원 단위 반올림, 최소 송금 횟수 그리디 정산, 카톡 복사·URL 링크 공유까지 무료로. 회원가입 없음, 입력값 서버 저장 없음.">
+<meta name="keywords" content="N빵 계산기, n빵 계산기, N분의1 계산기, 더치페이 계산기, 회비 정산 계산기, 모임 정산, 여행 경비 정산, MT 회비 정산, 술값 정산, 술 안 마신 사람 정산, 불참자 제외 정산, 가중치 정산, 최소 송금 정산, 송금 횟수 줄이기, 엔빵 정산기, 모임 회비 계산, 여행 가계부 정산, 카톡 정산 공유, 100원 단위 반올림, 1000원 단위 반올림, 연말 모임 회비, 설 모임 회비">
+<meta name="robots" content="index,follow">
+<meta name="author" content="알짜 도구함">
+<meta name="theme-color" content="#2563eb" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1119" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://alzzatools.com/daily-pick-tools/nbbang-calc/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%232563eb'/%3E%3Ctext x='50' y='69' font-size='56' text-anchor='middle' fill='white'%3E%F0%9F%A7%AE%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+
+<!-- ===== Open Graph / Twitter ===== -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="알짜 도구함">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="🧮 모임·여행 N빵 정산기 · 더치페이 최소 송금 계산">
+<meta property="og:description" content="차수별 지출·불참자 제외·술 안 마신 사람 가중치까지 반영하고, 최소 송금 목록과 카톡용 정산 내역을 자동으로 만들어 드려요.">
+<meta property="og:url" content="https://alzzatools.com/daily-pick-tools/nbbang-calc/">
+<meta property="og:image" content="https://alzzatools.com/daily-pick-tools/nbbang-calc/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="모임·여행 N빵 정산기 — 최소 송금으로 끝내는 더치페이 계산">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="🧮 모임·여행 N빵 정산기 · 더치페이 최소 송금 계산">
+<meta name="twitter:description" content="불참자·술 안 마신 사람도 반영하는 N빵 정산기. 최소 송금 목록과 카톡 복사·링크 공유까지 무료.">
+<meta name="twitter:image" content="https://alzzatools.com/daily-pick-tools/nbbang-calc/og.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+
+<!-- ===== Google AdSense (게시자 ID: ca-pub-1979534291922286) ===== -->
+<meta name="google-adsense-account" content="ca-pub-1979534291922286">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1979534291922286" crossorigin="anonymous"></script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "모임·여행 N빵 정산기 (더치페이·최소 송금 계산)",
+  "url": "https://alzzatools.com/daily-pick-tools/nbbang-calc/",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "All",
+  "inLanguage": "ko-KR",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "description": "모임·여행·MT 회비를 차수별로 입력해 참가자별 부담액과 최소 송금 목록을 계산하는 무료 N빵(더치페이) 정산기. 불참자 제외, 술 안 마신 사람 가중치·고정 금액 빼기, 1원/100원/1,000원 단위 반올림, 카톡 복사·URL 해시 공유를 지원한다.",
+  "featureList": [
+    "참가자 추가·삭제·이름 편집과 3명·4명·5명 원클릭 프리셋",
+    "차수별 지출 항목 여러 개 추가(항목명·금액·결제자·참여자 개별 선택)",
+    "불참자·늦참자 제외를 위한 항목별 참여자 체크",
+    "술 안 마신 사람 등 부분 부담을 위한 가중치와 고정 금액 빼기",
+    "가장 큰 채무자와 채권자를 짝짓는 그리디 최소 송금 목록",
+    "1원 정확 / 100원 / 1,000원 단위 반올림과 차액 부담자(결제자·총무) 선택",
+    "카톡에 붙여넣을 정산 내역 원클릭 복사와 URL 해시(#) 상태 공유",
+    "입력값 서버 저장 없음, 회원가입 없음"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type":"Question","name":"술 안 마신 사람은 N빵 정산에서 어떻게 빼나요?","acceptedAnswer":{"@type":"Answer","text":"술값처럼 일부만 내는 항목은 그 지출의 참여자에서 술을 안 마신 사람을 해제하면 돼요. 같은 식사라도 술값만 따로 빼고 싶다면 '1차 식사'와 '술값'을 별도 항목으로 나누거나, 해당 항목의 '일부만 다르게 부담'에서 술을 안 마신 사람의 가중치를 0.5처럼 낮추거나 고정 금액 빼기를 입력하세요."}},
+    {"@type":"Question","name":"불참자·늦참자를 제외하려면 어떻게 하나요?","acceptedAnswer":{"@type":"Answer","text":"각 지출 항목의 참여자 이름을 눌러 체크를 해제하면 그 항목의 부담액에서 빠져요. 1차만 참석한 사람은 1차 항목에만 체크가 남고, 2차부터 참석한 사람은 2차·3차 항목에만 체크되도록 항목별로 따로 설정할 수 있어요. 결제한 사람은 참여자에서 빠져 있어도 결제자로 지정할 수 있어요."}},
+    {"@type":"Question","name":"최소 송금 횟수는 어떻게 계산되나요?","acceptedAnswer":{"@type":"Answer","text":"참가자별로 '낸 돈 - 부담할 돈'을 구해 받을 사람(+)과 보낼 사람(-)을 나눈 다음, 가장 많이 보낼 사람과 가장 많이 받을 사람을 짝지어 가능한 큰 금액을 한 번에 이체하도록 반복하는 그리디 알고리즘을 사용해요. 보통 참가자 수보다 1번 적은 횟수 이하로 끝나며, 기본 예시(4명·총 180,000원)는 3번 송금으로 정산돼요."}},
+    {"@type":"Question","name":"100원·1,000원 단위 반올림 차액은 누가 부담하나요?","acceptedAnswer":{"@type":"Answer","text":"각 참가자의 부담할 돈(항목별 부담액 합계)을 100원 또는 1,000원 단위로 반올림한 뒤, 반올림 합계와 총 지출의 차액을 '결제자(가장 많이 결제한 사람)' 또는 '총무(참가자 명단의 첫 번째 사람)' 중 선택한 사람의 부담액에서 더하거나 빼서 총합을 정확히 맞춥니다. 예를 들어 기본 예시(총 180,000원)를 1,000원 단위로 반올림하면 나머지 3명은 47,000원씩, 부족한 차액 1,000원을 결제자 지민님이 더 부담해 지민님 부담은 39,000원이 돼요. 만약 지정된 사람의 부담액이 0원보다 작아질 만큼 차액이 크면 남은 차액은 다른 참여자 부담액에서 차감해 조정하며, 조정 내용은 결과 화면과 복사 문구에 표시돼요."}},
+    {"@type":"Question","name":"공유 링크만 보내면 상대방 화면에도 똑같이 열리나요?","acceptedAnswer":{"@type":"Answer","text":"네. 정산표 상태는 서버에 저장하지 않고 주소의 # 뒤에 base64url로 압축해 담아요. 링크를 받은 사람이 열면 같은 참가자·지출 내역이 그대로 복원됩니다. 다만 정산표가 너무 길어져 링크가 약 1,800자를 넘으면 링크 대신 '정산 내역 복사하기'를 사용하도록 안내해요. 링크에는 이름과 금액이 함께 담기니 공개된 곳에 올릴 때는 주의하세요."}},
+    {"@type":"Question","name":"가중치와 고정 금액 빼기는 어떻게 다른가요?","acceptedAnswer":{"@type":"Answer","text":"가중치는 부담 비율이에요. 100,000원을 4명이 나눌 때 가중치를 모두 1로 두면 25,000원씩이고, 한 사람을 0.5, 다른 한 사람을 1.5로 두면 각각 12,500원과 37,500원을 부담해요. 고정 금액 빼기는 특정 사람의 부담에서 정해진 금액을 먼저 빼고 그 금액을 다른 참여자들이 가중치 비율대로 다시 나눠 내는 방식이에요. 예를 들어 균등 4명 중 한 사람에게서 10,000원을 빼면 그 사람은 15,000원, 나머지 3명은 약 28,333원씩 냅니다."}},
+    {"@type":"Question","name":"참가자별 '낸 돈·부담할 돈·차액'과 1인 평균은 무슨 뜻인가요?","acceptedAnswer":{"@type":"Answer","text":"'낸 돈'은 그 사람이 실제로 결제한 금액의 합계, '부담할 돈'은 지출 항목별 분담액을 합친 금액(반올림을 선택하면 그 조정까지 반영)이에요. '차액'은 낸 돈에서 부담할 돈을 뺀 값으로, +면 받을 돈, -면 보낼 돈이에요. 1인 평균은 총 지출을 실제로 한 항목 이상에 참여한 사람 수로 나눈 단순 평균이에요."}},
+    {"@type":"Question","name":"입력한 이름과 금액이 서버에 저장되나요?","acceptedAnswer":{"@type":"Answer","text":"아니요. 모든 계산은 브라우저 안에서만 처리되며 서버로 전송하거나 데이터베이스에 저장하지 않아요. 페이지를 닫으면 입력값은 사라지고, 보관하고 싶다면 공유 링크를 복사하거나 '정산 내역 복사하기'로 텍스트를 저장해 두세요."}}
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type":"ListItem","position":1,"name":"알짜 도구함","item":"https://alzzatools.com/daily-pick-tools/"},
+    {"@type":"ListItem","position":2,"name":"모임·여행 N빵 정산기","item":"https://alzzatools.com/daily-pick-tools/nbbang-calc/"}
+  ]
+}
+</script>
+<!-- ===== Google Analytics 4 (측정 ID: G-XKRL6XY9LJ) ===== -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XKRL6XY9LJ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-XKRL6XY9LJ');
+</script>
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="logo" href="../"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M8 7h8M8 12h2M12 12h2M16 12h.01M8 16h2M12 16h2M16 16h.01"/></svg></span>알짜 도구함</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <span class="pill">모임 · 여행 · MT 회비 정산 · 서버 저장 없음</span>
+    <h1>모임·여행 N빵<br>정산기</h1>
+    <p>차수별 지출과 결제자를 넣으면 참가자별 부담액과 최소 송금 목록을 자동으로 계산해요. 불참자·술 안 마신 사람도 따로 반영하고, 결과는 카톡에 그대로 붙여넣거나 링크로 공유하세요.</p>
+    <div class="badges">
+      <span class="badge">무료</span>
+      <span class="badge">회원가입 없음</span>
+      <span class="badge">입력값 서버 저장 없음</span>
+      <span class="badge">카톡·링크 공유</span>
+    </div>
+  </section>
+
+  <div class="notice" id="hashNotice" role="status"></div>
+
+  <!-- ================= ① 참가자 ================= -->
+  <section class="card" id="people" aria-labelledby="peopleTitle">
+    <h2 id="peopleTitle"><span class="n">1</span>참가자</h2>
+    <p class="sub">정산할 사람 이름을 넣으세요. 3·4·5명 프리셋으로 바로 시작할 수 있어요.</p>
+    <div class="preset-row" role="group" aria-label="참가자 수 프리셋">
+      <button type="button" class="chip" id="preset3" data-count="3">기본 3명</button>
+      <button type="button" class="chip" id="preset4" data-count="4">기본 4명</button>
+      <button type="button" class="chip" id="preset5" data-count="5">기본 5명</button>
+    </div>
+    <div id="participantsList" class="participants"></div>
+    <div class="participants-foot">
+      <button type="button" class="btn secondary" id="addParticipantBtn">+ 참가자 추가</button>
+    </div>
+    <p class="left-note">최소 2명, 최대 12명까지 정산할 수 있어요. 이름을 바꾸면 결과와 공유 문구에 바로 반영돼요.</p>
+  </section>
+
+  <!-- ================= ② 지출 항목 ================= -->
+  <section class="card" id="expenses" aria-labelledby="expensesTitle">
+    <h2 id="expensesTitle"><span class="n">2</span>지출 항목</h2>
+    <p class="sub">차수별로 지출을 추가하세요. 항목마다 결제자와 참여자를 따로 고를 수 있어요.</p>
+    <div id="expensesList"></div>
+    <div class="expenses-foot">
+      <button type="button" class="btn secondary" id="addExpenseBtn">+ 지출 항목 추가</button>
+    </div>
+    <div class="tip-box">
+      <b>술값·불참자 처리 팁</b> — 항목의 참여자 이름을 눌러 체크를 해제하면 그 사람은 그 항목을 내지 않아요. 같은 식사라도 술을 안 마신 사람만 적게 내려면 <b>일부만 다르게 부담</b>에서 가중치를 낮추거나 고정 금액 빼기를 넣으세요.
+    </div>
+  </section>
+
+  <!-- ================= ③ 정산 결과 ================= -->
+  <section class="card" id="result" aria-labelledby="resultTitle">
+    <h2 id="resultTitle"><span class="n">3</span>정산 결과</h2>
+    <p class="sub" id="resultSub">입력값을 바꾸면 결과가 바로 다시 계산돼요.</p>
+
+    <div class="result-hero" aria-live="polite">
+      <span class="kicker" id="resKicker">총 지출</span>
+      <span class="big" id="resultTotal">180,000원</span>
+      <span class="subline" id="resultSubline">참여 4명 · 1인 평균 45,000원 · 3번 송금하면 끝나요</span>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><span id="statAvgLabel">1인 평균 (참여 4명)</span><b id="statAvg">45,000원</b></div>
+      <div class="stat"><span>필요한 송금</span><b id="statTransfers">3번</b></div>
+      <div class="stat"><span>참여 인원</span><b id="statPeople">4명</b></div>
+      <div class="stat"><span>지출 항목</span><b id="statItems">3건</b></div>
+    </div>
+
+    <div class="round-box">
+      <div class="field-head">
+        <span class="flabel" id="roundLabel">자투리(단수) 처리</span>
+        <span class="field-hint">부담할 돈 반올림</span>
+      </div>
+      <div class="seg" id="roundingGroup" role="group" aria-labelledby="roundLabel">
+        <button type="button" data-unit="1" aria-pressed="true">1원 정확</button>
+        <button type="button" data-unit="100" aria-pressed="false">100원 단위</button>
+        <button type="button" data-unit="1000" aria-pressed="false">1,000원 단위</button>
+      </div>
+      <div class="bearer-row" id="bearerRow" hidden>
+        <span class="bearer-label">반올림 차액 부담</span>
+        <div class="seg" id="bearerGroup" role="group" aria-label="반올림 차액 부담자">
+          <button type="button" data-bearer="payer" aria-pressed="true">결제자</button>
+          <button type="button" data-bearer="treasurer" aria-pressed="false">총무</button>
+        </div>
+      </div>
+      <p class="round-note" id="roundingNote">1원 단위까지 정확하게 계산해요.</p>
+    </div>
+
+    <h3>누가 누구에게 보내면 되나요?</h3>
+    <p class="sub" id="transferSub">받을 사람과 보낼 사람을 큰 금액부터 짝지어 송금 횟수를 줄였어요.</p>
+    <ul class="transfers" id="transfersList" aria-label="송금 목록"></ul>
+
+    <h3>참가자별 정산표</h3>
+    <div class="table-wrap">
+      <table class="summary" id="summaryTable">
+        <caption class="sr-only">참가자별 낸 돈, 부담할 돈, 정산 차액</caption>
+        <colgroup>
+          <col style="width:23%">
+          <col style="width:27%">
+          <col style="width:26%">
+          <col style="width:24%">
+        </colgroup>
+        <thead>
+          <tr><th scope="col">참가자</th><th scope="col">낸 돈</th><th scope="col">부담할 돈</th><th scope="col">차액</th></tr>
+        </thead>
+        <tbody id="summaryBody"></tbody>
+      </table>
+    </div>
+    <p class="table-note" id="tableNote">차액이 +면 받을 돈, −면 보낼 돈이에요. 부담할 돈은 항목별 분담액을 합친 금액이에요.</p>
+  </section>
+
+  <div class="ad-wrap" aria-label="광고">
+    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1979534291922286" data-ad-slot="3333333333" data-ad-format="auto" data-full-width-responsive="true"></ins>
+    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  </div>
+
+  <!-- ================= ④ 공유 ================= -->
+  <section class="card" id="share" aria-labelledby="shareTitle">
+    <h2 id="shareTitle"><span class="n">4</span>정산 내역 복사·공유</h2>
+    <p class="sub">아래 미리보기를 카톡·문자에 그대로 붙여넣거나, 정산표 링크를 복사해 보내세요. 정산 내용은 서버에 저장되지 않고 주소의 # 뒤에만 담겨요.</p>
+    <pre class="share-preview" id="sharePreview" aria-label="정산 내역 미리보기"></pre>
+    <div class="share-btns">
+      <button type="button" class="btn primary" id="copyShareBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+        <span id="copyShareLabel">정산 내역 복사하기</span>
+      </button>
+      <button type="button" class="btn" id="copyLinkBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l2-2a5 5 0 0 0-7-7l-1.2 1.2"/><path d="M14 11a5 5 0 0 0-7.5-.5l-2 2a5 5 0 0 0 7 7l1.2-1.2"/></svg>
+        <span>공유 링크 복사</span>
+      </button>
+    </div>
+    <p class="link-status" id="linkStatus">정산표 상태가 주소의 # 뒤에 담겨요. 링크를 받은 사람은 같은 정산표를 그대로 열 수 있어요.</p>
+    <p class="left-note">링크에는 참가자 이름과 금액이 함께 담기니 공개된 곳에 올릴 때는 주의하세요.</p>
+  </section>
+
+  <!-- ================= ⑤ 계산 기준 ================= -->
+  <section class="card criteria-box" id="criteria" aria-labelledby="criteriaTitle">
+    <h2 id="criteriaTitle">계산 기준 · 정산 방식</h2>
+    <p class="sub">이 도구는 외부 요금·법령 데이터 없이 입력한 금액과 비율만으로 계산해요. 아래 기준을 그대로 코드로 옮겼어요.</p>
+
+    <h3>1. 항목별 부담액 — 가중치 분배</h3>
+    <p>각 지출 항목의 금액을 그 항목에 참여한 사람들의 <b>가중치 합</b>으로 나눕니다. 가중치 기본값은 1이고, 참여자마다 0~10 사이 소수(예: 0.5, 1.5)로 바꿀 수 있어요.</p>
+    <div class="formula">예: 100,000원을 4명이 나눌 때 가중치 <b>지민 0.5 · 성규 1 · 민수 1 · 하은 1.5</b>(합계 4) → 지민 12,500원 · 성규 25,000원 · 민수 25,000원 · 하은 37,500원</div>
+
+    <h3>2. 술 안 마신 사람 — 고정 금액 빼기</h3>
+    <p>특정 사람의 부담에서 <b>정해진 금액을 먼저 빼고</b>, 뺀 금액은 다른 참여자들이 자신의 가중치 비율대로 다시 나눠 냅니다. 한 사람의 기본 부담액보다 큰 금액은 뺄 수 없고, 참여자가 1명뿐일 때는 고정 금액 빼기가 적용되지 않아요.</p>
+    <div class="formula">예: 100,000원을 4명이 균등하게 나눌 때 지민에게서 <b>10,000원 빼기</b> → 지민 15,000원, 나머지 3명 약 28,333원씩</div>
+    <p>술값처럼 <b>아예 안 내는 항목</b>은 그 지출의 참여자 체크를 해제하는 게 가장 간단해요. 예를 들어 '2차 술자리 60,000원'에 술 마신 3명만 참여시키면 술 안 마신 사람의 부담은 0원이에요.</p>
+
+    <h3>3. 1원 단위 최대잔여법</h3>
+    <p>항목별 부담액을 원 단위로 내림한 뒤, 남는 1원은 소수부가 가장 큰 참여자부터 차례로 배분해요(소수부가 같으면 참가자 명단 순서). 그래서 항목별 부담액 합계는 입력한 금액과 <b>1원도 차이 없이</b> 같아요.</p>
+
+    <h3>4. 100원·1,000원 단위 반올림</h3>
+    <p>각 참가자의 <b>부담할 돈</b>(항목별 부담액 합계)을 선택한 단위에서 가장 가까운 금액으로 반올림해요(정확히 중간이면 올림). 반올림한 부담액 합계와 총 지출의 차이, 즉 <b>차액</b>은 결제자 또는 총무의 부담액에서 더하거나 빼서 합계를 총 지출과 똑같이 맞춰요.</p>
+    <ul>
+      <li><b>결제자</b> — 가장 많이 결제한 사람(동률이면 참가자 명단 순서)이 차액을 더 부담하거나 더 받아요.</li>
+      <li><b>총무</b> — 참가자 명단의 첫 번째 사람이 차액을 더 부담하거나 더 받아요.</li>
+    </ul>
+    <div class="formula">예: 기본 예시(총 180,000원)의 1원 정확 부담액은 지민 38,000 · 성규 47,334 · 민수 47,333 · 하은 47,333원이에요. 1,000원 단위로 반올림하면 지민 38,000 · 성규 47,000 · 민수 47,000 · 하은 47,000원으로 합계 179,000원이 되고, 부족한 차액 1,000원을 결제자 지민님이 더 부담해 지민님 부담은 <b>39,000원</b>이 돼요. 이때 받을 돈은 지민 <b>81,000원</b> · 성규 15,000원 · 민수 19,000원 · 하은 47,000원이에요.</div>
+    <p>만약 차액이 커서 지정된 부담자의 부담액이 0원보다 작아질 상황이면, 그 사람은 0원까지만 빼고 남은 차액은 부담액이 큰 다른 참여자부터 차감해 조정해요. 이 경우에도 부담할 돈이 음수가 되지 않고 합계는 총 지출과 같아요.</p>
+
+    <h3>5. 최소 송금(그리디 정산) 알고리즘</h3>
+    <p>정산 후 <b>받을 사람(+)</b>과 <b>보낼 사람(−)</b>을 나눈 뒤, 보낼 금액이 가장 큰 사람과 받을 금액이 가장 큰 사람을 짝지어 둘 중 작은 금액을 한 번에 이체하도록 반복합니다. 한쪽이 0원이 되면 다음 사람과 짝지어요. 보통 참가자 수보다 1번 적은 횟수 이하로 끝나요.</p>
+    <p>이 방식은 대부분의 모임에서 불필요한 송금을 크게 줄여 주지만, 모든 조합을 탐색하는 방식은 아니라 수학적으로 항상 최소 횟수를 보장하지는 않아요(참고: 최소 송금 횟수 문제는 일반적으로 계산이 어려운 문제입니다).</p>
+
+    <h3>6. 1인 평균과 참여 기준</h3>
+    <p>1인 평균은 <b>총 지출 ÷ 실제로 금액이 있는 항목에 한 번 이상 참여한 사람 수</b>로 계산한 단순 평균이에요. 가중치나 고정 빼기로 부담액이 달라도 평균에는 반영하지 않아요.</p>
+
+    <p class="criteria-links">함께 쓰면 좋은 도구 — <a href="../life-calc/">직장인·자취생 생활비 절약 계산기 3종</a> · <a href="../spending-test/">30초 2027 소비유형·재테크 성향 테스트</a></p>
+  </section>
+
+  <!-- ================= ⑥ 사용 방법 ================= -->
+  <section class="card criteria-box" id="howto" aria-labelledby="howtoTitle">
+    <h2 id="howtoTitle">사용 방법과 유의사항</h2>
+    <h3>사용 방법</h3>
+    <ol>
+      <li><b>참가자 넣기</b> — 1번 영역에서 [기본 3명·4명·5명]을 누르거나 [+ 참가자 추가]로 이름을 넣으세요. 이름은 직접 고쳐도 돼요.</li>
+      <li><b>지출 항목 추가</b> — 2번 영역에서 [+ 지출 항목 추가]를 누르고 항목명(예: 1차 고기집), 금액, 결제자를 입력하세요.</li>
+      <li><b>참여자 고르기</b> — 그 항목을 함께 부담하는 사람만 이름을 눌러 켜 두세요. 불참자·늦참자는 체크를 끄면 돼요.</li>
+      <li><b>부분 부담 설정</b> — 술을 안 마신 사람 등이 있으면 <b>일부만 다르게 부담</b>을 열어 가중치나 고정 금액 빼기를 입력하세요.</li>
+      <li><b>자투리 처리</b> — 3번 영역에서 1원 정확·100원 단위·1,000원 단위 중 고르고, 반올림 시 차액 부담자(결제자·총무)를 정하세요.</li>
+      <li><b>공유하기</b> — 4번 영역에서 [정산 내역 복사하기]를 눌러 카톡에 붙여넣거나, [공유 링크 복사]로 링크를 보내세요.</li>
+    </ol>
+
+    <h3>유의사항</h3>
+    <ul>
+      <li>모든 계산은 <b>참고용</b>이에요. 실제 송금 전에는 참가자와 금액을 한 번 더 확인하세요.</li>
+      <li>부동소수점 오차를 줄이려고 항목별 합계는 최대잔여법으로 1원까지 맞추지만, 가중치·고정 빼기가 복잡한 경우 사람마다 1원씩 차이가 날 수 있어요.</li>
+      <li>반올림(100원·1,000원 단위)을 선택하면 <b>부담할 돈</b>을 먼저 반올림한 뒤 차액 조정이 반영돼요. 항목별 원래 부담액과 다를 수 있고, 결제한 금액이 단위에 맞지 않으면 받을 돈·보낼 돈에 끝자리가 남을 수 있어요.</li>
+      <li>같은 이름을 여러 명이 써도 계산은 되지만, 누가 누구인지 헷갈릴 수 있으니 구분되는 이름을 권해요.</li>
+      <li>공유 링크에는 입력한 이름·금액이 인코딩되어 들어가요. 링크 길이가 약 1,800자를 넘으면 링크 대신 정산 내역 복사를 이용하세요.</li>
+      <li>서버나 브라우저 저장소에 자동 저장하지 않아요. 페이지를 닫기 전에 링크나 정산 내역을 복사해 두세요.</li>
+    </ul>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section class="card faq" id="faq" aria-labelledby="faqTitle">
+    <h2 id="faqTitle">자주 묻는 질문</h2>
+    <details>
+      <summary>술 안 마신 사람은 N빵 정산에서 어떻게 빼나요?</summary>
+      <p>술값처럼 일부만 내는 항목은 그 지출의 참여자에서 술을 안 마신 사람을 해제하면 돼요. 같은 식사라도 술값만 따로 빼고 싶다면 '1차 식사'와 '술값'을 별도 항목으로 나누거나, 해당 항목의 <b>일부만 다르게 부담</b>에서 술을 안 마신 사람의 가중치를 0.5처럼 낮추거나 고정 금액 빼기를 입력하세요.</p>
+    </details>
+    <details>
+      <summary>불참자·늦참자를 제외하려면 어떻게 하나요?</summary>
+      <p>각 지출 항목의 참여자 이름을 눌러 체크를 해제하면 그 항목의 부담액에서 빠져요. 1차만 참석한 사람은 1차 항목에만, 2차부터 참석한 사람은 2차·3차 항목에만 체크가 남도록 항목별로 따로 설정할 수 있어요. <b>결제한 사람은 참여자에서 빠져 있어도 결제자로 지정할 수 있어요.</b></p>
+    </details>
+    <details>
+      <summary>최소 송금 횟수는 어떻게 계산되나요?</summary>
+      <p>참가자별로 '낸 돈 − 부담할 돈'을 구해 받을 사람(+)과 보낼 사람(−)을 나눈 다음, 가장 많이 보낼 사람과 가장 많이 받을 사람을 짝지어 가능한 큰 금액을 한 번에 이체하도록 반복하는 <b>그리디 알고리즘</b>을 사용해요. 보통 참가자 수보다 1번 적은 횟수 이하로 끝나며, 기본 예시(4명·총 180,000원)는 <b>3번 송금</b>으로 정산돼요.</p>
+    </details>
+    <details>
+      <summary>100원·1,000원 단위 반올림 차액은 누가 부담하나요?</summary>
+      <p>각 참가자의 <b>부담할 돈</b>(항목별 부담액 합계)을 100원 또는 1,000원 단위로 반올림한 뒤, 반올림 합계와 총 지출의 차액을 <b>결제자(가장 많이 결제한 사람)</b> 또는 <b>총무(참가자 명단의 첫 번째 사람)</b> 중 선택한 사람의 부담액에서 더하거나 빼서 총합을 정확히 맞춥니다. 예를 들어 기본 예시(총 180,000원)를 1,000원 단위로 반올림하면 나머지 3명은 47,000원씩, 부족한 차액 1,000원을 결제자 지민님이 더 부담해 지민님 부담은 39,000원이 돼요. 만약 지정된 사람의 부담액이 0원보다 작아질 만큼 차액이 크면 남은 차액은 다른 참여자 부담액에서 차감해 조정하며, 조정 내용은 결과 화면과 복사 문구에 표시돼요.</p>
+    </details>
+    <details>
+      <summary>공유 링크만 보내면 상대방 화면에도 똑같이 열리나요?</summary>
+      <p>네. 정산표 상태는 서버에 저장하지 않고 주소의 # 뒤에 base64url로 압축해 담아요. 링크를 받은 사람이 열면 같은 참가자·지출 내역이 그대로 복원됩니다. 다만 정산표가 너무 길어져 링크가 약 1,800자를 넘으면 링크 대신 <b>정산 내역 복사하기</b>를 사용하도록 안내해요. 링크에는 이름과 금액이 함께 담기니 공개된 곳에 올릴 때는 주의하세요.</p>
+    </details>
+    <details>
+      <summary>가중치와 고정 금액 빼기는 어떻게 다른가요?</summary>
+      <p><b>가중치</b>는 부담 비율이에요. 100,000원을 4명이 나눌 때 가중치를 모두 1로 두면 25,000원씩이고, 한 사람을 0.5, 다른 한 사람을 1.5로 두면 각각 12,500원과 37,500원을 부담해요. <b>고정 금액 빼기</b>는 특정 사람의 부담에서 정해진 금액을 먼저 빼고 그 금액을 다른 참여자들이 가중치 비율대로 다시 나눠 내는 방식이에요. 예를 들어 균등 4명 중 한 사람에게서 10,000원을 빼면 그 사람은 15,000원, 나머지 3명은 약 28,333원씩 냅니다.</p>
+    </details>
+    <details>
+      <summary>참가자별 '낸 돈·부담할 돈·차액'과 1인 평균은 무슨 뜻인가요?</summary>
+      <p><b>낸 돈</b>은 그 사람이 실제로 결제한 금액의 합계, <b>부담할 돈</b>은 지출 항목별 분담액을 합친 금액(반올림을 선택하면 그 조정까지 반영)이에요. <b>차액</b>은 낸 돈에서 부담할 돈을 뺀 값으로, +면 받을 돈, −면 보낼 돈이에요. 1인 평균은 총 지출을 실제로 한 항목 이상에 참여한 사람 수로 나눈 단순 평균이에요.</p>
+    </details>
+    <details>
+      <summary>입력한 이름과 금액이 서버에 저장되나요?</summary>
+      <p>아니요. 모든 계산은 브라우저 안에서만 처리되며 서버로 전송하거나 데이터베이스에 저장하지 않아요. 페이지를 닫으면 입력값은 사라지고, 보관하고 싶다면 공유 링크를 복사하거나 <b>정산 내역 복사하기</b>로 텍스트를 저장해 두세요.</p>
+    </details>
+
+    <p class="src">
+      <b>계산 기준 요약</b> — 항목별 가중 분배와 고정 금액 재분배, 1원 단위 최대잔여법, 100원·1,000원 단위 반올림 후 차액 부담자 조정, 그리디 채무 정산. 외부 법령·요금 데이터를 사용하지 않으며, 모든 결과는 참고용이에요. 이 페이지의 계산 방식은 2026년 12월 24일 기준입니다.
+    </p>
+  </section>
+
+  <!-- ================= 관련 도구 ================= -->
+  <section class="card related" id="related" aria-labelledby="relatedTitle">
+    <h2 id="relatedTitle">함께 쓰면 좋은 도구</h2>
+    <p class="sub">모임 전후로 함께 확인하면 좋은 무료 도구예요.</p>
+    <div class="rt-grid">
+      <a class="rt-card" href="../life-calc/" data-ga-event="related_tool_click" data-ga-tool="life-calc" data-ga-placement="related_tools">
+        <span class="rt-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>
+        <span class="rt-txt"><b>직장인·자취생 생활비 절약 계산기 3종</b><span class="rt-desc">전세 vs 월세 손익분기 · 예·적금 세후 이자 · 고정비 절약</span></span>
+        <span class="rt-arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="rt-card" href="../spending-test/" data-ga-event="related_tool_click" data-ga-tool="spending-test" data-ga-placement="related_tools">
+        <span class="rt-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><path d="M9 9h.01M15 9h.01"/></svg></span>
+        <span class="rt-txt"><b>30초 2027 소비유형·재테크 성향 테스트</b><span class="rt-desc">내 소비 습관과 돈 모으는 유형 확인</span></span>
+        <span class="rt-arrow" aria-hidden="true">→</span>
+      </a>
+    </div>
+  </section>
+
+  <p class="note">이 계산기는 입력한 금액과 비율을 바탕으로 한 참고용 정산 도구예요. 실제 송금 전에는 참가자와 금액을 한 번 더 확인해 주세요. 입력값은 서버에 저장되지 않습니다.</p>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p>© 2026 알짜 도구함 · 문의 <a href="mailto:sungkyulee8@gmail.com">sungkyulee8@gmail.com</a></p>
+    <p><a href="/about.html">소개</a> · <a href="/contact.html">문의하기</a> · <a href="privacy.html">개인정보처리방침</a> · <a href="terms.html">이용약관</a> · <a href="../">도구 모음 홈</a></p>
+  </div>
+</footer>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
