@@ -144,6 +144,7 @@ header.site{padding:22px 0 2px; text-align:center}
 .stat b{display:block; font-size:20px; line-height:1.2; font-weight:900; letter-spacing:-.03em}
 .stat b em{font-style:normal; font-size:13px; font-weight:800; margin-left:2px}
 .stat span{display:block; font-size:11.5px; color:var(--muted); margin-top:3px; line-height:1.35}
+.stat b span{display:inline; font-size:inherit; color:inherit; margin-top:0; line-height:inherit}
 .stat.s1 b{color:var(--blue-ink)} .stat.s2 b{color:var(--violet-ink)} .stat.s3 b{color:var(--teal-ink)} .stat.s4 b{color:var(--gold-ink)}
 
 /* 입력 필드 */
@@ -183,6 +184,7 @@ header.site{padding:22px 0 2px; text-align:center}
 @media (prefers-color-scheme: dark){ .chip[aria-pressed="true"]{color:#0d1119} }
 
 .parties{display:grid; grid-template-columns:1fr; gap:2px}
+.parties>*{min-width:0}
 @media (min-width:600px){ .parties{grid-template-columns:1fr 1fr; gap:10px} }
 .party{border:1px solid var(--line); border-radius:var(--radius); padding:12px 12px 2px; background:var(--surface-2); margin:8px 0}
 .party h3{margin:0 0 2px; font-size:16px; display:flex; align-items:center; gap:7px}
