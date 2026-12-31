@@ -247,6 +247,17 @@
   }
 
   /* ---------------- 렌더: 12개월 누적 저축 곡선 ---------------- */
+  function textWidth(t, size) {
+    var w = 0;
+    for (var k = 0; k < t.length; k++) {
+      var c = t.charCodeAt(k);
+      if (c === 32) w += size * 0.30;
+      else if (c >= 0x1100 && c <= 0xD7A3) w += size * 1.0;
+      else w += size * 0.58;
+    }
+    return w;
+  }
+
   function renderCurve(res) {
     var cum = res.monthly.cum;
     var W = 340, H = 200, L = 12, R = 16, T = 20, B = 28;
@@ -269,42 +280,86 @@
 
     var carMonths = res.monthly.carByMonth;
     var spMonth = res.specialAnnual > 0 ? res.specialMonth : 0;
+    var xMonths = [1, 3, 6, 9, 12];
 
+    /* 점 위치 모아 두기 (라벨 충돌 검사용) */
+    var dotPos = [];
     var dots = "";
     for (i = 1; i <= 12; i++) {
       var isCar = !!carMonths[i];
       var isSp = (i === spMonth);
-      var cls = "curve-dot" + (isSp ? " special" : (isCar ? " hit" : "")) + (i === 12 ? " end" : "");
       var r = (isCar || isSp) ? 3.9 : 2.4;
+      dotPos.push({ x: X(i), y: Y(cum[i]), r: r });
+      var cls = "curve-dot" + (isSp ? " special" : (isCar ? " hit" : "")) + (i === 12 ? " end" : "");
       dots += '<circle cx="' + X(i).toFixed(1) + '" cy="' + Y(cum[i]).toFixed(1) + '" r="' + r + '" class="' + cls + '">' +
         '<title>' + i + '월 누적 ' + esc(won(roundTo(cum[i]))) + (isSp ? " · 특별지출 " + esc(won(res.specialAnnual)) : "") +
         (isCar ? " · " + esc(res.monthly.labels[i] || "자동차세") + " " + esc(won(carMonths[i])) : "") + '</title></circle>';
     }
 
-    /* 이벤트 라벨 */
-    var labelsSvg = "";
-    var usedX = [];
-    function addLabel(month, text) {
-      var x = X(month), y = Y(cum[month]);
-      var anchor = month >= 10 ? "end" : (month <= 2 ? "start" : "middle");
-      var lx = month >= 10 ? x + 4 : (month <= 2 ? x - 4 : x);
-      var ly = y - 9;
-      if (ly < T - 4) ly = y + 15;
-      for (var u = 0; u < usedX.length; u++) {
-        if (Math.abs(usedX[u].x - lx) < 46 && Math.abs(usedX[u].y - ly) < 11) { ly = usedX[u].y > ly ? usedX[u].y + 11 : usedX[u].y - 11; }
+    /* 12월 누적값 라벨은 곡선이 비어 있는 왼쪽 위 모서리에 둔다 */
+    var endText = "12월 누적 " + shortMan(res.annualSavings);
+    var endW = textWidth(endText, 10.5);
+    var endX = L + 2, endY = 13;
+    var placed = [{ x0: endX - 1, x1: endX + endW + 2, y0: endY - 11, y1: endY + 4 }];
+    if (lo < 0) placed.push({ x0: L + 2, x1: L + 2 + textWidth("0원", 9) + 2, y0: yZero - 13, y1: yZero - 2 });
+
+    function hits(r) {
+      if (r.x0 < 2 || r.x1 > W - 2 || r.y0 < 2 || r.y1 > H - 4) return true;
+      for (var d = 0; d < dotPos.length; d++) {
+        var dp = dotPos[d];
+        if (r.x0 < dp.x + dp.r + 3.5 && r.x1 > dp.x - dp.r - 3.5 && r.y0 < dp.y + dp.r + 3.5 && r.y1 > dp.y - dp.r - 3.5) return true;
       }
-      usedX.push({ x: lx, y: ly });
-      labelsSvg += '<text x="' + lx.toFixed(1) + '" y="' + ly.toFixed(1) + '" text-anchor="' + anchor + '" class="curve-lbl hit">' + esc(text) + '</text>';
+      for (var q = 0; q < placed.length; q++) {
+        var pr = placed[q];
+        if (r.x0 < pr.x1 + 2 && r.x1 > pr.x0 - 2 && r.y0 < pr.y1 + 1.5 && r.y1 > pr.y0 - 1.5) return true;
+      }
+      for (var a = 0; a < xMonths.length; a++) {
+        var ax = X(xMonths[a]);
+        if (r.x0 < ax + 11 && r.x1 > ax - 11 && r.y0 < H - 3 && r.y1 > H - 18) return true;
+      }
+      return false;
+    }
+
+    var labelsSvg = "";
+    function placeLabel(month, text) {
+      var x = X(month), y = Y(cum[month]);
+      var w = textWidth(text, 9);
+      var cands = [
+        { ax: x, ay: y - 10, anchor: "middle" },
+        { ax: x + 8, ay: y + 4, anchor: "start" },
+        { ax: x - 8, ay: y + 4, anchor: "end" },
+        { ax: x, ay: y + 17, anchor: "middle" },
+        { ax: x, ay: y - 23, anchor: "middle" },
+        { ax: x + 10, ay: y - 12, anchor: "start" },
+        { ax: x - 10, ay: y - 12, anchor: "end" },
+        { ax: x + 10, ay: y + 14, anchor: "start" },
+        { ax: x - 10, ay: y + 14, anchor: "end" },
+        { ax: x, ay: y - 36, anchor: "middle" },
+        { ax: x, ay: y + 30, anchor: "middle" },
+        { ax: x, ay: y + 43, anchor: "middle" }
+      ];
+      var chosen = null, chosenRect = null;
+      for (var c = 0; c < cands.length; c++) {
+        var cd = cands[c];
+        var x0 = cd.anchor === "middle" ? cd.ax - w / 2 : (cd.anchor === "start" ? cd.ax : cd.ax - w);
+        var rect = { x0: x0, x1: x0 + w, y0: cd.ay - 9.5, y1: cd.ay + 2.5 };
+        if (!hits(rect)) { chosen = cd; chosenRect = rect; break; }
+      }
+      if (!chosen) {
+        chosen = cands[0];
+        chosenRect = { x0: chosen.ax - w / 2, x1: chosen.ax + w / 2, y0: chosen.ay - 9.5, y1: chosen.ay + 2.5 };
+      }
+      placed.push(chosenRect);
+      labelsSvg += '<text x="' + chosen.ax.toFixed(1) + '" y="' + chosen.ay.toFixed(1) + '" text-anchor="' + chosen.anchor + '" class="curve-lbl hit">' + esc(text) + '</text>';
     }
     if (res.car.hasCar && res.car.ok) {
-      if (res.car.prepay) addLabel(1, "1월 연납 " + shortMan(res.car.janTotal));
-      else { addLabel(6, "6월 자동차세"); addLabel(12, "12월 자동차세"); }
+      if (res.car.prepay) placeLabel(1, "1월 연납 " + shortMan(res.car.janTotal));
+      else { placeLabel(6, "6월 자동차세"); placeLabel(12, "12월 자동차세"); }
     }
-    if (spMonth) addLabel(spMonth, spMonth + "월 특별지출");
+    if (spMonth) placeLabel(spMonth, spMonth + "월 특별지출");
 
     /* x축 라벨 */
     var axis = "";
-    var xMonths = [1, 3, 6, 9, 12];
     for (i = 0; i < xMonths.length; i++) {
       var m = xMonths[i];
       axis += '<text x="' + X(m).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="' + (m === 12 ? "end" : "middle") + '" class="curve-axis">' + m + '월</text>';
@@ -315,10 +370,7 @@
       zeroLine = '<line x1="' + L + '" y1="' + yZero.toFixed(1) + '" x2="' + (W - R) + '" y2="' + yZero.toFixed(1) + '" class="curve-zero"></line>' +
         '<text x="' + (L + 2) + '" y="' + (yZero - 4).toFixed(1) + '" class="curve-axis">0원</text>';
     }
-    /* 마지막 값 라벨 */
-    var endLblY = Y(cum[12]) - 9;
-    if (endLblY < T - 4) endLblY = Y(cum[12]) + 15;
-    var endLabel = '<text x="' + (X(12) - 2).toFixed(1) + '" y="' + endLblY.toFixed(1) + '" text-anchor="end" class="curve-endlabel">' + esc(shortMan(res.annualSavings)) + '</text>';
+    var endLabel = '<text x="' + endX.toFixed(1) + '" y="' + endY.toFixed(1) + '" text-anchor="start" class="curve-endlabel">' + esc(endText) + '</text>';
 
     var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="1월부터 12월까지 누적 저축액 곡선. 12월 누적 ' + esc(won(res.annualSavings)) + '">' +
       '<defs><linearGradient id="curveFill" x1="0" y1="0" x2="0" y2="1">' +
@@ -333,18 +385,18 @@
     $("curveBox").innerHTML = svg;
 
     /* 이벤트 목록 */
-    var hits = [];
+    var hitsList = [];
     if (res.car.hasCar && res.car.ok) {
       if (res.car.prepay) {
-        hits.push('<li><b>1월</b><span>자동차세 1월 연납 ' + esc(won(res.car.annual)) + ' — 정기분 ' + esc(won(res.car.regularTotal)) + ' 대비 ' + esc(won(res.car.saving)) + ' 절약</span></li>');
+        hitsList.push('<li><b>1월</b><span>자동차세 1월 연납 ' + esc(won(res.car.annual)) + ' — 정기분 ' + esc(won(res.car.regularTotal)) + ' 대비 ' + esc(won(res.car.saving)) + ' 절약</span></li>');
       } else {
         var s0 = res.car.schedule[0], s1 = res.car.schedule[1];
-        hits.push('<li><b>6월</b><span>자동차세 정기분 1기 ' + esc(won(s0.amount)) + '</span></li>');
-        hits.push('<li><b>12월</b><span>자동차세 정기분 2기 ' + esc(won(s1.amount)) + ' — 1월 연납이면 연 ' + esc(won(res.car.saving)) + ' 절약</span></li>');
+        hitsList.push('<li><b>6월</b><span>자동차세 정기분 1기 ' + esc(won(s0.amount)) + '</span></li>');
+        hitsList.push('<li><b>12월</b><span>자동차세 정기분 2기 ' + esc(won(s1.amount)) + ' — 1월 연납이면 연 ' + esc(won(res.car.saving)) + ' 절약</span></li>');
       }
     }
     if (res.specialAnnual > 0) {
-      hits.push('<li><b>' + res.specialMonth + '월</b><span>경조사·특별지출 ' + esc(won(res.specialAnnual)) + '</span></li>');
+      hitsList.push('<li><b>' + res.specialMonth + '월</b><span>경조사·특별지출 ' + esc(won(res.specialAnnual)) + '</span></li>');
     }
     /* 누적 저축이 가장 낮은 달 */
     var lowMonth = 1;
@@ -356,9 +408,9 @@
       }
     }
     if (spMonth === lowMonth) lowReason = (lowReason ? lowReason + "에 특별지출까지 겹친 달" : "특별지출이 있는 달");
-    hits.push('<li><b>참고</b><span>누적 저축이 가장 적은 달은 ' + lowMonth + '월(' + esc(won(roundTo(cum[lowMonth]))) + ')' +
+    hitsList.push('<li><b>참고</b><span>누적 저축이 가장 적은 달은 ' + lowMonth + '월(' + esc(won(roundTo(cum[lowMonth]))) + ')' +
       (lowReason ? " — " + esc(lowReason) + "이에요." : " — 일시 지출 없이 매달 꾸준히 쌓여요.") + '</span></li>');
-    $("hitsBox").innerHTML = hits.join("");
+    $("hitsBox").innerHTML = hitsList.join("");
 
     /* 월별 표 (간단) */
     var tbl = "";
