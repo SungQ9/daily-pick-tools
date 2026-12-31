@@ -161,12 +161,6 @@ h1{font-size:26px; line-height:1.28; letter-spacing:-.03em; margin:14px 0 6px; f
 }
 .disclosure .ico{font-size:15px; line-height:1.3}
 
-/* 광고 슬롯 */
-.ad-slot{position:relative; margin:14px 0; min-height:90px; border:1px dashed var(--line-strong); border-radius:var(--radius-sm); background:var(--surface-2); display:flex; align-items:center; justify-content:center; overflow:hidden}
-.ad-slot .ad-tag{position:absolute; top:6px; left:8px; font-size:10px; letter-spacing:.08em; color:var(--muted); border:1px solid var(--line-strong); border-radius:4px; padding:0 4px; line-height:16px}
-.ad-placeholder{display:flex; flex-direction:column; align-items:center; gap:2px; color:var(--muted); font-size:12px; text-align:center; padding:14px}
-.ad-placeholder strong{font-size:13px; color:var(--muted)}
-
 /* 탭 */
 .tabs{position:sticky; top:0; z-index:20; background:linear-gradient(var(--bg) 78%, transparent); padding:8px 0 10px; margin-top:6px}
 .tablist{display:grid; grid-template-columns:repeat(3, 1fr); gap:4px; background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:4px; box-shadow:var(--shadow)}
@@ -348,16 +342,6 @@ footer.site a{color:var(--muted)}
     </div>
     <p class="disclosure"><span class="ico" aria-hidden="true">⚖️</span><span>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</span></p>
   </header>
-
-  <!-- ============ 광고 슬롯 1: 상단 배너 ============ -->
-  <aside class="ad-slot" aria-label="상단 광고 영역" data-ad-slot="top">
-    <span class="ad-tag">AD</span>
-    <!-- ▼ AdSense 배포 시: 아래 주석을 풀고 data-ad-client / data-ad-slot 을 실제 값으로 교체
-    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1979534291922286" data-ad-slot="1111111111" data-ad-format="auto" data-full-width-responsive="true"></ins>
-    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
-    -->
-    <div class="ad-placeholder"><strong>광고 영역 (상단)</strong><span>Google AdSense — 광고 단위 발급 후 코드 교체</span></div>
-  </aside>
 
   <!-- ============ 탭 ============ -->
   <div class="tabs">
@@ -955,17 +939,6 @@ footer.site a{color:var(--muted)}
         </div>
       </div>
   </section>
-</main>
-
-  <!-- ============ 광고 슬롯 2: 하단 배너 ============ -->
-  <aside class="ad-slot" aria-label="하단 광고 영역" data-ad-slot="bottom">
-    <span class="ad-tag">AD</span>
-    <!-- ▼ AdSense 배포 시: 아래 주석을 풀고 data-ad-client / data-ad-slot 을 실제 값으로 교체
-    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1979534291922286" data-ad-slot="2222222222" data-ad-format="auto" data-full-width-responsive="true"></ins>
-    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
-    -->
-    <div class="ad-placeholder"><strong>광고 영역 (하단)</strong><span>Google AdSense — 광고 단위 발급 후 코드 교체</span></div>
-  </aside>
 
   <!-- ================= 계산 기준 · 공식 출처 · 사용 방법 · 유의사항 ================= -->
   <section class="card criteria-box" id="criteria" aria-labelledby="criteriaTitle">
@@ -1015,6 +988,7 @@ footer.site a{color:var(--muted)}
       <details><summary>강아지 심장사상충 약과 구충제는 얼마나 자주 먹나요?</summary><p>심장사상충 예방약은 보통 <b>매월 1회</b>, 구충제는 <b>3개월마다</b> 급여해요. 실내견도 모기·산책을 통해 감염될 수 있어 권장돼요. 체중에 맞는 제품과 급여 방법은 수의사와 상담해 결정하세요.</p></details>
       <details><summary>레오파드 게코 적정 온도와 습도는 어떻게 되나요?</summary><p>핫스팟 30~32℃, 쿨존 24~26℃, 주간 습도 40~50%가 기본이에요. 습식 은신처 안쪽은 70~80%로 유지하고, 밤에는 22~24℃를 넘기지 않게 관리해요. 온도계 2개로 핫스팟과 쿨존을 따로 확인하고, 온도조절기(서모스탯)로 히터를 자동 제어하는 게 안전해요.</p></details>
   </section>
+  </main>
 
   <p class="disclaimer">※ 전기요금 계산 결과는 한국전력 주택용 요금표(2026년 12월 확인 기준)를 바탕으로 한 <b>참고용 모의 계산</b>이며, 실제 고지서 금액은 계약 종류·검침일·할인·계절 등에 따라 달라질 수 있어요. 제품 가격·스펙·재고는 판매처(쿠팡) 기준으로 수시로 바뀌므로 구매 전 상품 페이지를 확인하세요. 반려동물 건강·약품·급여는 수의사 및 제품 안내를 우선하세요.</p>
 
