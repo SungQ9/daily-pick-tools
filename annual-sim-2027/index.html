@@ -1,0 +1,536 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2027 연간 재무·세금 시뮬레이터 | 알짜 도구함</title>
+<meta name="description" content="연봉·월세·전세대출·자동차세·생활비·부업 소득을 넣으면 2027년 실수령액, 연간 총지출, 순저축액·저축률과 12개월 누적 저축 곡선을 한 번에 계산해요. 절약 포인트 3줄 자동 진단, 입력값은 브라우저에만 저장.">
+<meta name="keywords" content="2027 연간 재무 시뮬레이터, 연간 재무 계산기, 2027 실수령액, 2027 4대보험, 근로소득 간이세액표, 자동차세 연납 1월, 전세대출 이자 계산, 월세 관리비, 연간 저축 계산, 저축률 계산기, 부업 소득 원천징수 2.2%, 경조사비 예산, 12개월 누적 저축, 연봉 3600만 저축, 2027 재테크 계획, 절약 진단">
+<meta name="robots" content="index,follow">
+<meta name="author" content="알짜 도구함">
+<meta name="theme-color" content="#4338ca" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b1020" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://alzzatools.com/daily-pick-tools/annual-sim-2027/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%234338ca'/%3E%3Ctext x='50' y='69' font-size='54' text-anchor='middle' fill='white'%3E%F0%9F%93%8A%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+
+<!-- ===== Open Graph / Twitter ===== -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="알짜 도구함">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="📊 2027 연간 재무·세금 시뮬레이터 — 실수령·저축률·절약 진단">
+<meta property="og:description" content="연봉·주거비·자동차세·생활비·부업 소득을 한 화면에 넣으면 2027년 실수령액·연간 지출·순저축·저축률과 12개월 누적 저축 곡선, 절약 포인트 3줄까지 자동으로 계산해요.">
+<meta property="og:url" content="https://alzzatools.com/daily-pick-tools/annual-sim-2027/">
+<meta property="og:image" content="https://alzzatools.com/daily-pick-tools/annual-sim-2027/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="2027 연간 재무·세금 시뮬레이터 — 실수령·저축률·절약 진단">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="📊 2027 연간 재무·세금 시뮬레이터 — 실수령·저축률·절약 진단">
+<meta name="twitter:description" content="연봉·월세·전세대출·자동차세·부업 소득을 연결해 연간 순저축과 저축률, 12개월 누적 곡선, 절약 포인트 3줄을 바로 계산하세요.">
+<meta name="twitter:image" content="https://alzzatools.com/daily-pick-tools/annual-sim-2027/og.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+
+<!-- ===== Google AdSense (게시자 ID: ca-pub-1979534291922286) ===== -->
+<meta name="google-adsense-account" content="ca-pub-1979534291922286">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1979534291922286" crossorigin="anonymous"></script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "2027 연간 재무·세금 시뮬레이터",
+  "url": "https://alzzatools.com/daily-pick-tools/annual-sim-2027/",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "All",
+  "inLanguage": "ko-KR",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "description": "연봉·주거비(월세 또는 전세대출)·자동차세·고정 생활비·부업 소득·경조사 지출을 한 화면에 넣으면 2027년 세전 총수입, 실수령 총액, 연간 총지출, 순저축액·월평균 저축액·저축률을 계산하고 도넛·12개월 누적 저축 곡선·절약 포인트 3줄까지 보여 주는 무료 시뮬레이터. 2027년 4대보험 요율·근로소득 간이세액표·지방세법 자동차세·1월 연납 기준.",
+  "featureList": [
+    "연봉(세전)·부양가족 수(1~6명)·비과세 식대(월 20만원) 입력으로 2027년 4대보험·근로소득세·지방소득세와 월·연 실수령액 계산",
+    "주거비 토글: 월세+관리비 또는 전세대출 원금·금리(연 이자) 비교 입력",
+    "차량 유무 토글: 배기량·최초 등록 연도·차령 경감·1월 연납(연세액×334/365×5%) 적용 여부에 따른 2027 자동차세 반영",
+    "월 고정 생활비, 연간 부업 소득(프리랜서 2.2%·사업 3.3% 원천징수), 연간 경조사·특별지출(발생 월) 입력",
+    "연간 세전 총수입 vs 실수령 총액, 연간 4대보험·세금, 연간 총지출, 예상 연간 순저축액·월평균 저축액·저축률(%) 산출",
+    "인라인 SVG 도넛 차트와 막대로 세금·주거·생활·차량·특별지출·저축 비중 표시",
+    "인라인 SVG 12개월 누적 저축 곡선 — 1월 연납·6·12월 정기분 자동차세와 특별지출이 닿는 달을 표시",
+    "절약 포인트 자동 진단 3줄(자동차세 연납 절약액, 고정비 비중, 월세·전세대출 비교)",
+    "localStorage 자동 저장·불러오기, 초기화, 요약 텍스트 원클릭 복사",
+    "모든 입력값은 브라우저에만 저장되며 외부 서버로 전송되지 않음"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type":"Question","name":"연봉 3,600만원·월세 60만원이면 2027년 한 해 저축은 얼마나 되나요?","acceptedAnswer":{"@type":"Answer","text":"예시 기본값(연봉 3,600만원, 부양가족 1명, 비과세 식대 월 20만원, 월세 60만원+관리비 10만원, 1,998cc 2027년식 1월 연납, 월 고정 생활비 120만원, 경조사·특별지출 100만원) 기준으로 월 실수령액은 2,657,680원, 연 실수령액은 31,892,160원이에요. 연간 4대보험·세금은 4,107,840원, 연간 총지출은 24,295,710원(주거 8,400,000원·생활비 14,400,000원·자동차세 495,710원·특별지출 1,000,000원)이라 예상 연간 순저축액은 7,596,450원, 월평균 633,038원, 저축률 23.8%가 나와요."}},
+    {"@type":"Question","name":"실수령액과 4대보험·세금은 어떤 기준으로 계산되나요?","acceptedAnswer":{"@type":"Answer","text":"2027년 요율 기준으로 국민연금 근로자 5.0%(기준소득월액 하한 410,000원·상한 6,590,000원), 건강보험 3.595%(전체 7.19%), 장기요양보험은 건강보험료의 13.90%, 고용보험 실업급여 0.9%를 적용하고, 소득세는 근로소득 간이세액표(개정 2026.2.27, 공제대상 가족 1~6명)로, 지방소득세는 소득세의 10%로 계산해요. 비과세 식대는 월 20만원까지 세금을 떼지 않아요. 알짜 도구함의 2027 신입 첫 월급 실수령액 계산기와 같은 계산식이에요."}},
+    {"@type":"Question","name":"자동차세와 1월 연납 할인은 어떻게 반영되나요?","acceptedAnswer":{"@type":"Answer","text":"비영업용 승용차 기준으로 배기량 세율(1,000cc 이하 80원, 1,600cc 이하 140원, 1,600cc 초과 200원/cc)에 차령 3년차부터 매년 5%씩 최대 50% 경감을 적용하고, 지방교육세로 자동차세액의 30%를 더해요. 1월 연납을 체크하면 연세액 × 334/365 × 5%를 공제해요. 예를 들어 1,998cc 2027년식은 정기분 519,480원이 1월 연납으로 495,710원이 되어 23,770원을 아껴요. 정기분은 6월·12월에 절반씩 나가는 것으로 계산하고, 전기차·수소차 정액(연 10만원)은 2027 자동차세 연납 계산기에서 확인하세요."}},
+    {"@type":"Question","name":"월세와 전세대출은 어떻게 입력하나요?","acceptedAnswer":{"@type":"Answer","text":"주거비 토글에서 월세 거주를 고르면 (월세+관리비)×12를 주거비로 계산하고, 전세대출 거주를 고르면 대출 원금 × 연 금리(원금 만기일시 상환, 이자만)를 연 이자로 계산해요. 예를 들어 전세대출 1억원·연 4%면 월 333,333원, 연 4,000,000원이에요. 전세 보증금의 자기자본 기회비용이나 보증금·관리비 차이는 단순화를 위해 빼고 계산하므로, 전세와 월세의 실질 비용 비교는 전월세 비교 계산기에서 확인하세요."}},
+    {"@type":"Question","name":"부업 소득은 세금이 어떻게 떼이나요?","acceptedAnswer":{"@type":"Answer","text":"프리랜서 일반 인적용역은 2027년 1월 1일 이후 지급분부터 원천징수 2.2%(소득세 2% + 지방소득세 0.2%), 사업소득·3.3% 유지 직종은 3.3%로 계산해요. 예를 들어 부업 세전 600만원이면 원천징수 132,000원을 뺀 5,868,000원이 세후 소득이에요. 원천징수는 미리 내는 세금이라 다음 해 5월 종합소득세 신고에서 추가로 낼 수도 돌려받을 수도 있으며, 이 시뮬레이터에는 종합소득세 정산과 연말정산 환급액은 반영하지 않아요."}},
+    {"@type":"Question","name":"입력값은 어디에 저장되나요? 다른 기기와 공유되나요?","acceptedAnswer":{"@type":"Answer","text":"모든 입력값은 지금 쓰는 브라우저의 localStorage에만 자동 저장되며 외부 서버로 전송되지 않아요. 같은 브라우저로 다시 열면 저장된 값을 불러오고, 초기화 버튼을 누르거나 브라우저의 사이트 데이터를 지우면 바로 삭제돼요. 다른 기기나 다른 브라우저와는 동기화되지 않아요."}}
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type":"ListItem","position":1,"name":"알짜 도구함","item":"https://alzzatools.com/"},
+    {"@type":"ListItem","position":2,"name":"2027 연간 재무·세금 시뮬레이터","item":"https://alzzatools.com/daily-pick-tools/annual-sim-2027/"}
+  ]
+}
+</script>
+<!-- ===== Google Analytics 4 (측정 ID: G-XKRL6XY9LJ) ===== -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XKRL6XY9LJ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-XKRL6XY9LJ');
+</script>
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <div class="header-row">
+      <a class="logo" href="https://alzzatools.com/"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/></svg></span>알짜 도구함</a>
+      <nav class="crumb" aria-label="현재 위치">
+        <a href="https://alzzatools.com/">알짜 도구함</a><span class="sep" aria-hidden="true">›</span><span aria-current="page">2027 연간 재무·세금 시뮬레이터</span>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <span class="pill">알짜 도구함 대표 도구 · NEW</span>
+    <h1>2027 연간 재무·세금 시뮬레이터</h1>
+    <p>연봉·주거비·자동차세·생활비·부업 소득을 한 화면에 넣으면 2027년 실수령액, 연간 지출, 순저축·저축률과 12개월 누적 저축 곡선까지 바로 계산해 드려요.</p>
+    <div class="badges">
+      <span class="badge">2027 4대보험·간이세액표</span>
+      <span class="badge">전세대출·월세 비교</span>
+      <span class="badge">자동차세 1월 연납</span>
+      <span class="badge">입력값은 브라우저에만 저장</span>
+      <span class="badge">회원가입 없음</span>
+    </div>
+    <nav class="jump" aria-label="페이지 바로가기">
+      <a href="#sec-input">입력</a>
+      <a href="#sec-result">결과 요약</a>
+      <a href="#sec-breakdown">수입 구성</a>
+      <a href="#sec-curve">12개월 곡선</a>
+      <a href="#sec-tips">절약 진단</a>
+      <a href="#sec-guide">사용 방법·기준</a>
+      <a href="#sec-faq">FAQ</a>
+    </nav>
+  </section>
+
+  <p class="example-note">처음 열면 바로 눌러 볼 수 있도록 <b>예시 기본값</b>(연봉 3,600만원 · 월세 60만원+관리비 10만원 · 1,998cc 2027년식 1월 연납 · 월 고정 생활비 120만원 · 경조사·특별지출 100만원)이 채워져 있어요. 내 숫자로 바꿔 보세요.</p>
+
+  <!-- ===================== 1. 입력 ===================== -->
+  <section class="card" id="sec-input" aria-labelledby="inputTitle">
+    <h2 id="inputTitle"><span class="n">1</span>내 2027년 숫자 넣기</h2>
+    <p class="sub">금액은 모두 <b>만원</b> 단위로 넣어요. 입력하는 대로 아래 결과·차트·진단이 바로 바뀌고, 이 브라우저에만 자동 저장돼요.</p>
+
+    <!-- 소득·세금 -->
+    <div class="subgroup">
+      <h3>① 소득·세금 (2027년 4대보험·근로소득 간이세액표)</h3>
+      <div class="field">
+        <div class="field-head"><label for="salaryInput">연봉 (세전)</label><span class="field-hint">만원 · 세전 연봉</span></div>
+        <div class="unit-wrap">
+          <input class="mini-input" id="salaryInput" type="text" inputmode="numeric" autocomplete="off" value="3600" aria-describedby="salaryNote">
+          <span class="unit">만원</span>
+        </div>
+        <div class="chips" id="salaryChips" role="group" aria-label="연봉 빠른 선택">
+          <button type="button" class="chip" data-v="3000">3,000만원</button>
+          <button type="button" class="chip" data-v="3600">3,600만원</button>
+          <button type="button" class="chip" data-v="4500">4,500만원</button>
+          <button type="button" class="chip" data-v="5000">5,000만원</button>
+          <button type="button" class="chip" data-v="6000">6,000만원</button>
+        </div>
+        <p class="input-note" id="salaryNote">부양가족 수·식대와 함께 월 실수령액을 계산해요. 급여 상세·예산표는 <a href="../first-salary-2027/">2027 신입 첫 월급 실수령액 계산기</a>, 부부 공제 배분은 <a href="../dual-tax-2026/">맞벌이 연말정산 몰아주기 계산기</a>에서 확인하세요.</p>
+      </div>
+
+      <div class="grid2" style="margin-top:12px">
+        <div class="field">
+          <div class="field-head"><label for="mealInput">비과세 식대 (월)</label></div>
+          <div class="unit-wrap">
+            <input class="mini-input" id="mealInput" type="text" inputmode="numeric" autocomplete="off" value="20">
+            <span class="unit">만원</span>
+          </div>
+          <p class="input-note">월 20만원까지 비과세</p>
+        </div>
+        <div class="field">
+          <div class="field-head"><span class="flabel" id="famLabel">부양가족 수</span><span class="field-hint">본인 포함</span></div>
+          <div class="stepper" role="group" aria-labelledby="famLabel">
+            <button type="button" id="famMinus" aria-label="부양가족 수 줄이기">−</button>
+            <span class="val" id="famVal" aria-live="polite">1명</span>
+            <button type="button" id="famPlus" aria-label="부양가족 수 늘리기">+</button>
+          </div>
+          <p class="input-note">간이세액표 1~6명</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 주거비 -->
+    <div class="subgroup">
+      <h3>② 주거비 (월세 또는 전세대출)</h3>
+      <div class="seg" id="housingSeg" role="group" aria-label="주거 형태 선택">
+        <button type="button" hmode="rent" aria-pressed="true">월세 거주</button>
+        <button type="button" hmode="jeonse" aria-pressed="false">전세대출 거주</button>
+      </div>
+
+      <div id="panelRent" style="margin-top:12px">
+        <div class="grid2">
+          <div class="field">
+            <div class="field-head"><label for="rentInput">월세</label><span class="field-hint">월</span></div>
+            <div class="unit-wrap">
+              <input class="mini-input" id="rentInput" type="text" inputmode="numeric" autocomplete="off" value="60">
+              <span class="unit">만원</span>
+            </div>
+          </div>
+          <div class="field">
+            <div class="field-head"><label for="maintInput">관리비</label><span class="field-hint">월</span></div>
+            <div class="unit-wrap">
+              <input class="mini-input" id="maintInput" type="text" inputmode="numeric" autocomplete="off" value="10">
+              <span class="unit">만원</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="panelJeonse" style="margin-top:12px" hidden>
+        <div class="grid2">
+          <div class="field">
+            <div class="field-head"><label for="loanInput">전세대출 원금</label><span class="field-hint">만원</span></div>
+            <div class="unit-wrap">
+              <input class="mini-input" id="loanInput" type="text" inputmode="numeric" autocomplete="off" value="10000">
+              <span class="unit">만원</span>
+            </div>
+          </div>
+          <div class="field">
+            <div class="field-head"><label for="loanRateInput">연 금리</label><span class="field-hint">%</span></div>
+            <div class="unit-wrap">
+              <input class="mini-input" id="loanRateInput" type="text" inputmode="decimal" autocomplete="off" value="4.0">
+              <span class="unit">%</span>
+            </div>
+          </div>
+        </div>
+        <p class="input-note">원금 만기일시 상환 가정: 연 이자 = 원금 × 금리 (예: 1억원 · 연 4% → 월 333,333원).</p>
+      </div>
+      <p class="input-note">전세 vs 월세 손익분기·법정 전환율은 <a href="../rent-calc/">전월세 비교 계산기</a>, 원리금 상환·중도상환수수료는 <a href="../loan-calc/">대출 이자 계산기</a>에서 확인하세요.</p>
+    </div>
+
+    <!-- 차량 -->
+    <div class="subgroup">
+      <h3>③ 차량·자동차세 (2027년 지방세법)</h3>
+      <div class="seg" id="carSeg" role="group" aria-label="차량 유무 선택">
+        <button type="button" hasCar="no" aria-pressed="false">차량 없음</button>
+        <button type="button" hasCar="yes" aria-pressed="true">차량 있음</button>
+      </div>
+      <div id="panelCar" style="margin-top:12px">
+        <div class="grid2">
+          <div class="field">
+            <div class="field-head"><label for="ccInput">배기량</label><span class="field-hint">cc</span></div>
+            <div class="unit-wrap">
+              <input class="mini-input" id="ccInput" type="text" inputmode="numeric" autocomplete="off" value="1998">
+              <span class="unit">cc</span>
+            </div>
+          </div>
+          <div class="field">
+            <div class="field-head"><label for="regYearInput">최초 등록 연도</label><span class="field-hint">연도</span></div>
+            <div class="unit-wrap">
+              <input class="mini-input" id="regYearInput" type="text" inputmode="numeric" autocomplete="off" value="2027">
+              <span class="unit">년</span>
+            </div>
+          </div>
+        </div>
+        <label class="check" for="prepayCheck">
+          <input type="checkbox" id="prepayCheck" checked>
+          <span>1월 연납 적용 (연세액 × 334/365 × 5% 할인<small>2027년 1월 연납 기한은 2월 1일(월) · 체크를 끄면 6월·12월 정기분으로 계산해요</small></span>
+        </label>
+        <p class="car-live" id="carLive" aria-live="polite"></p>
+        <p class="input-note">연납 시기별 비교·차령 경감·중도 매도 환급은 <a href="../car-tax-2027/">2027 자동차세 연납 계산기</a>에서 확인하세요. 전기차·수소차 정액(연 10만원)은 이 시뮬레이터에서 다루지 않아요.</p>
+      </div>
+    </div>
+
+    <!-- 생활비·선택 -->
+    <div class="subgroup">
+      <h3>④ 고정 생활비·선택 항목</h3>
+      <div class="field">
+        <div class="field-head"><label for="livingInput">월 고정 생활비</label><span class="field-hint">식비·교통·통신·보험·구독 등</span></div>
+        <div class="unit-wrap">
+          <input class="mini-input" id="livingInput" type="text" inputmode="numeric" autocomplete="off" value="120">
+          <span class="unit">만원 / 월</span>
+        </div>
+      </div>
+      <div class="grid2" style="margin-top:12px">
+        <div class="field">
+          <div class="field-head"><label for="sideInput">연간 부업 추가 소득 (세전)</label></div>
+          <div class="unit-wrap">
+            <input class="mini-input" id="sideInput" type="text" inputmode="numeric" autocomplete="off" value="0">
+            <span class="unit">만원 / 년</span>
+          </div>
+        </div>
+        <div class="field">
+          <div class="field-head"><label for="sideType">부업 소득 유형</label></div>
+          <select class="mini-input" id="sideType">
+            <option value="free" selected>프리랜서 인적용역 — 원천징수 2.2%</option>
+            <option value="biz">사업소득·기타 — 원천징수 3.3%</option>
+          </select>
+          <p class="input-note">2027년 1월 1일 이후 지급분 기준</p>
+        </div>
+      </div>
+      <div class="grid2" style="margin-top:12px">
+        <div class="field">
+          <div class="field-head"><label for="specialInput">연간 경조사·특별지출</label></div>
+          <div class="unit-wrap">
+            <input class="mini-input" id="specialInput" type="text" inputmode="numeric" autocomplete="off" value="100">
+            <span class="unit">만원 / 년</span>
+          </div>
+          <p class="input-note">축의금·조의금 적정 금액은 <a href="../gift-ledger-2027/">경조사비 장부</a>에서</p>
+        </div>
+        <div class="field">
+          <div class="field-head"><label for="specialMonth">특별지출 발생 월</label><span class="field-hint">가정</span></div>
+          <select class="mini-input" id="specialMonth">
+            <option value="1">1월</option>
+            <option value="2">2월</option>
+            <option value="3">3월</option>
+            <option value="4">4월</option>
+            <option value="5" selected>5월</option>
+            <option value="6">6월</option>
+            <option value="7">7월</option>
+            <option value="8">8월</option>
+            <option value="9">9월</option>
+            <option value="10">10월</option>
+            <option value="11">11월</option>
+            <option value="12">12월</option>
+          </select>
+          <p class="input-note">12개월 곡선에 한 달에 몰아 반영</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button type="button" class="btn primary" id="btnCopy">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+        요약 텍스트 복사
+      </button>
+      <button type="button" class="btn secondary" id="btnReset">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+        초기화 (예시 기본값으로)
+      </button>
+    </div>
+    <p class="privacy-note">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+      <span>모든 입력값은 브라우저에만 저장되며 외부 서버로 전송되지 않습니다. 같은 브라우저로 다시 열면 저장된 값을 불러오고, 초기화 버튼으로 바로 지울 수 있어요.</span>
+    </p>
+  </section>
+
+  <!-- ===================== 2. 결과 요약 ===================== -->
+  <section class="card" id="sec-result" aria-labelledby="resultTitle">
+    <h2 id="resultTitle"><span class="n">2</span>2027년 한 해 재무 요약</h2>
+    <div class="result-hero" id="resultHero">
+      <span class="kicker" id="resKicker">예상 연간 순저축액</span>
+      <span class="big" id="resBig" aria-live="polite">—</span>
+      <span class="subline" id="resSub"></span>
+    </div>
+    <div class="stats">
+      <div class="stat"><span>세전 총수입 (연)</span><b id="stGross">—</b><small id="stGrossSub"></small></div>
+      <div class="stat em"><span>실수령 총액 (연)</span><b id="stNet">—</b><small id="stNetSub"></small></div>
+      <div class="stat"><span>4대보험·세금 (연)</span><b id="stDed">—</b><small id="stDedSub"></small></div>
+      <div class="stat"><span>연간 총지출</span><b id="stExp">—</b><small id="stExpSub"></small></div>
+      <div class="stat"><span>월 급여 실수령액</span><b id="stNetMonthly">—</b><small id="stNetMonthlySub"></small></div>
+      <div class="stat"><span>월평균 저축액</span><b id="stMonthly">—</b><small id="stMonthlySub"></small></div>
+      <div class="stat em"><span>저축률</span><b id="stRate">—</b><small id="stRateSub"></small></div>
+      <div class="stat"><span>고정비 비중</span><b id="stFixed">—</b><small id="stFixedSub"></small></div>
+    </div>
+    <div class="cautions" id="cautions" hidden></div>
+  </section>
+
+  <!-- ===================== 3. 도넛 + 막대 ===================== -->
+  <section class="card" id="sec-breakdown" aria-labelledby="breakdownTitle">
+    <h2 id="breakdownTitle"><span class="n">3</span>세전 수입 구성 한눈에</h2>
+    <p class="sub">세전 총수입을 <b>세금·4대보험 · 주거비 · 생활비 · 자동차세 · 특별지출 · 저축</b> 6조각으로 나눈 비중이에요. (적자이면 저축 조각 대신 적자로 표시)</p>
+    <div class="donut-layout">
+      <div class="donut-box" id="donutBox"></div>
+      <ul class="legend" id="legendBox"></ul>
+    </div>
+  </section>
+
+  <!-- ===================== 4. 12개월 누적 곡선 ===================== -->
+  <section class="card" id="sec-curve" aria-labelledby="curveTitle">
+    <h2 id="curveTitle"><span class="n">4</span>12개월 누적 저축 곡선</h2>
+    <p class="sub">급여·부업 세후 소득은 매달 1/12씩 들어오고, 자동차세는 <b>1월 연납</b> 또는 <b>6월·12월 정기분</b>, 특별지출은 지정한 달에 한 번 나간다고 가정했어요. 점에 마우스를 올리면 그 달 누적 저축액이 보여요.</p>
+    <div class="curve-wrap" id="curveBox"></div>
+    <ul class="hits" id="hitsBox"></ul>
+    <details style="margin-top:10px">
+      <summary style="cursor:pointer;font-size:13px;font-weight:800">월별 누적 저축액 펼쳐 보기</summary>
+      <ul class="kv-list" id="monthList"></ul>
+    </details>
+  </section>
+
+  <!-- ===================== 5. 절약 진단 ===================== -->
+  <section class="card" id="sec-tips" aria-labelledby="tipsTitle">
+    <h2 id="tipsTitle"><span class="n">5</span>절약 포인트 자동 진단 3줄</h2>
+    <p class="sub">입력한 숫자를 바탕으로 지금 바로 바꿀 수 있는 절약 포인트를 세 가지로 짚어 드려요.</p>
+    <ol class="tips" id="tipsList"></ol>
+    <p class="sec-link">재미로 보는 돈 모이는 유형은 <a href="../wealth-2027/">2027 내 재물운 &amp; 돈 모이는 타입 테스트</a>에서 확인해 보세요.</p>
+  </section>
+
+  <!-- ===================== 6. 상세 내역 ===================== -->
+  <section class="card" id="sec-detail" aria-labelledby="detailTitle">
+    <h2 id="detailTitle"><span class="n">6</span>세금·공제·주거·차량 상세 내역</h2>
+    <div class="detail-cols">
+      <div>
+        <h3>급여 (2027년 4대보험·간이세액표)</h3>
+        <ul class="kv-list" id="detailLeft"></ul>
+      </div>
+      <div>
+        <h3>부업·주거·차량·생활비</h3>
+        <ul class="kv-list" id="detailRight"></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 7. 사용 방법·계산 기준·예시 ===================== -->
+  <section class="card criteria-box" id="sec-guide" aria-labelledby="guideTitle">
+    <h2 id="guideTitle"><span class="n">7</span>사용 방법 · 계산 기준 · 활용 예시</h2>
+
+    <h3>사용 방법</h3>
+    <ol>
+      <li><b>소득·세금</b> — 연봉(세전, 만원)을 넣고 부양가족 수(본인 포함)와 비과세 식대(월 20만원)를 실제와 맞게 맞춰요.</li>
+      <li><b>주거비</b> — 월세 거주면 월세·관리비를, 전세대출 거주면 대출 원금·연 금리를 넣어요. 토글만 바꾸면 바로 비교돼요.</li>
+      <li><b>차량</b> — 차량이 있으면 배기량(cc)·최초 등록 연도·1월 연납 여부를 고르면 2027년 자동차세가 자동 반영돼요.</li>
+      <li><b>생활비·선택 항목</b> — 월 고정 생활비, 연간 부업 소득(유형 선택), 연간 경조사·특별지출과 발생 월을 넣어요.</li>
+      <li><b>결과 확인</b> — 순저축·저축률·도넛 구성·12개월 누적 곡선·절약 진단 3줄을 확인하고, <b>요약 텍스트 복사</b>로 카톡·메모에 남겨요. 입력값은 이 브라우저에만 자동 저장되고 <b>초기화</b>로 지울 수 있어요.</li>
+    </ol>
+
+    <h3>계산 기준 (2027년 반영 항목)</h3>
+    <ul>
+      <li><b>급여 4대보험</b> — 국민연금 근로자 5.0%(기준소득월액 하한 410,000원·상한 6,590,000원, 2026.7~2027.6), 건강보험 근로자 3.595%(전체 7.19%), 장기요양보험은 건강보험료의 13.90%, 고용보험 실업급여 0.9%. 모두 10원 미만 절사.</li>
+      <li><b>근로소득세·지방소득세</b> — 근로소득 간이세액표(개정 2026.2.27, 공제대상 가족 1~6명)로 소득세를 구하고 지방소득세는 소득세의 10%. 비과세 식대는 월 20만원까지 세금을 떼지 않아요. <a href="../first-salary-2027/">2027 신입 첫 월급 실수령액 계산기</a>와 같은 계산식이에요.</li>
+      <li><b>자동차세</b> — 비영업용 승용차 배기량 세율(1,000cc 이하 80원·1,600cc 이하 140원·1,600cc 초과 200원/cc), 차령 3년차부터 매년 5% 최대 50% 경감, 지방교육세 자동차세액의 30%. 1월 연납은 연세액 × 334/365 × 5% 공제(2027년 기한 2월 1일(월)). <a href="../car-tax-2027/">2027 자동차세 연납 계산기</a>와 같은 계산식이에요.</li>
+      <li><b>주거비</b> — 월세 모드는 (월세+관리비)×12, 전세대출 모드는 대출 원금 × 연 금리(원금 만기일시 상환, 이자만)예요. <a href="../rent-calc/">전월세 비교 계산기</a>의 전세대출 이자와 같은 단순 이자 식이에요.</li>
+      <li><b>부업 소득</b> — 프리랜서 일반 인적용역 2.2%(2027년 1월 1일 이후 지급분, 소득세 2% + 지방소득세 0.2%), 사업소득·기타 3.3% 원천징수로 세후 소득을 계산해요.</li>
+      <li><b>생활비·특별지출</b> — 월 고정 생활비×12, 연간 경조사·특별지출은 지정한 달에 한 번 발생한다고 가정해요.</li>
+      <li><b>12개월 누적 곡선</b> — 급여·부업 세후 소득은 매달 1/12씩, 자동차세는 1월 연납 또는 6월·12월 정기분 절반씩, 특별지출은 지정한 달에 반영해요.</li>
+    </ul>
+
+    <h3>추정·제외 범위</h3>
+    <ul>
+      <li>연말정산 환급·추가 납부, 소득공제·세액공제(신용카드·의료비·연금저축·자녀세액공제 등), 종합소득세 정산은 반영하지 않아요.</li>
+      <li>상여금·성과급·퇴직금, 변동 소득, 급여 인상·물가 상승, 투자 수익은 제외했어요.</li>
+      <li>전세 보증금의 자기자본 기회비용, 월세 보증금, 관리비 차이, 보증금 반환은 계산하지 않아요(전월세 비교 계산기에서 확인).</li>
+      <li>대출 원금 상환(원리금균등 등), 전기·수도·가스 등 관리비 외 공과금, 차량 유류비·보험료·정비비는 넣지 않았어요(월 고정 생활비에 함께 넣어 주세요).</li>
+      <li>전기차·수소차 자동차세 정액(연 10만원), 지자체 감면(장애인·다자녀 등), 7~12월 등록 차량의 기분별 차령 차이는 제외했어요.</li>
+      <li>법령·요율·간이세액표는 2026년 12월 31일 확인 기준이며, 개정되면 실제 금액과 달라질 수 있어요. 참고용 추정치로 법적·세무 자문이 아니에요.</li>
+    </ul>
+
+    <h3>활용 예시 2가지</h3>
+    <div class="example-block">
+      <h4>예시 1 · 사회초년생 (예시 기본값 그대로)</h4>
+      <p>연봉 3,600만원 · 부양가족 1명 · 비과세 식대 월 20만원 · 월세 60만원+관리비 10만원 · 1,998cc 2027년식 1월 연납 · 월 고정 생활비 120만원 · 경조사·특별지출 100만원(5월).</p>
+      <p class="ex-res">월 실수령액 <b>2,657,680원</b> → 연 실수령액 <b>31,892,160원</b>. 4대보험·세금 4,107,840원, 연간 총지출 24,295,710원(주거 8,400,000원 · 생활비 14,400,000원 · 자동차세 495,710원 · 특별지출 1,000,000원). 예상 연간 순저축 <b>7,596,450원</b>, 월평균 <b>633,038원</b>, 저축률 <b>23.8%</b>. 자동차세를 1월 연납(정기분 519,480원 → 495,710원)으로 바꿔 <b>23,770원</b>을 아꼈어요.</p>
+    </div>
+    <div class="example-block">
+      <h4>예시 2 · 전세대출 + 부업 프리랜서</h4>
+      <p>연봉 5,000만원 · 부양가족 1명 · 비과세 식대 월 20만원 · 전세대출 1억원 연 4% · 차량 없음 · 월 고정 생활비 150만원 · 부업 600만원(프리랜서 인적용역 2.2%) · 경조사·특별지출 50만원(10월).</p>
+      <p class="ex-res">월 급여 실수령액 <b>3,560,567원</b>(연 42,726,804원)에 부업 세후 5,868,000원(원천징수 132,000원)을 더해 연 실수령 총액 <b>48,594,804원</b>. 전세대출 이자 연 4,000,000원(월 333,333원)을 포함한 연간 총지출은 22,500,000원, 예상 연간 순저축 <b>26,094,804원</b>, 월평균 <b>2,174,567원</b>, 저축률 <b>53.7%</b>로 계산돼요.</p>
+    </div>
+  </section>
+
+  <!-- ===================== FAQ ===================== -->
+  <section class="card faq" id="sec-faq" aria-labelledby="faqTitle">
+    <h2 id="faqTitle">자주 묻는 질문 (FAQ 6)</h2>
+    <details open>
+      <summary>연봉 3,600만원·월세 60만원이면 2027년 한 해 저축은 얼마나 되나요?</summary>
+      <p>예시 기본값(연봉 3,600만원, 부양가족 1명, 비과세 식대 월 20만원, 월세 60만원+관리비 10만원, 1,998cc 2027년식 1월 연납, 월 고정 생활비 120만원, 경조사·특별지출 100만원) 기준으로 월 실수령액은 <b>2,657,680원</b>, 연 실수령액은 <b>31,892,160원</b>이에요. 연간 4대보험·세금은 4,107,840원, 연간 총지출은 24,295,710원(주거 8,400,000원·생활비 14,400,000원·자동차세 495,710원·특별지출 1,000,000원)이라 예상 연간 순저축액은 <b>7,596,450원</b>, 월평균 <b>633,038원</b>, 저축률 <b>23.8%</b>가 나와요.</p>
+    </details>
+    <details>
+      <summary>실수령액과 4대보험·세금은 어떤 기준으로 계산되나요?</summary>
+      <p>2027년 요율 기준으로 국민연금 근로자 5.0%(기준소득월액 하한 410,000원·상한 6,590,000원), 건강보험 3.595%(전체 7.19%), 장기요양보험은 건강보험료의 13.90%, 고용보험 실업급여 0.9%를 적용하고, 소득세는 근로소득 간이세액표(개정 2026.2.27, 공제대상 가족 1~6명)로, 지방소득세는 소득세의 10%로 계산해요. 비과세 식대는 월 20만원까지 세금을 떼지 않아요. 알짜 도구함의 <a href="../first-salary-2027/">2027 신입 첫 월급 실수령액 계산기</a>와 같은 계산식이에요.</p>
+    </details>
+    <details>
+      <summary>자동차세와 1월 연납 할인은 어떻게 반영되나요?</summary>
+      <p>비영업용 승용차 기준으로 배기량 세율(1,000cc 이하 80원, 1,600cc 이하 140원, 1,600cc 초과 200원/cc)에 차령 3년차부터 매년 5%씩 최대 50% 경감을 적용하고, 지방교육세로 자동차세액의 30%를 더해요. 1월 연납을 체크하면 연세액 × 334/365 × 5%를 공제해요. 예를 들어 1,998cc 2027년식은 정기분 519,480원이 1월 연납으로 495,710원이 되어 <b>23,770원</b>을 아껴요. 정기분은 6월·12월에 절반씩 나가는 것으로 계산하고, 전기차·수소차 정액(연 10만원)은 <a href="../car-tax-2027/">2027 자동차세 연납 계산기</a>에서 확인하세요.</p>
+    </details>
+    <details>
+      <summary>월세와 전세대출은 어떻게 입력하나요?</summary>
+      <p>주거비 토글에서 <b>월세 거주</b>를 고르면 (월세+관리비)×12를 주거비로 계산하고, <b>전세대출 거주</b>를 고르면 대출 원금 × 연 금리(원금 만기일시 상환, 이자만)를 연 이자로 계산해요. 예를 들어 전세대출 1억원·연 4%면 월 333,333원, 연 4,000,000원이에요. 전세 보증금의 자기자본 기회비용이나 보증금·관리비 차이는 단순화를 위해 빼고 계산하므로, 전세와 월세의 실질 비용 비교는 <a href="../rent-calc/">전월세 비교 계산기</a>에서 확인하세요.</p>
+    </details>
+    <details>
+      <summary>부업 소득은 세금이 어떻게 떼이나요?</summary>
+      <p>프리랜서 일반 인적용역은 2027년 1월 1일 이후 지급분부터 원천징수 2.2%(소득세 2% + 지방소득세 0.2%), 사업소득·3.3% 유지 직종은 3.3%로 계산해요. 예를 들어 부업 세전 600만원이면 원천징수 132,000원을 뺀 <b>5,868,000원</b>이 세후 소득이에요. 원천징수는 미리 내는 세금이라 다음 해 5월 종합소득세 신고에서 추가로 낼 수도 돌려받을 수도 있으며, 이 시뮬레이터에는 종합소득세 정산과 연말정산 환급액은 반영하지 않아요.</p>
+    </details>
+    <details>
+      <summary>입력값은 어디에 저장되나요? 다른 기기와 공유되나요?</summary>
+      <p>모든 입력값은 지금 쓰는 브라우저의 localStorage에만 자동 저장되며 외부 서버로 전송되지 않아요. 같은 브라우저로 다시 열면 저장된 값을 불러오고, <b>초기화</b> 버튼을 누르거나 브라우저의 사이트 데이터를 지우면 바로 삭제돼요. 다른 기기나 다른 브라우저와는 동기화되지 않아요.</p>
+    </details>
+    <p class="src"><b>참고</b> · 국세청 근로소득 간이세액표(2026.2.27 개정) · 소득세법 제55조(세율) · 지방세법 제127조·제128조·제151조 · 지방세법 시행령 제125조·제126조 · 고용보험법 시행령(실업급여 1.8%) · 2027년 건강보험·장기요양 요율. 2026년 12월 31일 확인 기준이며 참고용 추정치입니다.</p>
+  </section>
+
+  <!-- ===================== 관련 도구 ===================== -->
+  <section class="card related" id="related" aria-labelledby="relatedTitle">
+    <h2 id="relatedTitle">함께 쓰면 좋은 도구</h2>
+    <p class="sub">이 시뮬레이터의 각 항목을 더 깊게 계산해 보세요.</p>
+    <div class="rt-grid">
+      <a class="rt-card" href="../first-salary-2027/">
+        <span class="rt-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="14" rx="2.5"/><path d="M3 10h18M16 15h2"/></svg></span>
+        <span class="rt-txt"><b>2027 첫 월급 실수령액·예산표 계산기</b><span class="rt-desc">4대보험·간이세액표 상세와 50/30/20 예산표</span></span>
+        <span class="rt-arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="rt-card" href="../car-tax-2027/">
+        <span class="rt-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16.5l1.7-5.2A2 2 0 0 1 7.6 10h8.8a2 2 0 0 1 1.9 1.3L20 16.5"/><path d="M3.5 16.5h17v2.2a.8.8 0 0 1-.8.8h-1.4a.8.8 0 0 1-.8-.8v-.7H7.5v.7a.8.8 0 0 1-.8.8H5.3a.8.8 0 0 1-.8-.8z"/></svg></span>
+        <span class="rt-txt"><b>2027 자동차세 연납 할인 계산기</b><span class="rt-desc">1월·3월·6월·9월 연납 비교와 매도·폐차 환급</span></span>
+        <span class="rt-arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="rt-card" href="../rent-calc/">
+        <span class="rt-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V9l7-5 7 5v12"/><path d="M9 21v-6h6v6"/></svg></span>
+        <span class="rt-txt"><b>전세 vs 월세 실질 비용·갱신·전환 계산기</b><span class="rt-desc">손익분기 월세 · 법정 전환율 · 갱신 5% 상한</span></span>
+        <span class="rt-arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="rt-card" href="../loan-calc/">
+        <span class="rt-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg></span>
+        <span class="rt-txt"><b>대출 이자·원리금 상환·중도상환수수료 계산기</b><span class="rt-desc">원리금균등·원금균등·만기일시 비교</span></span>
+        <span class="rt-arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="rt-card" href="../dual-tax-2026/">
+        <span class="rt-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="8" r="3"/><path d="M3 20c0-3 2.7-5 6-5s6 2 6 5"/><path d="M14.5 16.5c2.6.4 5.5 1.6 5.5 3.5"/></svg></span>
+        <span class="rt-txt"><b>맞벌이 연말정산 몰아주기 계산기</b><span class="rt-desc">A·B·각자 3안 비교와 항목별 추천 배분</span></span>
+        <span class="rt-arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="rt-card" href="../gift-ledger-2027/">
+        <span class="rt-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M8 7h8M8 12h2M12 12h2M16 12h.01M8 16h2M12 16h2M16 16h.01"/></svg></span>
+        <span class="rt-txt"><b>경조사비 장부·2027 설날 적정 금액 가이드</b><span class="rt-desc">축의금·조의금·세뱃돈 권장 범위와 장부</span></span>
+        <span class="rt-arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="rt-card" href="../wealth-2027/">
+        <span class="rt-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M7 7c0-2 2.2-3 5-3s5 1 5 3-2 3-5 3-5 1-5 3 2.2 3 5 3 5-1 5-3"/></svg></span>
+        <span class="rt-txt"><b>2027 내 재물운 &amp; 돈 모이는 타입 테스트</b><span class="rt-desc">10문항으로 보는 재물 유형과 분기별 돈 새는 포인트</span></span>
+        <span class="rt-arrow" aria-hidden="true">→</span>
+      </a>
+    </div>
+  </section>
+
+  <p class="note">이 시뮬레이터는 2026년 12월 31일 확인한 2027년 4대보험 요율·근로소득 간이세액표·지방세법을 바탕으로 한 참고용 추정 도구이며 법적·세무 자문이 아니에요. 실제 급여·세금·고지액은 회사·국세청·지자체 안내를 기준으로 하세요. 입력값은 서버로 전송되지 않고 브라우저에만 저장됩니다.</p>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p>© 2026 알짜 도구함 · 문의 <a href="mailto:sungkyulee8@gmail.com">sungkyulee8@gmail.com</a></p>
+    <p><a href="https://alzzatools.com/about.html">소개</a> · <a href="https://alzzatools.com/contact.html">문의하기</a> · <a href="privacy.html">개인정보처리방침</a> · <a href="terms.html">이용약관</a> · <a href="/">도구 모음 홈</a></p>
+  </div>
+</footer>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
