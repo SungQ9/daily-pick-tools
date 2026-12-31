@@ -157,7 +157,7 @@ select.mini-input{appearance:none; -webkit-appearance:none; padding-right:32px; 
 .curve-wrap{margin-top:8px; border:1px solid var(--line); border-radius:14px; background:var(--surface-2); padding:10px 8px 4px}
 .curve-wrap svg{width:100%; height:auto; display:block; overflow:visible}
 .curve-axis{font-size:9.5px; fill:var(--muted); font-weight:700}
-.curve-lbl{font-size:9px; fill:var(--muted); font-weight:800}
+.curve-lbl{font-size:9px; fill:var(--muted); font-weight:800; paint-order:stroke; stroke:var(--surface-2); stroke-width:2.6px; stroke-linejoin:round}
 .curve-lbl.hit{fill:var(--accent-ink)}
 .curve-line{fill:none; stroke:var(--accent-solid); stroke-width:2.4; stroke-linejoin:round; stroke-linecap:round}
 .curve-zero{stroke:var(--line-strong); stroke-width:1; stroke-dasharray:3 3}

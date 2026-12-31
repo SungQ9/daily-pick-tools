@@ -127,6 +127,9 @@ header.site{padding:26px 0 4px; text-align:center}
 .card.calc .cta{color:var(--blue-ink)}
 .card.test .cta{color:var(--violet-ink)}
 .card.text .cta{color:var(--teal-ink)}
+.card-main{display:block; color:inherit; text-decoration:none}
+.card-main:focus-visible{outline:none}
+.card:focus-within{box-shadow:0 0 0 3px var(--blue-soft), var(--shadow)}
 .card.flagship{border-color:var(--blue); box-shadow:0 16px 36px rgba(37,99,235,.18)}
 .card.flagship .icon{background:linear-gradient(135deg,#4338ca,#2563eb); color:#fff}
 .card.flagship .kicker{color:var(--blue-ink); font-weight:900}
@@ -245,7 +248,8 @@ footer.site a:hover{text-decoration:underline}
   </section>
 
   <nav class="cards" aria-label="도구 목록">
-    <a class="card calc flagship" href="./annual-sim-2027/">
+    <div class="card calc flagship">
+      <a class="card-main" href="./annual-sim-2027/">
       <div class="icon" aria-hidden="true">📊</div>
       <div class="kicker">대표 도구<span class="newtag">NEW</span> · 연간 재무·세금 시뮬레이터</div>
       <h2>2027 연간 재무·세금 시뮬레이터</h2>
@@ -256,12 +260,13 @@ footer.site a:hover{text-decoration:underline}
         <li>절약 진단 3줄</li>
         <li>입력값 브라우저 저장</li>
       </ul>
-      <span class="cta">연간 재무 시뮬레이터 열기</span>
+        <span class="cta">연간 재무 시뮬레이터 열기</span>
+      </a>
       <div class="sub-links">
         <a href="./annual-sim-2027/privacy.html">개인정보처리방침</a>
         <a href="./annual-sim-2027/terms.html">이용약관</a>
       </div>
-    </a>
+    </div>
 
     <a class="card calc" href="./kr-calculator/">
       <div class="icon" aria-hidden="true">🧮</div>
