@@ -337,6 +337,10 @@ footer.site p{margin:4px 0}
         <span class="unit">만원</span>
       </div>
       <p class="input-note" id="mealHint">과세 월급에서 20만원 제외</p>
+      <div class="chips" id="mealChips" role="group" aria-label="비과세 식대 빠른 선택">
+        <button type="button" class="chip" data-meal="0" aria-pressed="false">비과세 없음 (0원)</button>
+        <button type="button" class="chip" data-meal="20" aria-pressed="true">20만원 (기본)</button>
+      </div>
     </div>
 
     <div class="field">
@@ -864,6 +868,10 @@ footer.site p{margin:4px 0}
     /* 입력 힌트 */
     $("salaryHint").textContent = grossMonthly > 0 ? ("세전 월급 " + won(grossMonthly)) : "급여를 입력하면 바로 계산돼요";
     $("mealHint").textContent = meal > 0 ? ("과세 월급에서 " + commas(meal) + "원 제외") : "비과세 식대 없음";
+    var mealBtns = document.querySelectorAll("[data-meal]");
+    Array.prototype.forEach.call(mealBtns, function (b) {
+      b.setAttribute("aria-pressed", Number(b.getAttribute("data-meal")) === state.mealMan ? "true" : "false");
+    });
     $("unitHint").textContent = state.unit === "annual" ? "연봉을 12개월로 나눠 계산" : "월급 그대로 계산";
 
     /* 결과 */
@@ -997,6 +1005,14 @@ footer.site p{margin:4px 0}
     if (v > 100) v = 100;
     el.value = v ? commas(v) : "0";
     calculate();
+  });
+  var mealBtnsInit = document.querySelectorAll("[data-meal]");
+  Array.prototype.forEach.call(mealBtnsInit, function (b) {
+    b.addEventListener("click", function () {
+      var v = Number(b.getAttribute("data-meal")) || 0;
+      $("mealInput").value = String(v);
+      calculate();
+    });
   });
   $("famMinus").addEventListener("click", function () {
     if (state.family > FAMILY_MIN) { state.family--; renderInputs(); calculate(); }

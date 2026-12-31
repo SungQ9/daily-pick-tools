@@ -98,6 +98,7 @@
     $("specialMonth").value = String(state.specialMonth);
     setPressed("housingSeg", "hmode", state.housingMode);
     setPressed("carSeg", "hasCar", state.hasCar ? "yes" : "no");
+    setPressed("mealChips", "data-meal", String(state.mealMan));
     $("panelRent").hidden = state.housingMode !== "rent";
     $("panelJeonse").hidden = state.housingMode !== "jeonse";
     $("panelCar").hidden = !state.hasCar;
@@ -559,6 +560,7 @@
 
   function onInput() {
     syncFromInputs();
+    setPressed("mealChips", "data-meal", String(state.mealMan));
     save();
     render();
   }
@@ -636,6 +638,15 @@
       state.family = Math.min(6, (Number(state.family) || 1) + 1);
       $("famVal").textContent = state.family + "명";
       save(); render();
+    });
+
+    /* 비과세 식대 빠른 선택 */
+    $("mealChips").addEventListener("click", function (e) {
+      var b = e.target && e.target.closest ? e.target.closest("button") : null;
+      if (!b) return;
+      var v = Number(b.getAttribute("data-meal")) || 0;
+      $("mealInput").value = v;
+      onInput();
     });
 
     /* 연봉 칩 */
