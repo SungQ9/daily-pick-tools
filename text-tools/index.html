@@ -205,6 +205,13 @@ pre.preview{white-space:pre-wrap; overflow-wrap:anywhere; margin:0; padding:12px
 .tag-preview{display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; max-height:170px; overflow:auto}
 .tag-chip{font-size:12.5px; font-weight:700; color:var(--brand-ink); background:var(--brand-soft); border-radius:999px; padding:3px 9px}
 .ht-warn{margin:8px 0 0; font-size:13px; font-weight:800; color:var(--bad)}
+.ht-dup{margin-top:10px; padding:10px 0 2px}
+.ht-dup summary{font-size:13.5px; color:var(--brand-ink)}
+.ht-dup-list{list-style:none; margin:8px 0 0; padding:0; display:flex; flex-wrap:wrap; gap:6px}
+.ht-dup-list li{display:inline-flex; align-items:center; gap:6px; font-size:12.5px; font-weight:700; background:var(--surface-2); border:1px solid var(--line); border-radius:999px; padding:3px 10px; color:var(--text); max-width:100%; overflow-wrap:anywhere}
+.ht-dup-list li b{color:var(--brand-ink); font-weight:800}
+.ht-dup-list li span{color:var(--muted); font-weight:600; white-space:nowrap}
+.ht-dup-note{margin:8px 0 0; font-size:12px; color:var(--muted); line-height:1.55}
 
 /* 가이드·FAQ */
 .guide{padding-bottom:8px}
@@ -416,6 +423,11 @@ footer.site p{margin:3px 0}
         <button type="button" class="btn secondary" id="htTrimBtn" hidden>앞의 30개만 남기기</button>
       </div>
       <p class="help" id="htOutStat">중복 제거 후 0개 · 출력 0자</p>
+      <details class="ht-dup" id="htDupDetails" hidden>
+        <summary id="htDupSummary">합쳐진 해시태그 자세히 보기</summary>
+        <ul class="ht-dup-list" id="htDupList"></ul>
+        <p class="ht-dup-note">대소문자를 구분하지 않고 같은 해시태그를 하나로 합쳤어요. 괄호 안은 입력 횟수 → 최종 횟수예요.</p>
+      </details>
     </div>
   </section>
 
@@ -429,7 +441,7 @@ footer.site p{margin:3px 0}
       <li><b>EUC-KR(한글 2바이트 기준)</b> — 영문·숫자·공백·줄바꿈 1바이트, 그 밖의 한글·한자·기호·이모지 2바이트로 세는 관례이며, EUC-KR에 없는 글자는 2바이트로 근사한 값이에요.</li>
       <li><b>읽기 시간·문자 구분</b> — 예상 읽기 시간은 분당 500자 기준이에요. EUC-KR 바이트 기준으로 SMS 90바이트, LMS·MMS 2,000바이트 안에 들어가는지 안내해요.</li>
       <li><b>인스타그램 줄바꿈</b> — 인스타그램이 접어 버리는 빈 줄에 눈에 보이지 않는 문자(점자 공백 U+2800 · 한자 공백 U+3000 · 제로폭 공백 U+200B)를 하나 넣어 간격을 유지해요. 캡션 2,200자·해시태그 30개 한도를 함께 세요.</li>
-      <li><b>해시태그 정리</b> — 쉼표·줄바꿈(체크 시 띄어쓰기 포함)으로 나누고, 앞의 #를 정리한 뒤 띄어쓰기·기호·이모지를 제거해 #태그로 만들고, 대소문자를 구분하지 않고 중복을 제거해 처음 나온 순서대로 30개까지 남겨요.</li>
+      <li><b>해시태그 정리</b> — 쉼표·줄바꿈(체크 시 띄어쓰기 포함)으로 나누고, 앞의 #를 정리한 뒤 띄어쓰기·기호·이모지를 제거해 #태그로 만들고, 대소문자를 구분하지 않고 중복을 제거해 처음 나온 순서대로 30개까지 남겨요. 중복으로 합쳐진 해시태그는 결과 아래 <b>합쳐진 해시태그 자세히 보기</b>에서 태그별 입력 횟수를 확인할 수 있어요.</li>
     </ul>
     <div class="criteria-example">
       <b>예시</b> — “안녕하세요”는 5자(공백 없음), UTF-8 15바이트, EUC-KR 10바이트예요. “안녕 하세요”는 공백 포함 6자·공백 제외 5자이고, UTF-8 16바이트·EUC-KR 11바이트예요.
@@ -501,7 +513,7 @@ footer.site p{margin:3px 0}
     </details>
     <details>
       <summary>해시태그는 어떻게 정리되나요?</summary>
-      <p>쉼표·줄바꿈(체크하면 띄어쓰기 포함)으로 입력을 나누고, 앞의 <code>#</code>를 정리한 뒤 띄어쓰기와 기호·이모지를 제거해 <code>#태그</code> 형태로 만듭니다. 대소문자를 구분하지 않고 중복을 제거해 처음 나온 순서를 유지하며, 인스타그램이 허용하는 최대 30개를 넘으면 경고와 함께 <b>앞의 30개만 남기기</b> 버튼을 보여 드려요. 한글·영문·숫자·밑줄(_)만 해시태그로 남습니다.</p>
+      <p>쉼표·줄바꿈(체크하면 띄어쓰기 포함)으로 입력을 나누고, 앞의 <code>#</code>를 정리한 뒤 띄어쓰기와 기호·이모지를 제거해 <code>#태그</code> 형태로 만듭니다. 대소문자를 구분하지 않고 중복을 제거해 처음 나온 순서를 유지하며, 인스타그램이 허용하는 최대 30개를 넘으면 경고와 함께 <b>앞의 30개만 남기기</b> 버튼을 보여 드려요. 중복으로 합쳐진 태그가 있으면 결과 아래 <b>합쳐진 해시태그 자세히 보기</b>를 펼쳐 어떤 태그가 몇 번 나와 하나로 합쳐졌는지 확인할 수 있어요. 한글·영문·숫자·밑줄(_)만 해시태그로 남습니다.</p>
     </details>
     <details>
       <summary>입력한 내용이 서버에 저장되나요?</summary>
@@ -714,6 +726,7 @@ var TextToolLogic = (function () {
     var parts = text.split(splitter);
 
     var seen = {};
+    var counts = {};
     var tags = [];
     var totalInput = 0;
     var duplicates = 0;
@@ -724,11 +737,20 @@ var TextToolLogic = (function () {
       totalInput++;
       var key = normalized.toLowerCase();
       if (seen[key]) {
+        counts[key]++;
         duplicates++;
         continue;
       }
       seen[key] = true;
+      counts[key] = 1;
       tags.push(normalized);
+    }
+
+    /* 중복으로 합쳐진 태그: 처음 나온 순서대로 몇 번 나왔는지 */
+    var duplicatesList = [];
+    for (var j = 0; j < tags.length; j++) {
+      var ckey = tags[j].toLowerCase();
+      if (counts[ckey] > 1) duplicatesList.push({ tag: tags[j], count: counts[ckey] });
     }
 
     var outText = tags.map(function (tag) { return "#" + tag; }).join(" ");
@@ -738,6 +760,7 @@ var TextToolLogic = (function () {
       count: tags.length,
       totalInput: totalInput,
       duplicates: duplicates,
+      duplicatesList: duplicatesList,
       outLength: outText.length,
       overLimit: Math.max(0, tags.length - INSTA_HASHTAG_LIMIT)
     };
@@ -1090,6 +1113,30 @@ var TextToolLogic = (function () {
     }
 
     $("htOutStat").textContent = "중복 제거 후 " + result.count + "개 · 출력 " + TT.formatNumber(result.outLength) + "자";
+
+    var dupBox = $("htDupDetails");
+    var dupList = $("htDupList");
+    if (dupBox && dupList) {
+      var dupItems = result.duplicatesList || [];
+      dupList.innerHTML = "";
+      if (result.duplicates > 0 && dupItems.length > 0) {
+        $("htDupSummary").textContent = "중복 " + result.duplicates + "개 제거 · 합쳐진 해시태그 " + dupItems.length + "개 보기";
+        dupItems.forEach(function (item) {
+          var li = document.createElement("li");
+          var b = document.createElement("b");
+          b.textContent = "#" + item.tag;
+          var s = document.createElement("span");
+          s.textContent = "(" + item.count + "회→1회)";
+          li.appendChild(b);
+          li.appendChild(s);
+          dupList.appendChild(li);
+        });
+        dupBox.hidden = false;
+      } else {
+        dupBox.hidden = true;
+        dupBox.open = false;
+      }
+    }
   }
 
   htInput.addEventListener("input", updateHashtags);
