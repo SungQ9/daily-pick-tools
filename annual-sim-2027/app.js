@@ -487,7 +487,7 @@
       row("국민연금 (월 5%)", won(s.pension)) +
       row("건강보험 (월 3.595%)", won(s.health)) +
       row("장기요양 (월)", won(s.ltc)) +
-      row("고용보험 (월 0.9%)", won(s.emp)) +
+      row("고용보험 (월 1.0%)", won(s.emp)) +
       row("소득세 (월 · 부양 " + s.family + "명)", won(s.incomeTax)) +
       row("지방소득세 (월)", won(s.localTax)) +
       row("월 공제 합계", won(s.deduction)) +
