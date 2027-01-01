@@ -42,7 +42,11 @@
 
   /* ---------------- localStorage ---------------- */
   function save() {
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) { /* private mode */ }
+    try {
+      var out = clone(state);
+      out.viewYear = viewYear;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(out));
+    } catch (e) { /* private mode */ }
   }
   function load() {
     try {
