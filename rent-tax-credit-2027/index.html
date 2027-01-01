@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2027 월세 세액공제 계산기 (연 1,400만 원 한도) | 알짜 도구함</title>
+<meta name="description" content="2026년 귀속(한도 1,000만원)과 2027년 지급분(한도 1,400만원·청년 17%)을 나란히 비교하는 월세 세액공제 계산기. 월세·총급여를 넣으면 공제율(17%·15%), 소득세 세액공제와 지방소득세 포함 체감 환급액, 2026년 대비 더 돌려받는 차액, 현금영수증 소득공제와의 유불리를 바로 계산해요.">
+<meta name="keywords" content="2027 월세 세액공제 계산기, 월세 세액공제 1400만원, 월세 세액공제 한도, 월세 세액공제 2027, 월세 세액공제 17% 15%, 청년 월세 세액공제, 월세 세액공제 1000만원, 2026년 귀속 월세 세액공제, 월세 세액공제 계산, 지방소득세 포함 환급액, 월세 소득공제 현금영수증, 월세 세액공제 부부 각자 공제, 총급여 5500만원, 총급여 8000만원, 종합소득금액 7000만원, 월세 세액공제 대상, 월세 세액공제 환급, 연말정산 월세">
+<meta name="robots" content="index,follow">
+<meta name="author" content="알짜 도구함 운영자">
+<meta name="theme-color" content="#0f766e" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b1020" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://alzzatools.com/daily-pick-tools/rent-tax-credit-2027/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%230f766e'/%3E%3Ctext x='50' y='69' font-size='54' text-anchor='middle' fill='white'%3E%F0%9F%A7%BE%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+
+<!-- ===== Open Graph / Twitter ===== -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="알짜 도구함">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="🧾 2027 월세 세액공제 계산기 — 한도 1,400만원·청년 17%, 2026년과 나란히 비교">
+<meta property="og:description" content="월세·총급여만 넣으면 2026년 귀속(한도 1,000만원)과 2027년 지급분(한도 1,400만원)의 월세 세액공제를 나란히 계산해요. 공제율 17%·15%, 지방소득세 포함 체감 환급액, 2026년 대비 차액, 현금영수증 소득공제와의 유불리까지 한 화면에.">
+<meta property="og:url" content="https://alzzatools.com/daily-pick-tools/rent-tax-credit-2027/">
+<meta property="og:image" content="https://alzzatools.com/daily-pick-tools/rent-tax-credit-2027/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="2027 월세 세액공제 계산기 — 한도 1,400만원·청년 17%">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="🧾 2027 월세 세액공제 계산기 — 한도 1,400만원·청년 17%">
+<meta name="twitter:description" content="2026년 귀속(한도 1,000만원)과 2027년 지급분(한도 1,400만원·청년 17%)을 나란히 계산하는 월세 세액공제 계산기.">
+<meta name="twitter:image" content="https://alzzatools.com/daily-pick-tools/rent-tax-credit-2027/og.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+
+<!-- ===== Google AdSense (게시자 ID: ca-pub-1979534291922286) ===== -->
+<meta name="google-adsense-account" content="ca-pub-1979534291922286">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1979534291922286" crossorigin="anonymous"></script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "2027 월세 세액공제 계산기 (연 1,400만 원 한도)",
+  "url": "https://alzzatools.com/daily-pick-tools/rent-tax-credit-2027/",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "All",
+  "inLanguage": "ko-KR",
+  "author": { "@type": "Organization", "name": "알짜 도구함 운영자" },
+  "publisher": { "@type": "Organization", "name": "알짜 도구함 운영자" },
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "description": "월세와 총급여(또는 종합소득금액)를 넣으면 2026년 귀속(연 1,000만원 한도)과 2027년 지급분(연 1,400만원 한도, 청년 17%)의 월세 세액공제를 나란히 계산하는 무료 계산기. 공제율 17%·15%, 적용 공제대상 월세, 소득세 세액공제(본세), 지방소득세 포함 체감 환급액, 2026년 대비 차액과 차액 구성, 현금영수증 소득공제와의 유불리 비교, 자격 체크리스트까지 한 화면에 보여 줍니다. 조세특례제한법 제95조의2·제122조의3(2027.1.1. 시행), 시행령 제95조 기준.",
+  "featureList": [
+    "2026년 귀속(한도 1,000만원) vs 2027년 지급분(한도 1,400만원) 즉시 비교 토글과 나란히 막대 차트(인라인 SVG)",
+    "월세 금액(원·만원 단위 선택)과 지출 개월 수(1~12개월) 입력으로 연간 월세 합계 자동 계산",
+    "소득 유형 선택: 근로소득 총급여(조특법 제95조의2) 또는 종합소득금액(성실사업자등, 제122조의3)",
+    "공제율 자동 판정: 총급여 5,500만원·종합소득금액 4,500만원 이하 17%, 총급여 8,000만원 이하 15%, 2027~2029년 지급분 청년 17%",
+    "청년 특례 체크(청년 연령은 대통령령 기준으로만 표시하고 나이를 단정하지 않음)",
+    "소득세 세액공제(본세)와 지방소득세 10% 가산을 구분하고 지방소득세 포함 체감 환급액 표시",
+    "2027년에 2026년보다 더 돌려받는 차액과 한도 확대·공제율 변화 효과 분해",
+    "월세 세액공제 vs 현금영수증 소득공제(중복 불가) 유불리 추정 비교와 가정 명시",
+    "무주택 세대주·세대원 자격 체크리스트 5항목, 관리비 제외 안내",
+    "localStorage 자동 저장·초기화, 결과 요약 복사, 관련 도구 딥링크"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type":"Question","name":"월세 세액공제 한도가 2026년과 2027년에 어떻게 다른가요?","acceptedAnswer":{"@type":"Answer","text":"2026년에 지급한 월세(2026년 귀속, 2027년 1~2월 연말정산)는 연 1,000만원까지, 2027년 1월 1일 이후 지급한 월세(2027년 귀속, 2028년 1~2월 연말정산)는 연 1,400만원까지 공제 대상 월세액으로 인정돼요. 공제율은 총급여 5,500만원 이하(종합소득금액 4,500만원 이하) 17%, 그 밖의 대상자(총급여 8,000만원 이하) 15%로 같고, 2027년 지급분부터는 청년이면 총급여 5,500만원을 넘어도 17%가 적용돼요."}},
+    {"@type":"Question","name":"청년 우대 17%는 누가 받나요? 나이 기준은 어떻게 되나요?","acceptedAnswer":{"@type":"Answer","text":"조세특례제한법 제95조의2 제1항 제2호는 '대통령령으로 정하는 청년'이 2027년 1월 1일부터 2029년 12월 31일까지 지급한 월세에 17%를 적용하도록 정하고 있어요. 청년의 연령 기준은 대통령령에서 정하는데, 2027년 1월 1일 시행 조세특례제한법 시행령 제95조에는 아직 청년 연령 기준 조항이 없어 이 계산기에서는 나이를 단정하지 않고 '청년(대통령령 기준)'으로만 표시해요. 총급여 8,000만원·종합소득금액 7,000만원 이하 등 기본 요건은 청년도 똑같이 충족해야 하고, 총급여 5,500만원 이하 구간은 청년이 아니어도 17%예요."}},
+    {"@type":"Question","name":"월세 100만원이면 2027년에 얼마나 돌려받나요?","acceptedAnswer":{"@type":"Answer","text":"총급여 6,000만원, 월세 100만원을 12개월(연 1,200만원) 냈다고 하면 2026년 귀속은 1,000만원 한도 × 15% = 1,500,000원(지방소득세 포함 1,650,000원)이고, 2027년 지급분은 1,200만원 전액 × 15% = 1,800,000원(지방소득세 포함 1,980,000원)으로 330,000원 늘어요. 같은 조건에서 청년 우대(17%)를 받으면 소득세 2,040,000원, 지방소득세 포함 2,244,000원이에요."}},
+    {"@type":"Question","name":"지방소득세 포함 금액은 어떻게 계산하나요? 10% 가산인가요?","acceptedAnswer":{"@type":"Answer","text":"이 계산기는 소득세 세액공제액(17% 또는 15%)의 10%를 지방소득세 감소분으로 더해 지방소득세 포함 체감 환급액을 보여 줘요(17%는 18.7%, 15%는 16.5%). 다만 소득세 세액공제액의 10%를 개인지방소득세에서 공제하는 지방세특례제한법 제167조의2는 2026년 12월 31일까지 적용이고 2027년 1월 1일 시행본에 연장 규정이 아직 없어요. 같은 법 제137조의2(월세액에 대한 세액공제, 공제금액의 12%)가 대신 적용되면 2027년 지급분의 지방소득세 감소분은 더 커질 수 있지만, 국세청 안내가 확인되기 전까지는 보수적으로 10%만 가산해요."}},
+    {"@type":"Question","name":"현금영수증 소득공제와 월세 세액공제를 같이 받을 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"아니요. 조세특례제한법 시행령 제121조의2 제6항 제11호는 조세특례제한법 제95조의2에 따라 세액공제를 적용받은 월세액을 신용카드등사용금액에서 제외하도록 정하고 있어요. 같은 월세로는 둘 중 하나만 고를 수 있고, 월세 세액공제 대상이면 대체로 세액공제가 유리해요. 대상이 아니라면 월세를 현금영수증으로 남겨 신용카드등 소득공제(공제율 30%, 최저사용금액 총급여의 25% 초과분, 한도 300만원 또는 250만원)를 받을 수 있어요."}},
+    {"@type":"Question","name":"부부가 각자 월세 세액공제를 받을 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"네. 2026년 1월 1일 이후 지급한 월세부터 세대주가 공제를 받아도, 배우자가 ① 공제 요건을 모두 충족하고 ② 세대주와 주소지가 다른 시·군·구에 사는 등 대통령령으로 정한 요건을 충족하면 배우자도 본인이 낸 월세를 공제받을 수 있어요. 이때 두 사람의 월세 합계가 한도(2026년 귀속 1,000만원, 2027년 지급분 1,400만원)를 넘으면 초과분은 배우자의 월세액에서 빼요. 공제율은 각자 본인의 소득으로 판단해요."}},
+    {"@type":"Question","name":"관리비도 월세 세액공제에 들어가나요?","acceptedAnswer":{"@type":"Answer","text":"아니요. 공제 대상은 임대차계약서상 월세액(사글세 포함)이고 관리비·공과금·보증금은 포함되지 않아요. 계약기간이 한 해를 넘기면 시행령 제95조 제3항에 따라 '계약기간 월세 합계 ÷ 계약기간 일수 × 그해 임차일수'로 그해 몫만 계산해요."}},
+    {"@type":"Question","name":"월세 세액공제를 받으면 다른 공제는 어떻게 되나요?","acceptedAnswer":{"@type":"Answer","text":"월세 세액공제는 종합소득산출세액에서 직접 빼는 세액공제라, 다른 공제를 적용하고 남은 세금보다 공제액이 크면 넘는 부분은 환급되지 않아요(소득세법 제61조). 또 특별세액공제를 받지 않는 근로자에게 주는 표준세액공제 13만원은 월세 세액공제를 받으면 적용되지 않아요(소득세법 제59조의4 제9항)."}},
+    {"@type":"Question","name":"입력한 값은 어디에 저장되나요? 다른 기기와 공유되나요?","acceptedAnswer":{"@type":"Answer","text":"모든 입력값은 지금 쓰는 브라우저의 localStorage에만 자동 저장되며 외부 서버로 전송되지 않아요. 같은 브라우저로 다시 열면 저장된 값을 불러오고, 초기화 버튼을 누르거나 브라우저의 사이트 데이터를 지우면 바로 삭제돼요. 다른 기기나 다른 브라우저와는 동기화되지 않아요."}}
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type":"ListItem","position":1,"name":"알짜 도구함","item":"https://alzzatools.com/"},
+    {"@type":"ListItem","position":2,"name":"2027 월세 세액공제 계산기","item":"https://alzzatools.com/daily-pick-tools/rent-tax-credit-2027/"}
+  ]
+}
+</script>
+<!-- ===== Google Analytics 4 (측정 ID: G-XKRL6XY9LJ) ===== -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XKRL6XY9LJ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-XKRL6XY9LJ');
+</script>
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <div class="header-row">
+      <a class="logo" href="https://alzzatools.com/"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/></svg></span>알짜 도구함</a>
+      <nav class="crumb" aria-label="현재 위치">
+        <a href="https://alzzatools.com/">알짜 도구함</a><span class="sep" aria-hidden="true">›</span><span aria-current="page">2027 월세 세액공제 계산기</span>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <span class="pill">2027 세법 개정 반영 · NEW</span>
+    <h1>2027 월세 세액공제 계산기</h1>
+    <p>월세와 총급여만 넣으면 <b>2026년 귀속(한도 1,000만원)</b>과 <b>2027년 지급분(한도 1,400만원·청년 17%)</b>의 월세 세액공제를 나란히 계산해요. 소득세 세액공제와 지방소득세 포함 체감 환급액, 2026년보다 더 돌려받는 차액까지 한눈에 보여 드려요.</p>
+    <div class="badges">
+      <span class="badge">연 한도 1,400만원</span>
+      <span class="badge">청년 17% (대통령령 기준)</span>
+      <span class="badge">2026 vs 2027 비교</span>
+      <span class="badge">지방소득세 포함 체감액</span>
+      <span class="badge">입력값은 브라우저에만 저장</span>
+    </div>
+    <nav class="jump" aria-label="페이지 바로가기">
+      <a href="#sec-input">입력</a>
+      <a href="#sec-result">결과 요약</a>
+      <a href="#sec-compare">2026 vs 2027 막대</a>
+      <a href="#sec-vs">현금영수증 비교</a>
+      <a href="#sec-guide">사용 방법·기준</a>
+      <a href="#sec-faq">FAQ</a>
+    </nav>
+  </section>
+
+  <p class="example-note">처음 열면 바로 계산해 볼 수 있도록 <b>예시 기본값</b>(월세 100만원 × 12개월 = 연 1,200만원 · 총급여 6,000만원 · 청년 미체크)이 채워져 있어요. 내 숫자로 바꾸면 결과·막대 차트·비교가 바로 바뀌어요.</p>
+
+  <!-- ===================== 1. 입력 ===================== -->
+  <section class="card" id="sec-input" aria-labelledby="inputTitle">
+    <h2 id="inputTitle"><span class="n">1</span>내 월세·소득 넣기</h2>
+    <p class="sub">입력하는 대로 아래 결과·막대 차트·비교가 바로 바뀌고, 이 브라우저에만 자동 저장돼요.</p>
+
+    <!-- 월세 -->
+    <div class="subgroup">
+      <h3>① 월세 (관리비 제외)</h3>
+      <div class="field">
+        <div class="field-head"><label for="rentInput">월세 (월)</label><span class="field-hint" id="rentHint">단위: 만원</span></div>
+        <div class="seg seg-sm" id="rentUnitSeg" role="group" aria-label="월세 단위 선택">
+          <button type="button" data-unit="man" aria-pressed="true">만원으로 입력</button>
+          <button type="button" data-unit="won" aria-pressed="false">원으로 입력</button>
+        </div>
+        <div class="unit-wrap" style="margin-top:8px">
+          <input class="mini-input" id="rentInput" type="text" inputmode="decimal" autocomplete="off" value="100" aria-describedby="rentNote">
+          <span class="unit" id="rentUnitLabel">만원</span>
+        </div>
+        <div class="chips" id="rentChips" role="group" aria-label="월세 빠른 선택">
+          <button type="button" class="chip" data-rent="50">월 50만원</button>
+          <button type="button" class="chip" data-rent="60">월 60만원</button>
+          <button type="button" class="chip" data-rent="70">월 70만원</button>
+          <button type="button" class="chip" data-rent="80">월 80만원</button>
+          <button type="button" class="chip" data-rent="100">월 100만원</button>
+          <button type="button" class="chip" data-rent="120">월 120만원</button>
+        </div>
+        <p class="input-note" id="rentNote"><b>관리비·공과금·보증금은 제외</b>하고 임대차계약서의 월세만 넣어요. 예: 월세 100만원 + 관리비 10만원이면 100만원만 입력.</p>
+      </div>
+
+      <div class="field">
+        <div class="field-head"><span class="flabel" id="monthsLabel">지출 개월 수</span><span class="field-hint">1~12개월 · 기본 12개월</span></div>
+        <div class="stepper" role="group" aria-labelledby="monthsLabel">
+          <button type="button" id="monthsMinus" aria-label="지출 개월 수 줄이기">−</button>
+          <span class="val" id="monthsVal" aria-live="polite">12개월</span>
+          <button type="button" id="monthsPlus" aria-label="지출 개월 수 늘리기">+</button>
+        </div>
+        <p class="input-note">연간 월세 합계 <b id="annualRentInline">—</b> · 중간에 이사했거나 계약이 연도를 걸치면 그해 실제로 낸 개월 수만큼 넣어요.</p>
+      </div>
+    </div>
+
+    <!-- 소득 -->
+    <div class="subgroup">
+      <h3>② 소득 (공제 대상·공제율 판정)</h3>
+      <div class="seg" id="incomeTypeSeg" role="group" aria-label="소득 유형 선택">
+        <button type="button" data-type="salary" aria-pressed="true">근로소득 (총급여)</button>
+        <button type="button" data-type="total" aria-pressed="false">종합소득금액</button>
+      </div>
+      <div class="field">
+        <div class="field-head"><label for="incomeInput" id="incomeFieldLabel">연간 총급여</label><span class="field-hint">만원</span></div>
+        <div class="unit-wrap">
+          <input class="mini-input" id="incomeInput" type="text" inputmode="numeric" autocomplete="off" value="6000" aria-describedby="incomeNote">
+          <span class="unit">만원</span>
+        </div>
+        <div class="chips" id="incomeChips" role="group" aria-label="총급여 빠른 선택">
+          <button type="button" class="chip" data-income="3000">3,000만원</button>
+          <button type="button" class="chip" data-income="4000">4,000만원</button>
+          <button type="button" class="chip" data-income="5000">5,000만원</button>
+          <button type="button" class="chip" data-income="5500">5,500만원</button>
+          <button type="button" class="chip" data-income="6000">6,000만원</button>
+          <button type="button" class="chip" data-income="7000">7,000만원</button>
+          <button type="button" class="chip" data-income="8000">8,000만원</button>
+        </div>
+        <p class="input-note" id="incomeNote">비과세 식대·교통비 등을 뺀 <b>총급여</b>를 넣어요. 총급여 8,000만원 초과면 대상이 아니에요. <a href="../first-salary-2027/">첫 월급 실수령액 계산기</a>에서 급여 명세를 확인할 수 있어요.</p>
+      </div>
+
+      <label class="check" for="youthCheck">
+        <input type="checkbox" id="youthCheck">
+        <span>청년 특례 적용 (2027~2029년 지급분 · <b>청년(대통령령 기준)</b>)
+          <small>총급여 8,000만원 이하(종합소득금액 7,000만원 이하)이면 소득 구간과 관계없이 17%가 적용돼요. 청년의 연령 기준은 조세특례제한법 제95조의2 제1항 제2호가 대통령령에 위임하고 있고, 2027년 1월 1일 시행 시행령 제95조에는 아직 청년 연령 조항이 없어 나이를 단정하지 않아요. 시행령이 개정되면 확인 후 체크하세요.</small>
+        </span>
+      </label>
+    </div>
+
+    <!-- 자격 체크리스트 -->
+    <div class="subgroup">
+      <h3>③ 자격 체크리스트 (무주택 세대주·세대원)</h3>
+      <p class="input-note" style="margin-top:0">5가지를 모두 충족해야 월세 세액공제를 받을 수 있어요. 체크하지 않은 항목은 <b>공제 대상에서 빠질 수 있어요</b>로 결과에 표시돼요.</p>
+      <label class="check" for="chkHouse"><input type="checkbox" id="chkHouse" checked>
+        <span>과세기간 종료일(12월 31일) 현재 <b>무주택 세대의 세대주</b> (세대주가 월세·주택자금 공제를 받지 않으면 세대원도 가능)<small>세대에는 배우자(따로 살아도 같은 세대)와 같은 주소에서 생계를 같이하는 직계존비속·형제자매가 포함돼요. 배우자 명의 주택이 있으면 대상이 아니에요.</small></span></label>
+      <label class="check" for="chkOwner"><input type="checkbox" id="chkOwner" checked>
+        <span><b>주택 요건</b>: 국민주택규모(전용 85㎡ 이하) 또는 기준시가 4억원 이하 주택<small>주거용 오피스텔·고시원 포함. 기본공제대상 자녀·손자녀가 3명 이상이면 전용 100㎡ 이하까지 인정돼요(2026년 지급분부터).</small></span></label>
+      <label class="check" for="chkAddress"><input type="checkbox" id="chkAddress" checked>
+        <span><b>임대차계약서 주소 = 주민등록 주소</b> (전입신고 완료)<small>전입신고가 빠지면 다른 요건을 채워도 공제되지 않아요.</small></span></label>
+      <label class="check" for="chkContract"><input type="checkbox" id="chkContract" checked>
+        <span><b>본인 또는 기본공제대상자 명의 계약</b>으로 실제 거주<small>월세는 계좌이체 영수증·현금영수증·무통장입금증 등으로 지급 사실을 증명해요.</small></span></label>
+      <label class="check" for="chkIncome"><input type="checkbox" id="chkIncome" checked>
+        <span><b>소득 요건</b>: 총급여 8,000만원 이하(종합소득금액 7,000만원 이하)<small>소득 기준은 배우자 소득과 합산하지 않고 본인 소득만 봐요.</small></span></label>
+    </div>
+
+    <div class="actions">
+      <button type="button" class="btn primary" id="btnCopy">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+        결과 요약 복사
+      </button>
+      <button type="button" class="btn secondary" id="btnReset">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+        초기화 (예시 기본값으로)
+      </button>
+    </div>
+    <p class="privacy-note">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+      <span>모든 입력값은 브라우저에만 저장되며 외부 서버로 전송되지 않습니다. 같은 브라우저로 다시 열면 저장된 값을 불러오고, 초기화 버튼으로 바로 지울 수 있어요.</span>
+    </p>
+  </section>
+
+  <!-- ===================== 2. 결과 요약 ===================== -->
+  <section class="card" id="sec-result" aria-labelledby="resultTitle">
+    <h2 id="resultTitle"><span class="n">2</span>월세 세액공제 결과 요약</h2>
+    <p class="sub">어느 해 기준으로 볼지 고르면 큰 숫자가 바뀌어요. 아래 막대 차트는 두 해를 항상 나란히 보여 줘요.</p>
+
+    <div class="seg" id="yearSeg" role="group" aria-label="결과 기준 연도 선택">
+      <button type="button" data-year="2027" aria-pressed="true">2027년 지급분 (한도 1,400만)</button>
+      <button type="button" data-year="2026" aria-pressed="false">2026년 귀속 (한도 1,000만)</button>
+    </div>
+
+    <div class="result-hero" id="resultHero">
+      <span class="kicker" id="resKicker">2027년 지급분 · 지방소득세 포함 체감 환급액</span>
+      <span class="big" id="resBig" aria-live="polite">—</span>
+      <span class="subline" id="resSub"></span>
+    </div>
+
+    <div class="diff-banner" id="diffBanner">
+      <span class="diff-label">2026년 귀속 대비 2027년 지급분</span>
+      <b id="diffValue">—</b>
+      <span class="diff-sub" id="diffSub"></span>
+    </div>
+
+    <div class="cautions" id="cautions" hidden></div>
+
+    <div class="stats">
+      <div class="stat em"><span>적용 공제율</span><b id="stRate">—</b><small id="stRateSub"></small></div>
+      <div class="stat"><span>공제대상 월세 (연)</span><b id="stApplied">—</b><small id="stAppliedSub"></small></div>
+      <div class="stat"><span>한도 초과분</span><b id="stOver">—</b><small id="stOverSub"></small></div>
+      <div class="stat"><span>소득세 세액공제 (본세)</span><b id="stCredit">—</b><small id="stCreditSub"></small></div>
+      <div class="stat"><span>지방소득세 (10% 가산)</span><b id="stLocal">—</b><small id="stLocalSub"></small></div>
+      <div class="stat em"><span>지방소득세 포함 체감 환급액</span><b id="stTotal">—</b><small id="stTotalSub"></small></div>
+      <div class="stat"><span id="stOtherLabel">2026년 귀속 환급액</span><b id="stOther">—</b><small id="stOtherSub"></small></div>
+      <div class="stat"><span>2026년 대비 차액</span><b id="stDiff">—</b><small id="stDiffSub"></small></div>
+    </div>
+
+    <h3 class="sub-h">차액은 이렇게 나뉘어요 (지방소득세 포함)</h3>
+    <ul class="kv-list" id="diffList"></ul>
+  </section>
+
+  <!-- ===================== 3. 2026 vs 2027 막대 차트 ===================== -->
+  <section class="card" id="sec-compare" aria-labelledby="compareTitle">
+    <h2 id="compareTitle"><span class="n">3</span>2026년 vs 2027년 나란히 비교</h2>
+    <p class="sub">막대 전체가 <b>지방소득세 포함 체감 환급액</b>이고, 진한 부분이 소득세 세액공제(본세)예요.</p>
+    <ul class="chart-legend" aria-hidden="true">
+      <li><i class="lg-a"></i>소득세 세액공제 (17%·15%)</li>
+      <li><i class="lg-b"></i>지방소득세 (10% 가산)</li>
+    </ul>
+    <div class="chart-wrap" id="compareChart" role="img" aria-label="2026년 귀속과 2027년 지급분 월세 세액공제 비교 막대 차트"></div>
+    <p class="chart-note" id="chartNote"></p>
+  </section>
+
+  <!-- ===================== 4. 현금영수증 소득공제 비교 ===================== -->
+  <section class="card" id="sec-vs" aria-labelledby="vsTitle">
+    <h2 id="vsTitle"><span class="n">4</span>월세 세액공제 vs 현금영수증 소득공제</h2>
+    <p class="sub">같은 월세로 <b>둘 다 받을 수 없어요</b>. 세액공제를 적용받은 월세액은 신용카드등 소득공제 대상에서 빠져요(조세특례제한법 시행령 제121조의2 제6항 제11호).</p>
+
+    <div class="vs-grid">
+      <div class="vs-card vs-a">
+        <span class="vs-tag">월세 세액공제 (2027년 지급분)</span>
+        <b class="vs-big" id="cmpTaxCredit">—</b>
+        <span class="vs-sub" id="cmpTaxCreditSub"></span>
+      </div>
+      <div class="vs-card vs-b">
+        <span class="vs-tag">현금영수증 소득공제 (추정)</span>
+        <b class="vs-big" id="cmpCash">—</b>
+        <span class="vs-sub" id="cmpCashSub"></span>
+      </div>
+    </div>
+    <div class="cautions info" id="cmpVerdict"></div>
+
+    <h3 class="sub-h">현금영수증 소득공제 추정에 쓴 가정</h3>
+    <ul class="kv-list" id="cmpAssumptions"></ul>
+    <p class="input-note">현금영수증·직불카드 사용분 공제율은 30%, 최저사용금액은 총급여의 25%예요. 실제 소득공제액은 연간 신용카드·현금영수증 사용액과 이미 채운 공제 한도에 따라 달라져요. 월세 세액공제 대상이면 일반적으로 세액공제가 훨씬 유리해요.</p>
+  </section>
+
+  <!-- ===================== 5. 사용 방법·계산 기준·법령 ===================== -->
+  <section class="card criteria-box" id="sec-guide" aria-labelledby="guideTitle">
+    <h2 id="guideTitle"><span class="n">5</span>사용 방법 · 계산 기준 · 법령 근거</h2>
+
+    <h3>사용 방법</h3>
+    <ol>
+      <li><b>월세</b> — 관리비를 뺀 월세를 넣어요. 단위는 만원·원 중 골라서 입력하고, 지출 개월 수(기본 12개월)를 맞추면 연간 월세 합계가 자동 계산돼요.</li>
+      <li><b>소득</b> — 근로소득자는 <b>총급여</b>, 성실사업자 등은 <b>종합소득금액</b>을 골라 넣어요. 청년 특례에 해당하면 체크해요(청년 연령은 대통령령 기준).</li>
+      <li><b>자격 체크리스트</b> — 무주택 세대주, 주택 요건, 전입신고, 계약 명의, 소득 요건 5가지를 확인해요.</li>
+      <li><b>결과 확인</b> — 2027년 지급분과 2026년 귀속을 토글로 바꿔 보고, 막대 차트·차액 구성·현금영수증 소득공제 비교를 확인해요.</li>
+      <li><b>저장</b> — 입력값은 이 브라우저에 자동 저장되고, <b>결과 요약 복사</b>로 카톡·메모에 남길 수 있어요.</li>
+    </ol>
+
+    <h3>계산 기준 (2027년 1월 1일 시행 법령)</h3>
+    <ul>
+      <li><b>공제액</b> = min(연간 월세액, 연도별 한도) × 공제율. 한도는 2026년 지급분 <b>1,000만원</b>, 2027년 1월 1일 이후 지급분 <b>1,400만원</b>이에요(조세특례제한법 제95조의2, 법률 제22152호 부칙 제15조·제55조).</li>
+      <li><b>공제율</b> — 총급여 5,500만원 이하(종합소득금액 4,500만원 이하) 17%, 총급여 8,000만원 이하(종합소득금액 7,000만원 이하) 15%. <b>2027년 1월 1일~2029년 12월 31일 지급분</b>은 청년(대통령령 기준)이면 총급여 5,500만원을 넘어도 17%예요(제95조의2 제1항 제2호).</li>
+      <li><b>대상</b> — 과세기간 종료일 현재 무주택 세대의 세대주(세대주가 공제를 받지 않으면 세대원)로서 총급여 8,000만원 이하 근로자(종합소득금액 7,000만원 초과자는 제외).</li>
+      <li><b>종합소득금액 모드</b> — 성실사업자·성실신고확인대상자(조세특례제한법 제122조의3 제3항) 기준: 종합소득금액 7,000만원 이하, 4,500만원 이하 17%, 청년(2027~2029년 지급분) 17%, 한도 1,400만원.</li>
+      <li><b>근로소득공제</b> — 총급여 모드에서 종합소득금액(근로소득금액)을 추정할 때 소득세법 제47조 근로소득공제를 적용해요(총급여 5,500만원 이하이면 근로소득금액이 4,500만원 이하로 자동 충족).</li>
+      <li><b>지방소득세</b> — 소득세 세액공제(본세)의 10%를 지방소득세 감소분으로 가산해요. 17% 구간은 18.7%, 15% 구간은 16.5%의 체감 환급률이 돼요.</li>
+      <li><b>관리비 제외</b> — 공제 대상은 임대차계약서상 월세액(사글세 포함)뿐이고 관리비·공과금·보증금은 넣지 않아요.</li>
+    </ul>
+
+    <h3>2026년 귀속과 2027년 지급분, 무엇이 달라지나요?</h3>
+    <div class="table-scroll">
+      <table class="cmp-table">
+        <caption class="sr-only">2026년 귀속과 2027년 지급분 월세 세액공제 비교</caption>
+        <thead><tr><th scope="col">구분</th><th scope="col">2026년 귀속</th><th scope="col">2027년 지급분~</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">공제 대상 월세 한도</th><td>연 1,000만원</td><td><b>연 1,400만원</b></td></tr>
+          <tr><th scope="row">공제율 (총급여 5,500만 이하)</th><td>17%</td><td>17% (동일)</td></tr>
+          <tr><th scope="row">공제율 (총급여 5,500만 초과~8,000만)</th><td>15%</td><td>15% · <b>청년은 17%</b>(2027~2029년 지급분)</td></tr>
+          <tr><th scope="row">최대 세액공제 (국세)</th><td>170만원(17%) · 150만원(15%)</td><td><b>238만원</b>(17%) · 210만원(15%)</td></tr>
+          <tr><th scope="row">부부 각자 공제 (합산 한도)</th><td>가능 · 1,000만원</td><td>가능 · <b>1,400만원</b></td></tr>
+          <tr><th scope="row">적용 시점</th><td>2027년 1~2월 연말정산</td><td>2028년 1~2월 연말정산</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>부부 각자 공제(맞벌이·주말부부) 조건</h3>
+    <ul>
+      <li>세대주가 월세 세액공제를 받아도, <b>배우자</b>가 아래 요건을 모두 갖추면 배우자도 본인이 낸 월세를 공제받아요(조세특례제한법 제95조의2 제2항 — 2026년 1월 1일 이후 지급분부터 적용).</li>
+      <li>배우자도 제95조의2 제1항 공제 요건(총급여 8,000만원 이하·무주택·주택 요건·전입신고·계약 명의 등)을 모두 충족해야 해요.</li>
+      <li>세대주와 배우자의 주소지가 속한 <b>시·군·자치구가 서로 달라야</b> 하고, 배우자와 같은 주소에 사는 직계존비속·형제자매가 있다면 그 사람도 12월 31일 현재 무주택이어야 해요(시행령 제95조 제5항).</li>
+      <li>두 사람의 <b>월세액 합계가 한도를 넘으면 초과분은 배우자의 월세액에서 빼요</b>. 한도는 2026년 귀속 1,000만원, 2027년 지급분 1,400만원이고, 공제율은 각자 본인 소득 기준으로 판단해요.</li>
+    </ul>
+
+    <h3>활용 예시 2가지</h3>
+    <div class="example-block">
+      <h4>예시 1 · 총급여 6,000만원 · 월세 100만원 × 12개월 (예시 기본값)</h4>
+      <p>연간 월세 1,200만원. 2026년 귀속은 1,000만원 한도 × 15% = <b>1,500,000원</b>(지방소득세 포함 1,650,000원). 2027년 지급분은 1,200만원 전액 × 15% = <b>1,800,000원</b>(지방소득세 포함 <b>1,980,000원</b>).</p>
+      <p class="ex-res">차액 <b>+330,000원</b> (한도 확대 200만원 × 15% = 300,000원 + 지방소득세 30,000원). 같은 조건에서 <b>청년</b>이면 2027년 지급분은 1,200만원 × 17% = 2,040,000원(지방소득세 포함 <b>2,244,000원</b>)으로 차액이 <b>+594,000원</b>이 돼요.</p>
+    </div>
+    <div class="example-block">
+      <h4>예시 2 · 총급여 5,000만원 · 월세 90만원 × 12개월</h4>
+      <p>연간 월세 1,080만원, 17% 구간. 2026년 귀속은 1,000만원 한도 × 17% = <b>1,700,000원</b>(지방소득세 포함 1,870,000원). 2027년 지급분은 1,080만원 전액 × 17% = <b>1,836,000원</b>(지방소득세 포함 <b>2,019,600원</b>). 청년 여부와 상관없이 한도 확대로 <b>+149,600원</b> 늘어요.</p>
+      <p class="ex-res">총급여 5,500만원 이하이면서 종합소득금액 4,500만원 이하이면 청년이 아니어도 17%가 적용돼요.</p>
+    </div>
+
+    <h3>유의사항 · 한계</h3>
+    <ul>
+      <li>이 계산기는 <b>근로소득자(조특법 제95조의2)</b>와 <b>성실사업자등(제122조의3)</b>의 1인 공제액을 계산해요. 부부 각자 공제의 합산 한도 초과분은 직접 빼서 확인해야 해요.</li>
+      <li>공제액은 종합소득산출세액을 한도로 해요(소득세법 제61조). 다른 공제를 적용하고 남은 세금이 공제액보다 적으면 초과분은 환급되지 않아요.</li>
+      <li>월세 세액공제를 받으면 특별세액공제가 없는 근로자에게 주는 <b>표준세액공제 13만원</b>은 적용되지 않아요(소득세법 제59조의4 제9항). 다른 특별세액공제(보험료·의료비·교육비·연금저축 등)를 이미 받고 있다면 표준세액공제는 원래 적용되지 않아요.</li>
+      <li><b>지방소득세 10% 가산</b>은 지방세특례제한법 제167조의2(2026년 12월 31일까지 적용)에 따른 것으로, 2027년 지급분부터는 같은 법 제137조의2(공제금액의 12%)가 적용될 수 있어 실제 지방소득세 감소분은 달라질 수 있어요. 이 계산기는 보수적으로 10%만 가산해요.</li>
+      <li>국가·지방자치단체가 지원한 월세(<b>청년월세지원</b> 등)는 공제 대상 월세액에서 빠져요(국세청 해석, 서면-2024-법규소득-0214).</li>
+      <li>월세액은 계약기간 월세 합계 ÷ 계약기간 일수 × 그해 임차일수로 계산해요(시행령 제95조 제3항). 이 계산기는 입력한 월세 × 개월 수로 단순 계산해요.</li>
+      <li>법령·시행령은 2027년 1월 1일 확인 기준이에요. 청년 연령 기준은 시행령 개정 여부를, 그 밖의 개정은 국세청 안내를 확인하세요. 참고용 추정치로 법적·세무 자문이 아니에요.</li>
+    </ul>
+
+    <h3>법령 근거 · 공식 출처</h3>
+    <ul class="src-list">
+      <li><a href="https://www.law.go.kr/lsLinkProc.do?joNo=009502&amp;lsNm=%EC%A1%B0%EC%84%B8%ED%8A%B9%EB%A1%80%EC%A0%9C%ED%95%9C%EB%B2%95&amp;mode=11&amp;efYd=20270101" target="_blank" rel="noopener noreferrer">조세특례제한법 제95조의2(월세액에 대한 세액공제) — 2027.1.1. 시행(법률 제22152호, 2026.12.22.)</a></li>
+      <li><a href="https://www.law.go.kr/lsLinkProc.do?joNo=009502&amp;lsNm=%EC%A1%B0%EC%84%B8%ED%8A%B9%EB%A1%80%EC%A0%9C%ED%95%9C%EB%B2%95&amp;mode=11&amp;efYd=20260101" target="_blank" rel="noopener noreferrer">조세특례제한법 제95조의2 — 2026.1.1. 시행(한도 1,000만원, 법률 제21223호)</a></li>
+      <li><a href="https://www.law.go.kr/lsLinkProc.do?joNo=009500&amp;lsNm=%EC%A1%B0%EC%84%B8%ED%8A%B9%EB%A1%80%EC%A0%9C%ED%95%9C%EB%B2%95+%EC%8B%9C%ED%96%89%EB%A0%B9&amp;mode=11" target="_blank" rel="noopener noreferrer">조세특례제한법 시행령 제95조(월세 세액공제) — 2027.1.1. 시행(대통령령 제37050호)</a></li>
+      <li><a href="https://www.law.go.kr/lsLinkProc.do?joNo=012602&amp;lsNm=%EC%A1%B0%EC%84%B8%ED%8A%B9%EB%A1%80%EC%A0%9C%ED%95%9C%EB%B2%95&amp;mode=11&amp;efYd=20270101" target="_blank" rel="noopener noreferrer">조세특례제한법 제126조의2(신용카드 등 사용금액에 대한 소득공제)</a> · 시행령 제121조의2 제6항 제11호</li>
+      <li><a href="https://www.law.go.kr/lsLinkProc.do?joNo=016702000&amp;lsNm=%EC%A7%80%EB%B0%A9%EC%84%B8%ED%8A%B9%EB%A1%80%EC%A0%9C%ED%95%9C%EB%B2%95&amp;mode=11&amp;efYd=20270101" target="_blank" rel="noopener noreferrer">지방세특례제한법 제167조의2(개인지방소득세의 세액공제·감면 등)</a> · <a href="https://www.law.go.kr/lsLinkProc.do?joNo=013702&amp;lsNm=%EC%A7%80%EB%B0%A9%EC%84%B8%ED%8A%B9%EB%A1%80%EC%A0%9C%ED%95%9C%EB%B2%95&amp;mode=11&amp;efYd=20270101" target="_blank" rel="noopener noreferrer">제137조의2(월세액에 대한 세액공제)</a></li>
+      <li>재정경제부 「2027년부터 이렇게 달라집니다」(2026.12.31.) — 월세 세액공제 한도 1,000만→1,400만원, 청년 17% 3년 한시</li>
+    </ul>
+  </section>
+
+  <!-- ===================== FAQ ===================== -->
+  <section class="card faq" id="sec-faq" aria-labelledby="faqTitle">
+    <h2 id="faqTitle">자주 묻는 질문 (FAQ 9)</h2>
+    <details open>
+      <summary>월세 세액공제 한도가 2026년과 2027년에 어떻게 다른가요?</summary>
+      <p>2026년에 지급한 월세(2026년 귀속, 2027년 1~2월 연말정산)는 연 <b>1,000만원</b>까지, 2027년 1월 1일 이후 지급한 월세(2027년 귀속, 2028년 1~2월 연말정산)는 연 <b>1,400만원</b>까지 공제 대상 월세액으로 인정돼요. 공제율은 총급여 5,500만원 이하(종합소득금액 4,500만원 이하) 17%, 그 밖의 대상자(총급여 8,000만원 이하) 15%로 같고, 2027년 지급분부터는 청년이면 총급여 5,500만원을 넘어도 17%가 적용돼요.</p>
+    </details>
+    <details>
+      <summary>청년 우대 17%는 누가 받나요? 나이 기준은 어떻게 되나요?</summary>
+      <p>조세특례제한법 제95조의2 제1항 제2호는 '대통령령으로 정하는 청년'이 2027년 1월 1일부터 2029년 12월 31일까지 지급한 월세에 17%를 적용하도록 정하고 있어요. 청년의 연령 기준은 대통령령에서 정하는데, 2027년 1월 1일 시행 <a href="https://www.law.go.kr/lsLinkProc.do?joNo=009500&amp;lsNm=%EC%A1%B0%EC%84%B8%ED%8A%B9%EB%A1%80%EC%A0%9C%ED%95%9C%EB%B2%95+%EC%8B%9C%ED%96%89%EB%A0%B9&amp;mode=11" target="_blank" rel="noopener noreferrer">조세특례제한법 시행령 제95조</a>에는 아직 청년 연령 기준 조항이 없어 이 계산기에서는 나이를 단정하지 않고 <b>'청년(대통령령 기준)'</b>으로만 표시해요. 총급여 8,000만원·종합소득금액 7,000만원 이하 등 기본 요건은 청년도 똑같이 충족해야 하고, 총급여 5,500만원 이하 구간은 청년이 아니어도 17%예요.</p>
+    </details>
+    <details>
+      <summary>월세 100만원이면 2027년에 얼마나 돌려받나요?</summary>
+      <p>총급여 6,000만원, 월세 100만원을 12개월(연 1,200만원) 냈다고 하면 2026년 귀속은 1,000만원 한도 × 15% = <b>1,500,000원</b>(지방소득세 포함 1,650,000원)이고, 2027년 지급분은 1,200만원 전액 × 15% = <b>1,800,000원</b>(지방소득세 포함 1,980,000원)으로 330,000원 늘어요. 같은 조건에서 청년 우대(17%)를 받으면 소득세 2,040,000원, 지방소득세 포함 <b>2,244,000원</b>이에요.</p>
+    </details>
+    <details>
+      <summary>지방소득세 포함 금액은 어떻게 계산하나요? 10% 가산인가요?</summary>
+      <p>이 계산기는 소득세 세액공제액(17% 또는 15%)의 10%를 지방소득세 감소분으로 더해 <b>지방소득세 포함 체감 환급액</b>을 보여 줘요(17%는 18.7%, 15%는 16.5%). 다만 소득세 세액공제액의 10%를 개인지방소득세에서 공제하는 지방세특례제한법 제167조의2는 2026년 12월 31일까지 적용이고 2027년 1월 1일 시행본에 연장 규정이 아직 없어요. 같은 법 제137조의2(월세액에 대한 세액공제, 공제금액의 12%)가 대신 적용되면 2027년 지급분의 지방소득세 감소분은 더 커질 수 있지만, 국세청 안내가 확인되기 전까지는 보수적으로 10%만 가산해요.</p>
+    </details>
+    <details>
+      <summary>현금영수증 소득공제와 월세 세액공제를 같이 받을 수 있나요?</summary>
+      <p>아니요. 조세특례제한법 시행령 제121조의2 제6항 제11호는 조세특례제한법 제95조의2에 따라 세액공제를 적용받은 월세액을 신용카드등사용금액에서 제외하도록 정하고 있어요. 같은 월세로는 둘 중 하나만 고를 수 있고, 월세 세액공제 대상이면 대체로 세액공제가 유리해요. 대상이 아니라면 월세를 현금영수증으로 남겨 신용카드등 소득공제(공제율 30%, 최저사용금액 총급여의 25% 초과분, 한도 300만원 또는 250만원)를 받을 수 있어요.</p>
+    </details>
+    <details>
+      <summary>부부가 각자 월세 세액공제를 받을 수 있나요?</summary>
+      <p>네. 2026년 1월 1일 이후 지급한 월세부터 세대주가 공제를 받아도, 배우자가 ① 공제 요건을 모두 충족하고 ② 세대주와 주소지가 다른 시·군·구에 사는 등 대통령령으로 정한 요건을 충족하면 배우자도 본인이 낸 월세를 공제받을 수 있어요. 이때 두 사람의 월세 합계가 한도(2026년 귀속 1,000만원, 2027년 지급분 1,400만원)를 넘으면 초과분은 배우자의 월세액에서 빼요. 공제율은 각자 본인의 소득으로 판단해요.</p>
+    </details>
+    <details>
+      <summary>관리비도 월세 세액공제에 들어가나요?</summary>
+      <p>아니요. 공제 대상은 임대차계약서상 월세액(사글세 포함)이고 <b>관리비·공과금·보증금은 포함되지 않아요</b>. 계약기간이 한 해를 넘기면 시행령 제95조 제3항에 따라 '계약기간 월세 합계 ÷ 계약기간 일수 × 그해 임차일수'로 그해 몫만 계산해요.</p>
+    </details>
+    <details>
+      <summary>월세 세액공제를 받으면 다른 공제는 어떻게 되나요?</summary>
+      <p>월세 세액공제는 종합소득산출세액에서 직접 빼는 세액공제라, 다른 공제를 적용하고 남은 세금보다 공제액이 크면 넘는 부분은 환급되지 않아요(소득세법 제61조). 또 특별세액공제를 받지 않는 근로자에게 주는 <b>표준세액공제 13만원</b>은 월세 세액공제를 받으면 적용되지 않아요(소득세법 제59조의4 제9항).</p>
+    </details>
+    <details>
+      <summary>입력한 값은 어디에 저장되나요? 다른 기기와 공유되나요?</summary>
+      <p>모든 입력값은 지금 쓰는 브라우저의 localStorage에만 자동 저장되며 외부 서버로 전송되지 않아요. 같은 브라우저로 다시 열면 저장된 값을 불러오고, <b>초기화</b> 버튼을 누르거나 브라우저의 사이트 데이터를 지우면 바로 삭제돼요. 다른 기기나 다른 브라우저와는 동기화되지 않아요.</p>
+    </details>
+    <p class="src"><b>참고</b> · 조세특례제한법 제95조의2·제122조의3·제126조의2, 같은 법 시행령 제95조·제121조의2, 지방세특례제한법 제167조의2·제137조의2, 소득세법 제47조·제55조·제59조의4·제61조. 2027년 1월 1일 확인 기준이며 참고용 추정치입니다.</p>
+  </section>
+
+  <!-- ===================== 관련 도구 ===================== -->
+  <section class="card related" id="related" aria-labelledby="relatedTitle">
+    <h2 id="relatedTitle">함께 쓰면 좋은 도구</h2>
+    <p class="sub">월세·주거비·연말정산을 이어서 계산해 보세요.</p>
+    <div class="rt-grid">
+      <a class="rt-card" href="../rent-calc/">
+        <span class="rt-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V9l7-5 7 5v12"/><path d="M9 21v-6h6v6"/></svg></span>
+        <span class="rt-txt"><b>전세 vs 월세 실질 비용·갱신·전환 계산기</b><span class="rt-desc">손익분기 월세 · 법정 전환율 · 갱신 5% 상한</span></span>
+        <span class="rt-arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="rt-card" href="../annual-sim-2027/">
+        <span class="rt-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>
+        <span class="rt-txt"><b>2027 연간 재무·세금 시뮬레이터</b><span class="rt-desc">실수령액·주거비·저축률·12개월 누적 곡선</span></span>
+        <span class="rt-arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="rt-card" href="../first-salary-2027/">
+        <span class="rt-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="14" rx="2.5"/><path d="M3 10h18M16 15h2"/></svg></span>
+        <span class="rt-txt"><b>2027 첫 월급 실수령액·예산표 계산기</b><span class="rt-desc">4대보험·간이세액표 상세와 50/30/20 예산표</span></span>
+        <span class="rt-arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="rt-card" href="../kr-calculator/">
+        <span class="rt-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M8 7h8M8 12h2M12 12h2M16 12h.01M8 16h2M12 16h2"/></svg></span>
+        <span class="rt-txt"><b>2027 실수령액·연말정산·실업급여 계산기</b><span class="rt-desc">연봉별 실수령액과 연말정산 환급 미리보기</span></span>
+        <span class="rt-arrow" aria-hidden="true">→</span>
+      </a>
+    </div>
+  </section>
+
+  <p class="note">이 계산기는 2027년 1월 1일 시행 조세특례제한법 제95조의2·제122조의3과 같은 법 시행령 제95조를 기준으로 한 참고용 추정 도구이며 법적·세무 자문이 아니에요. 실제 공제 여부와 환급액은 국세청 홈택스 연말정산 간소화 자료와 회사 정산 결과로 확인하세요. 입력값은 서버로 전송되지 않고 브라우저에만 저장됩니다.</p>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p>© 2027 알짜 도구함 · 운영: 알짜 도구함 운영자 · 문의 <a href="mailto:sungkyulee8@gmail.com">sungkyulee8@gmail.com</a></p>
+    <p><a href="https://alzzatools.com/about.html">소개</a> · <a href="https://alzzatools.com/contact.html">문의하기</a> · <a href="privacy.html">개인정보처리방침</a> · <a href="terms.html">이용약관</a> · <a href="/">도구 모음 홈</a></p>
+  </div>
+</footer>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
